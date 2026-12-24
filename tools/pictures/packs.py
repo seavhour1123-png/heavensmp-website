@@ -1,4 +1,4 @@
-"""Pack pictures: gift box, five keys, key chest, falling keys. My own block models and colours. Transparent background."""
+"""Pack pictures: gift box, five keys, key chest. My own block models and colours. Transparent background."""
 import sys,os,math,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import boxes as B
@@ -100,29 +100,8 @@ def chest(px,py,spp):
         key(ks[(i*(1 if i<4 else 3)+(i//4)*2)%4],w,(x,y,z),u=.060,rot=(b,r.uniform(-20,20),a),seed=i+2)
     key('heaven',w,(0,1.62,-.10),u=.105,rot=(0,0,0));key('heaven',w,(-.50,1.33,.02),u=.062,rot=(0,20,18));key('heaven',w,(.52,1.36,.02),u=.062,rot=(0,-16,-14))
     lamp((0,.55,.1),16,'ffd08a',.2);lamp((0,1.5,.7),6,'fff0c0',.3);sparks(34,7,1.6,m,['ffe9a8','ffd36a','fff6d8']);setup(px,py,spp,3.15,(0,1.02,-.12),az=-22,el=17);return save('pk_chest')
-# ---------- keys that fall from the sky ----------
-def fall(px,py,spp,n=50):
-    bpy.ops.wm.read_factory_settings(use_empty=True);m,w=solid(),A.wax('wax');r=np.random.default_rng(12)
-    ks=['heaven','arktitep','tevada','warrior','avatar'];D=9.;f=math.tan(math.radians(25));asp=py/px;done=[]
-    tries=0
-    while len(done)<n and tries<6000:
-        tries+=1;d=(r.uniform(3.6,5) if len(done)<4 else r.uniform(6,24));X=r.uniform(-1.02,1.02);Y=r.uniform(-1,1.02);s=.62/d                 # screen place and size
-        if len(done)<4 and abs(X)<.62:continue
-        if Y<-.30 and r.random()<.86:continue
-        if any(math.hypot(X-a,(Y-b)*asp)<(s+t)*.92 for a,b,t in done):continue
-        done.append((X,Y,s));p=(X*f*d,Y*f*d*asp,D-d);k=ks[(len(done)*3+int(r.integers(0,2)))%5]
-        key(k,w,p,u=.078 if k!='heaven' else .10,rot=(r.uniform(-30,30),r.uniform(0,360),r.uniform(-34,34)),seed=len(done),fl=.09)
-    P=[]
-    for i in range(230):
-        d=r.uniform(3,17);X,Y=r.uniform(-1,1),r.uniform(-1,1);z=r.uniform(.016,.034);P.append((X*f*d,Y*f*d*asp,D-d,z,z*r.uniform(.4,1),z))
-    spark(P,m,['ffc62b','ff7ac8','6fd0ff','ffffff','ff9438','8df0a8'],em=1.7)
-    setup(px,py,spp,1,(0,0,0),az=0,el=0);sc=bpy.context.scene
-    b=sc.world.node_tree.nodes['Background'];b.inputs[0].default_value=(*lin('b59ad8'),1);b.inputs[1].default_value=.36
-    for o,(e,h) in zip([o for o in sc.objects if o.type=='LIGHT'],((2.1,'ffb27a'),(.5,'8fa0ff'))):o.data.energy=e;o.data.color=lin(h)
-    c=sc.camera;c.location=mc((0,0,D));c.rotation_euler=(math.radians(90),0,0);c.data.angle=math.radians(50);c.data.dof.use_dof=True;c.data.dof.focus_distance=11;c.data.dof.aperture_fstop=.8
-    return save('pk_fall')
 N1,N2=noise(1),noise(2)
 if __name__=='__main__':
     q=int(sys.argv[1]);spp=int(sys.argv[2])
     for k in sys.argv[3:]:
-        dict(start=lambda:start(q,spp),set=lambda:five(int(q*1.3),q,spp),chest=lambda:chest(int(q*1.2),q,spp),fall=lambda:fall(int(q*1.6),q,spp))[k]()
+        dict(start=lambda:start(q,spp),set=lambda:five(int(q*1.3),q,spp),chest=lambda:chest(int(q*1.2),q,spp))[k]()

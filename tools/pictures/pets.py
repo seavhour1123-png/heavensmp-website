@@ -1,6 +1,7 @@
 """The 10 Heaven pets as small block figures. My own design and colours.
 python3 pets.py one 440,48            -> out/pet_<name>.png (every pet alone, transparent background; add names to make only some)
-python3 pets.py all 1600,900,60       -> out/pets.png (all of them in the sky temple)"""
+python3 pets.py all 1600,900,60       -> out/pets.png (all of them in the sky temple)
+python3 pets.py pack 1200,675,60      -> out/petpack.png (all of them in and around a big gift box)"""
 import sys,os,math,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import altar as A,bpy,mesh,scene,post
@@ -160,6 +161,28 @@ def things():
     A.boxes(B,S);S.mesh('steps',scene.M[0])
     for k,x,y,z,u,t in ROW:
         F=PETS[k]();a,b=F.size();lift={'allay':.35,'breeze':.2,'bee':.45,'seraph':.15,'archangel':.15}.get(k,0);put(lambda O:F.draw(O,u,len(k)),k,m,u,(x,101+y-a[1]*u+lift,z),(0,t,0))
+def gift():
+    """open gift box, 21 wide, 9 high, 15 deep"""
+    B,B2,D,R='2c5fd6','79a5f7','1a3d9c','dd9413';F=Fig();wall=lambda x,y,z:B2 if y==8 else D if y==0 else mix(B,B2,.30) if (x*2+z*2+y*5)%13==0 else B
+    F.box(-10,10,0,0,-7,7,D);F.box(-10,10,0,8,7,7,wall);F.box(-10,10,0,8,-7,-7,wall);F.box(10,10,0,8,-7,7,wall,sym=True);F.box(-9,9,5,5,-6,6,'ffdf9a',2.2)
+    F.box(-1,1,0,8,8,8,R);F.box(-1,1,8,8,7,7,R);F.box(11,11,0,8,-1,1,R,sym=True);F.box(10,10,8,8,-1,1,R,sym=True);return F
+def bow():
+    F=Fig()
+    for a,b in((1,0),(2,1),(3,2),(4,3),(5,4),(6,4),(7,3),(8,2),(8,1),(8,0),(7,-1),(6,-1),(5,-1),(4,0),(3,0),(2,0)):F.box(a,a,b,b,0,3,'ffe07a' if b>2 else GOLD,.06,sym=True)
+    for i,(a,b) in enumerate(((1,-2),(2,-3),(2,-4),(3,-5),(4,-6),(4,-7),(5,-8))):F.box(a,a+1,b,b,1,2,GOLD2 if i>4 else GOLD,.05,sym=True)
+    F.box(-1,1,-1,2,1,4,'ffe07a',.08,rd=1);return F
+# name, place, size, how it is turned
+FAN=(('archangel',0,104.75,-1.5,.155,-3),('wolf',-2.55,103.5,1.6,.110,8),('fox',2.55,103.5,1.6,.110,-9),('seraph',-6.6,103.4,-1.2,.124,14),('knight',6.6,103.3,-1.2,.124,-14),
+     ('allay',-8.1,107.75,-2.6,.116,24),('parrot',8.1,107.55,-2.6,.114,-24),('axolotl',-5.2,101,3.3,.120,12),('bee',3.75,101.75,4.5,.105,-14),('breeze',6.85,101.15,3.0,.110,-18))
+def surprise():
+    m=solid()
+    from coins import bank
+    bank(m,('9dbdf5','b4cdf9','8aaeee'));u=.40;put(lambda O:gift().draw(O,u,4),'gift',m,u,(0,101+u/2,0));put(lambda O:bow().draw(O,.17,5),'bow',m,.17,(0,103.0,3.42))
+    for k,x,y,z,u,t in FAN:
+        F=PETS[k]();a,b=F.size();put(lambda O:F.draw(O,u,len(k)),k,m,u,(x,y-a[1]*u,z),(0,t,0))
+    r=np.random.default_rng(11);spark([(x,y,z,s,s*q,s) for x,y,z,s,q in zip(r.uniform(-10,10,70),r.uniform(102,112,70),r.uniform(-5,4,70),r.uniform(.03,.075,70),r.uniform(.4,1,70))],m,['ffcb36','79a5f7','ff9ecb','ffffff','ffa53a'],em=.9)
+    lamp((0,105.6,.3),60,'ffd98a',.8)
+PACKED=dict(cam=(0,106.6,21.6),at=(0,105.25,0),sky=('ffd9a0','5b8fe6','173f9e'),below='8fb0ea',skyk=.55,stars=.2,part=(110,['fff3c4','ffe08a','ffffff'],1.4,.05,(6,30),9))
 SCENE=dict(A.SCENE,cam=(-1.0,107.2,21.6),at=(0,104.95,0),fov=50,sky=('ffc08a','8092e0','1c44a8'),below='c79aa8',mcol='ffd191',moon=(-17,8),key=(222,38,3.9,'ffe2bd'),fog=('x',900,60),skyk=.62,gl=.8,ex=.96,bloom=.5,rays=.6,sat=1.16,stars=.4,
     lamps=[((-7,109,12),900,'fff0d8',4),((8,108,9),340,'bcd4ff',3)],dof=(21.8,.32),part=(130,['fff3c4','ffe08a','ffffff'],1.6,.05,(6,30),4))
 if __name__=='__main__':
@@ -167,4 +190,5 @@ if __name__=='__main__':
     if sys.argv[1]=='one':
         for k in sys.argv[3:] or PETS:one(k,*n)
     else:
-        A.build([],things,((-14,-9,9),(15,-10,8)));scene.setup(SCENE,*n);scene.render(SCENE,'pets',*n,A.OUT);post.go('pets',dr=A.OUT)
+        f,s,fn=('petpack',{**SCENE,**PACKED},surprise) if sys.argv[1]=='pack' else ('pets',SCENE,things)
+        A.build([],fn,((-14,-9,9),(15,-10,8)));scene.setup(s,*n);scene.render(s,f,*n,A.OUT);post.go(f,dr=A.OUT)

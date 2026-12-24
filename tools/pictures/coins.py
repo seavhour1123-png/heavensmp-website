@@ -33,7 +33,7 @@ def stack(m,x,z,n,u,seed,y=101):
     r=np.random.default_rng(seed)
     for i in range(n):
         put(lambda O:coin(O,u,seed*31+i),'coin',m,u,(x+r.normal(0,.05),y+u*(2.5+5*i),z+r.normal(0,.05)),(-90,r.uniform(0,360),0))
-def bank(m):
+def bank(m,cols=('ffffff','fff3ee','f4f0ff')):
     """a sea of block clouds behind the terrace"""
     O=mesh.Out();r=np.random.default_rng(21);B=[]
     for q in range(46):
@@ -41,7 +41,7 @@ def bank(m):
         for i in range(r.integers(6,12)):
             f=r.random();w,l,h=(r.uniform(6,14)*(1-f*.6)*s,r.uniform(5,9)*(1-f*.5)*s,r.uniform(1.6,3.4)*s);x,z,y=X+r.uniform(-9,9)*(1-f*.5)*s,Z+r.uniform(-4,4)*s,top-6*s+f*5.5*s
             B.append((x-w/2,y,z-l/2,x+w/2,y+h,z+l/2))
-    B=np.array(B,np.float32);c=np.array([lin(['ffffff','fff3ee','f4f0ff'][k]) for k in r.integers(0,3,len(B))],np.float32);O.add(B,range(6),c,np.zeros((len(B),3),np.float32)+np.array([[.03,0,0]],np.float32));O.mesh('bank',m)
+    B=np.array(B,np.float32);c=np.array([lin(cols[k]) for k in r.integers(0,3,len(B))],np.float32);O.add(B,range(6),c,np.zeros((len(B),3),np.float32)+np.array([[.03,0,0]],np.float32));O.mesh('bank',m)
 def things():
     m=gold();bank(solid());r=np.random.default_rng(8)
     put(lambda O:coin(O,.262,3,.13),'big',m,.262,(0,104.55,-1.2),(-3,-20,4))                  # the big one

@@ -34,9 +34,8 @@ They are at the start of the script in `index.html`:
 | `RANK_PRICE` | Price of each rank |
 | `KEY_PRICE` | Price of 1 key |
 | `PACK` | Starter Pack, Key Set and Key Chest: price and keys inside |
-| `PARTY_KEYS` | How many keys are in a Key Party |
 | `PET_PRICE` | Price of each pet |
-| `MORE_PRICE` | 1 GearCoin and House Name |
+| `MORE_PRICE` | Pet Pack (all 10 pets), 1 GearCoin and House Name |
 
 Every word is there two times: English in the page or in `EN`, Khmer in `KM`. Some lists have both languages side by side. Always change both.
 
@@ -66,6 +65,7 @@ python3 tools/pictures/coins.py scene 1200,750,64
 python3 tools/pictures/coins.py one 560,64
 python3 tools/pictures/pets.py one 440,48
 python3 tools/pictures/pets.py all 1600,900,60
+python3 tools/pictures/pets.py pack 1200,675,60
 python3 tools/pictures/to_web.py
 ```
 

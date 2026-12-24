@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heaven SMP website</title>
-<meta name="claude:search" content="Website and store for the Heaven SMP Minecraft server, in English and Khmer. Players add ranks, keys, key packs, pets, GearCoins, a key party or a house name to an order, see the total and send it on Telegram, compare five ranks, look around the city map and pictures, choose one of 20 dungeon arenas, and find commands, rules and answers. Cinematic 3D block pictures of a golden palace at sunset, with blue, white and gold. Also called a server website, rank store or key shop.">
+<meta name="claude:search" content="Website and store for the Heaven SMP Minecraft server, in English and Khmer. Players add ranks, keys, key packs, pets, a Pet Pack, GearCoins or a house name to an order, see the total and send it on Telegram, compare five ranks, look around the city map and pictures, choose one of 20 dungeon arenas, and find commands, rules and answers. Cinematic 3D block pictures of a golden palace at sunset, with blue, white and gold. Also called a server website, rank store or key shop.">
 <meta name="description" content="Heaven SMP is a Khmer Minecraft survival server with its own city, a dungeon with 20 bosses, ranks, keys and pets.">
 <!-- what Telegram, Discord and Facebook show under a shared link -->
 <meta property="og:type" content="website">
@@ -39,7 +39,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .w{max-width:1200px;margin-inline:auto}
 section{padding:clamp(48px,6vw,84px) var(--g)}[data-view=dungeon]{background:var(--night)}
 /* room for the two rows at the top (and the order bar below) when the page moves to a part or the keyboard to a button */
-section,footer,#bosskeys,#know{scroll-margin-top:calc(var(--h) + var(--s) - 1px)}main :is(a,button,input,select,summary){scroll-margin:calc(var(--h) + var(--s) + 14px) 0 calc(90px + var(--n))}.sub a,.sub a:focus{scroll-margin:0}#cart :is(a,button,input,summary){scroll-margin:80px 0 12px}
+section,footer,#bosskeys,#know,#petpack{scroll-margin-top:calc(var(--h) + var(--s) - 1px)}main :is(a,button,input,select,summary){scroll-margin:calc(var(--h) + var(--s) + 14px) 0 calc(90px + var(--n))}.sub a,.sub a:focus{scroll-margin:0}#cart :is(a,button,input,summary){scroll-margin:80px 0 12px}
 .tint{background:var(--tint)}
 .lead{max-width:62ch;margin-top:10px;color:var(--soft);font-size:18px}
 .fine{color:var(--soft);font-size:14px}
@@ -222,8 +222,9 @@ td b{font-size:19px;font-weight:600}td small{display:block;color:var(--soft);fon
 .mo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:18px}
 .pc{position:relative;width:100%;aspect-ratio:16/9;object-fit:cover;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover}
 .xc h3{font-size:22px}.xc .bd{gap:9px;padding:20px 22px 22px}.xc .bd>p:first-of-type{font-size:16px}
-.kp{display:flex;gap:9px;margin:3px 0}
-.kp button{flex:0 1 52px;min-width:0;height:auto;aspect-ratio:1;padding:3px;border:2px solid #172653;border-radius:10px;background:#172653}.kp .on{border-color:#fff;box-shadow:0 0 0 3px var(--sky)}
+/* Pet Pack: a small picture of every pet inside */
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,52px));gap:6px;margin-top:auto;padding:3px 0}.ten li{aspect-ratio:1;padding:4px;border-radius:9px;background:var(--field)}.ten img{width:100%;height:100%;object-fit:contain}
+@media(min-width:1101px),(min-width:601px) and (max-width:760px){.ten{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .xc label{margin-bottom:-4px;font-weight:600}
 .er{color:#b3261e!important;font-weight:600}.er:empty{display:none}
 .holo{position:absolute;color:#fff;font-family:"Jersey 15","Kantumruy Pro",sans-serif;font-weight:400;font-variant-ligatures:none;text-shadow:1.5px 1.5px 0 #222;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:84%;padding:9px 20px 11px;background:#00000099;text-align:center;font-size:clamp(18px,1.65vw,22px);line-height:1.25}
@@ -232,7 +233,6 @@ td b{font-size:19px;font-weight:600}td small{display:block;color:var(--soft);fon
 .wide{grid-column:1/-1}@media(min-width:761px){.wide{flex-direction:row}.wide .pc{flex:none;width:calc(50% - 11px)}.wide .bd{justify-content:center;gap:12px;padding:24px 44px}.wide h3{font-size:30px}.wide .bd>p:first-of-type{font-size:18px}.wide .pr{margin:4px 0 6px!important;font-size:34px!important}.buy{max-width:340px}}
 .hp{margin-top:20px}@media(min-width:761px){.hp .pc{width:58%}}
 @media(max-width:760px){.mo{grid-template-columns:minmax(0,1fr);gap:14px}.xc .bd{padding:16px 16px 18px}.hp{margin-top:12px}}
-@media(max-width:400px){.kp{gap:6px}}
 #bar{display:none}
 @media(max-width:860px){#bar{position:fixed;inset:auto calc(12px + var(--r)) calc(12px + var(--n)) 12px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:0 10px 30px #0f255366;font-weight:600}body:has(#bar:not([hidden])) footer{padding-bottom:calc(104px + var(--n))}}
 /* Netlify's free plan puts its sign at the bottom right. While it is there, nothing of ours is under it: the order bar is above it on phones and beside it on tablets */
@@ -444,17 +444,17 @@ dialog #toast{bottom:24px}
   <table><thead id="th"></thead><tbody id="tb"></tbody></table>
  </div></section>
  <section id="pets"><div class="w">
-  <div class="hd"><div><h2 data-k="jA">Pets</h2><p class="lead" data-k="peP">Every pet gives you its own effects. The highest level is Lv.20.</p></div></div>
+  <div class="hd"><div><h2 data-k="jA">Pets</h2><p class="lead" data-k="peP">Every pet gives you its own effects. The highest level is Lv.20.</p></div><a class="go" href="#petpack"><span id="ppL"></span><svg aria-hidden="true"><use href="#i-go"/></svg></a></div>
   <div class="pts" id="petList"></div>
   <p class="fine" data-k="peN">The pictures are drawings. In the game, the pets can look different.</p>
  </div></section>
  <section class="tint" id="more"><div class="w">
-  <div class="hd"><div><h2 data-k="jE">GearCoins and more</h2><p class="lead" data-k="moP">Give something to every player, or get something only for you.</p></div></div>
+  <div class="hd"><div><h2 data-k="jE">GearCoins and more</h2><p class="lead" data-k="moP">GearCoins, all 10 pets in one pack, and a name for your house.</p></div></div>
   <div class="mo">
    <article class="pd xc wide" id="k-gear"><img class="pc" src="img/gear.webp" width="1200" height="750" loading="lazy" alt="A big gold coin with a gear on it, and stacks of coins, in a sky temple at sunset">
     <div class="bd"><h3>GearCoins</h3><p data-k="gcP">Buy as many as you like. You get them in the game.</p><p class="pr" id="q-gear"></p><div class="buy" id="gearBuy"></div></div></article>
-   <article class="pd xc"><img class="pc" src="img/party.webp" width="1200" height="750" loading="lazy" alt="Candle keys and star keys fall from the sky over the night market">
-    <div class="bd"><h3>Key Party</h3><p data-k="paP">One key for every player online. Everyone sees your name in chat.</p><div class="kp" id="kp" role="group"></div><p class="pr" id="q-party"></p><button class="btn d" type="button" id="o-party" data-one="party"></button></div></article>
+   <article class="pd xc" id="petpack"><img class="pc" src="img/petpack.webp" width="1200" height="675" loading="lazy" alt="Open blue gift box with a gold bow. All 10 block pets are in it and around it, in a sky temple">
+    <div class="bd"><h3>Pet Pack</h3><p data-k="ppP">All 10 pets together. You pay less than one by one.</p><ul class="ten" id="ten"></ul><p class="pr" id="q-petpack"></p><button class="btn d" type="button" id="o-petpack" data-one="petpack"></button></div></article>
    <article class="pd xc"><div class="pc"><img src="img/house.webp" width="1200" height="800" loading="lazy" alt=""><div class="holo" aria-hidden="true"><b id="houseV"></b><span>Avatar</span> • 64 × 56<br><i>Home of <span class="me"></span></i></div></div>
     <div class="bd"><h3>House Name</h3><p data-k="hnP">Your house gets the name you want. Everyone sees it at your gate. You need a house in Heaven City.</p><label for="houseT" data-k="hnL">House name</label><input class="ti" id="houseT" maxlength="24" placeholder="Dragon Palace" autocomplete="off" spellcheck="false" aria-describedby="houseE rule"><p class="er" id="houseE" role="alert"></p><p class="pr" id="q-house"></p><button class="btn d" type="button" id="o-house" data-one="house"></button></div></article>
   </div>
@@ -604,9 +604,8 @@ const KEY_PRICE={heaven:.5,arktitep:.4,tevada:.3,warrior:.2,avatar:.1};     // i
 const PACK={start:{usd:1,has:{heaven:1,warrior:2,avatar:5}},                // Starter Pack: price and keys inside
  set:{usd:1.25,has:{heaven:1,arktitep:1,tevada:1,warrior:1,avatar:1}},      // Key Set
  chest:{usd:6,has:{heaven:5,arktitep:5,tevada:5,warrior:5,avatar:5}}};      // Key Chest
-const PARTY_KEYS=20;                          // Key Party price = the price of 20 keys
 const PET_PRICE={allay:2.5,parrot:3,bee:2.5,wolf:3,fox:3,axolotl:2.5,breeze:3,knight:7,seraph:8.5,archangel:10};   // 1 pet, in dollars
-const MORE_PRICE={gear:5,house:1};            // 1 GearCoin, House Name, in dollars
+const MORE_PRICE={petpack:36,gear:5,house:1}; // Pet Pack (all 10 pets), 1 GearCoin, House Name, in dollars
 /* ====================================== */
 
 const KM={nHome:'ទំព័រដើម',nShop:'ហាង',nCity:'ទីក្រុង',nDun:'Dungeon',nHelp:'ជំនួយ',order:'កម្ម៉ង់',nJoin:'របៀបចូលលេង',menu:'ម៉ឺនុយ',mHome:'ម៉ាស៊ីនមេ Survival ខ្មែរ',mShop:'Key, Rank, Pet និងរបស់ផ្សេងទៀត',mCity:'ផែនទី រូបភាព ផ្ទះ និងផ្សារ',mDun:'សង្វៀន Boss 20',mHelp:'របៀបចូលលេង ពាក្យបញ្ជា និងច្បាប់',fSrv:'ម៉ាស៊ីនមេ',sAll:'មើលទាំងអស់',sAr:'សង្វៀន',fromP:v=>`ចាប់ពី ${v}`,
@@ -618,8 +617,8 @@ b1:'បង្កើតការកម្ម៉ង់',b1p:'បន្ថែមអ
 neH:'អ្នកលេងថ្មី?',neP:(n,p)=>`យក Starter Pack៖ ${n} Key តម្លៃ ${p}។`,neB:'មើល Starter Pack',jG:'កញ្ចប់ Key',pkP:'បាន Key ច្រើនជាង ក្នុងតម្លៃថោកជាង។',pkS:'សម្រាប់អ្នកលេងថ្មី។ ម្នាក់ទិញបានតែម្តង។',pkN:(q,n)=>`Key ទាំង 5 ប្រភេទ មួយមុខ ${q}។ សរុប ${n} Key។`,save:v=>`សន្សំ ${v}`,
 upH:'តើអ្នកមាន Rank ហើយឬនៅ?',upP:'ជ្រើសរើស Rank ដែលអ្នកមាន ហើយបង់តែប្រាក់បន្ថែម។',noR:'មិនទាន់មាន',have:'អ្នកមាន Rank នេះហើយ',low:'ទាបជាង Rank របស់អ្នក',upf:r=>`ឡើងពី ${r}`,out:n=>`បានដក ${n} ចេញពីការកម្ម៉ង់`,
 jA:'Pet',peP:'Pet នីមួយៗផ្តល់ Effect ផ្ទាល់ខ្លួនឱ្យអ្នក។ កម្រិតខ្ពស់បំផុតគឺ Lv.20។',peN:'រូបទាំងនេះជាគំនូរ។ ក្នុងហ្គេម Pet អាចមើលទៅខុសពីនេះ។',peH:'Pet 10 ប្រភេទ មាន Effect ផ្ទាល់ខ្លួន ដូចជា Fly, Speed និង Night Vision។',peB:'មើល Pet',pn:n=>`Pet ${n}`,lvS:n=>`ចាប់ផ្តើមពី Lv.${n}`,flF:n=>`Fly ចាប់ពី Lv.${n}`,
-jE:'GearCoins និងផ្សេងទៀត',moP:'ជូនអ្វីមួយដល់អ្នកលេងទាំងអស់ ឬយកអ្វីដែលសម្រាប់តែអ្នក។',moN:'សម្រាប់ឈ្មោះផ្ទះ សូមប្រើអក្សរអង់គ្លេស។ ហាមពាក្យមិនល្អ និងឈ្មោះក្រុមការងារ។',
-paP:'អ្នកលេងម្នាក់ៗដែលកំពុង online បាន Key មួយ។ គ្រប់គ្នាឃើញឈ្មោះអ្នកក្នុង Chat។',paK:'ជ្រើសរើស Key',paE:r=>`${r} Key ម្នាក់ 1`,paM:r=>`Key Party ជាមួយ ${r} Key`,gcP:'ទិញប៉ុន្មានក៏បាន។ អ្នកទទួលបានវាក្នុងហ្គេម។',gcE:'សម្រាប់ GearCoin 1',hnP:'ដាក់ឈ្មោះផ្ទះតាមចិត្តអ្នក។ គ្រប់គ្នាឃើញវានៅច្រកផ្ទះ។ អ្នកត្រូវមានផ្ទះក្នុង Heaven City។',hnL:'ឈ្មោះផ្ទះ',hnE:'សម្រាប់ឈ្មោះ 1',hnN:'សូមសរសេរឈ្មោះផ្ទះជាមុនសិន។',
+jE:'GearCoins និងផ្សេងទៀត',moP:'GearCoins, Pet ទាំង 10 ក្នុងកញ្ចប់តែមួយ និងឈ្មោះសម្រាប់ផ្ទះរបស់អ្នក។',moN:'សម្រាប់ឈ្មោះផ្ទះ សូមប្រើអក្សរអង់គ្លេស។ ហាមពាក្យមិនល្អ និងឈ្មោះក្រុមការងារ។',
+ppP:'Pet ទាំង 10 ជាមួយគ្នា។ ថោកជាងទិញម្តងមួយៗ។',ppA:'Pet ទាំង 10',ppL:p=>`Pet ទាំង 10៖ ${p}`,ppT:'បានដាក់ហើយ។ Pet Pack មាន Pet ទាំង 10។',inP:'មានក្នុង Pet Pack ហើយ',gcP:'ទិញប៉ុន្មានក៏បាន។ អ្នកទទួលបានវាក្នុងហ្គេម។',gcE:'សម្រាប់ GearCoin 1',hnP:'ដាក់ឈ្មោះផ្ទះតាមចិត្តអ្នក។ គ្រប់គ្នាឃើញវានៅច្រកផ្ទះ។ អ្នកត្រូវមានផ្ទះក្នុង Heaven City។',hnL:'ឈ្មោះផ្ទះ',hnE:'សម្រាប់ឈ្មោះ 1',hnN:'សូមសរសេរឈ្មោះផ្ទះជាមុនសិន។',
 cityP:'ទីក្រុងខ្មែរ មានផ្ទះ 75 ផ្សារអ្នកលេង ការដោះដូរមានសុវត្ថិភាព វត្ត និងផ្លូវគោម។ វាយ /city ដើម្បីចាប់ផ្តើម។',jM:'ផែនទី',jP:'រូបភាព',jH:'តម្លៃផ្ទះ',jT:'ផ្សារ និងការដោះដូរ',mapH:'មើលផែនទី',
 picN:'រូប 3D ធ្វើពីសំណង់ពិតក្នុងទីក្រុង ជាមួយពន្លឺ Shader។',g1:'Royal Lotus Citadel',g2:'សួនអប្សរា',g4:'វត្ត Heaven',g5:'ផ្សាររាត្រី',g6:'ផ្លូវគោមសូត្រ',g7:'ច្រកខាងកើត',
 hoP:'អ្នកបង់ដោយលុយក្នុងហ្គេម មិនមែនលុយពិតទេ។ វាយ /city ដើម្បីទិញផ្ទះ។',ho1:'អ្នកលេងម្នាក់មានផ្ទះបានមួយ។',ho2:'Rank ខ្ពស់ក៏អាចទិញផ្ទះរបស់ Rank ទាបជាងបានដែរ។',ho3:'លក់ផ្ទះឱ្យទីក្រុងវិញ បាន 75% នៃតម្លៃ។',ho4:'មានផ្ទះ 21 ទៀត សម្រាប់អ្នកបង្កើតវីដេអូ និងក្រុមការងារ។',
@@ -648,14 +647,14 @@ cP:'Price',cL:'Land chunks',cK:'Kit keys every 24 hours',cH:'City houses you can
 hn:n=>`${n} houses`,nor:'No rank needed',ned:'Rank needed',
 hi:'Hi! I want to buy:',tot:'Total:',nm:'Minecraft name:',lk:(r,n)=>`${n} ${r} Key${n>1?'s':''}`,lp:(p,n)=>`${n} ${p}${n>1?'s':''}`,of:q=>`${q} of each key`,mix:a=>a.map(([k,n])=>`${n} ${cap(k)}`).join(', ')+' Keys',
 neP:(n,p)=>`Get the Starter Pack: ${n} keys for ${p}.`,pkS:'For new players. One for each player.',pkN:(q,n)=>`${q} of each key. ${n} keys in all.`,save:v=>`Save ${v}`,noR:'No rank',have:'You have this rank',low:'Lower than your rank',upf:r=>`upgrade from ${r}`,out:n=>`Removed from your order: ${n}`,
-paK:'Choose the key',paE:r=>`for 1 ${r} Key each`,paM:r=>`Key Party with ${r} Keys`,gcE:'for 1 GearCoin',hnE:'for 1 name',hnN:'Write the house name first.'};
+ppA:'all 10 pets',ppL:p=>`All 10 pets: ${p}`,ppT:'Added. The Pet Pack has all 10 pets.',inP:'In your Pet Pack',gcE:'for 1 GearCoin',hnE:'for 1 name',hnN:'Write the house name first.'};
 const JOIN=[['Open Minecraft Java','Use version 1.21.11.','បើក Minecraft Java','ប្រើកំណែ 1.21.11។'],['Add the server',SERVER_IP?`Click Multiplayer, then Add Server. Paste ${SERVER_IP} with the numbers at the end.`:'Click Multiplayer, then Add Server. Paste the server address.','បន្ថែមម៉ាស៊ីនមេ',SERVER_IP?`ចុច Multiplayer រួច Add Server។ បិទភ្ជាប់ ${SERVER_IP} ទាំងលេខខាងចុង។`:'ចុច Multiplayer រួច Add Server។ បិទភ្ជាប់អាសយដ្ឋានម៉ាស៊ីនមេ។'],['Join and play','Double-click Heaven SMP in your list. See you inside!','ចូលលេង','ចុចពីរដងលើ Heaven SMP ក្នុងបញ្ជី។ ជួបគ្នាខាងក្នុង!']];
 const CMDS=[['/city','Open the city menu','បើក Menu ទីក្រុង'],['/myhome','Open your house menu','បើក Menu ផ្ទះរបស់អ្នក'],['/market','Rent a stall, sell and buy','ជួលតូប លក់ និងទិញ'],['/trade Dara','Trade with the player Dara','ដោះដូរជាមួយអ្នកលេងឈ្មោះ Dara'],['/dungeon','Open the dungeon menu','បើក Menu Dungeon'],['/dungeon hub','Go to the safe hub','ទៅ Hub សុវត្ថិភាព'],['/dungeon boss','See the bosses and timers','មើល Boss និងម៉ោង'],['/dungeon craft','Make Boss Keys from loot','ផ្សំ Boss Key ពី Loot'],['/dungeon top','See the best players','មើលអ្នកលេងល្អបំផុត'],['/dungeon leave','Leave the dungeon','ចេញពី Dungeon']];
 const QA=[['I can not join. What can I do?',`Use Minecraft Java 1.21.11 and check the address${SERVER_IP?`: ${SERVER_IP}. You need the numbers at the end too`:''}. If it still does not work, write to us on Telegram.`,'ខ្ញុំចូលមិនបាន។ តើត្រូវធ្វើម៉េច?',`ប្រើ Minecraft Java 1.21.11 ហើយពិនិត្យអាសយដ្ឋាន${SERVER_IP?`៖ ${SERVER_IP}។ ត្រូវមានលេខខាងចុងផងដែរ`:''}។ បើនៅតែមិនបាន សូមសរសេរមកយើងតាម Telegram។`],
 ['How do I get what I buy?','We give it to the Minecraft name in your order. Check the name before you send it.','តើខ្ញុំទទួលបានរបស់ដែលខ្ញុំទិញយ៉ាងម៉េច?','យើងដាក់ឱ្យឈ្មោះ Minecraft ដែលមានក្នុងការកម្ម៉ង់របស់អ្នក។ សូមពិនិត្យឈ្មោះមុនពេលផ្ញើ។'],
 ['Can I buy a rank for a friend?',"Yes. Write your friend's Minecraft name in the order.",'តើខ្ញុំអាចទិញ Rank ឱ្យមិត្តភក្តិបានទេ?','បាន។ សរសេរឈ្មោះ Minecraft របស់មិត្តអ្នកក្នុងការកម្ម៉ង់។'],
 ['I have a rank already. Can I upgrade?','Yes. In the shop, choose the rank you have now. You pay only the difference.','ខ្ញុំមាន Rank ហើយ។ តើខ្ញុំអាចឡើង Rank បានទេ?','បាន។ ក្នុងហាង សូមជ្រើសរើស Rank ដែលអ្នកមាន។ អ្នកបង់តែប្រាក់បន្ថែមប៉ុណ្ណោះ។'],
-['When does my Key Party start?','We choose the time with you on Telegram.','តើ Key Party របស់ខ្ញុំចាប់ផ្តើមពេលណា?','យើងកំណត់ម៉ោងជាមួយអ្នកតាម Telegram។'],
+['Can I buy all pets together?','Yes. The Pet Pack in the shop has all 10 pets, and you pay less.','តើខ្ញុំអាចទិញ Pet ទាំងអស់ជាមួយគ្នាបានទេ?','បាន។ Pet Pack ក្នុងហាងមាន Pet ទាំង 10 ហើយអ្នកបង់តិចជាង។'],
 ['How often can I claim my kit?','Once every 24 hours.','តើខ្ញុំយក Kit បានញឹកញាប់ប៉ុណ្ណា?','ម្តងរៀងរាល់ 24 ម៉ោង។'],
 ['Are shop keys and Boss Keys the same?','No. Shop keys are the star and the four candles. Boss Keys come only from the dungeon, and we do not sell them.','តើ Key ក្នុងហាង និង Boss Key ដូចគ្នាទេ?','ទេ។ Key ក្នុងហាងគឺផ្កាយ និងទៀនទាំង 4។ Boss Key បានមកពី Dungeon ប៉ុណ្ណោះ ហើយយើងមិនលក់វាទេ។'],
 ['Can other players kill me in the dungeon?','No. PvP is off in the whole dungeon. But if a monster or a boss kills you, you drop your items.','តើអ្នកលេងផ្សេងអាចសម្លាប់ខ្ញុំក្នុង Dungeon បានទេ?','មិនបានទេ។ PvP បិទក្នុង Dungeon ទាំងមូល។ ប៉ុន្តែបើសត្វចម្លែក ឬ Boss សម្លាប់អ្នក របស់របររបស់អ្នកនឹងធ្លាក់។'],
@@ -682,8 +681,8 @@ const PETS={
  archangel:['Archangel','Heaven',10,['Fly','No Fall','Speed II','Strength II','Fire Resistance','Water Breathing','Resistance I','Regeneration I','No Monster Attack']]};
 const PID=Object.keys(PETS),STRONG=/^(Fly|No Monster|Strength|Resistance II$)/,TIER={Starter:['#2e7d4f','#fff'],Rare:['#1b6fd6','#fff'],Epic:['#7b3fc4','#fff'],Mythic:['#c2303a','#fff'],Heaven:['#ffc62b','#0f2553']};
 /* things with an amount, and things you can have one time in an order */
-const QTY=[...IDS,'set','chest','gear'],ONE=['start',...PID,'party','house'];
-const NAME={start:'Starter Pack',set:'Key Set',chest:'Key Chest',party:'Key Party',gear:'GearCoin',house:'House Name'};PID.forEach(i=>NAME[i]=PETS[i][0]);
+const QTY=[...IDS,'set','chest','gear'],ONE=['start',...PID,'petpack','house'];
+const NAME={start:'Starter Pack',set:'Key Set',chest:'Key Chest',petpack:'Pet Pack',gear:'GearCoin',house:'House Name'};PID.forEach(i=>NAME[i]=PETS[i][0]);
 /* city houses: name, how many, price in game money, colour (from HeavenCity 5.2.10) */
 const HOUSES=[['Default',30,'300M','#4cbf62'],['Avatar',10,'750M','#b03fc0'],['Warrior',6,'1.2B','#b9c6da'],['Tevada',4,'1.8B','#ff8f2e'],['Arktitep',2,'4.5B','#ffcb2e'],['Heaven',2,'8B','#3f9bf5']];
 
@@ -726,7 +725,7 @@ const SPOT=[[50.2,46.7],[61.0,50.2],[72.4,54.0],[83.9,57.8],[95.3,61.6],[50.2,58
 
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],els=all('[data-k]');
 els.forEach(e=>{if(e.textContent)EN[e.dataset.k]??=e.textContent});
-const S={lang:/^km/i.test(navigator.language||'')?'km':'en',place:0,level:20,show:'heaven',rank:'',from:'',keys:{},one:{},pk:'avatar',hs:'',name:''};
+const S={lang:/^km/i.test(navigator.language||'')?'km':'en',place:0,level:20,show:'heaven',rank:'',from:'',keys:{},one:{},hs:'',name:''};
 QTY.forEach(i=>S.keys[i]=0);ONE.forEach(i=>S.one[i]=0);
 const T=k=>(S.lang==='km'?KM:EN)[k]??EN[k],L=()=>S.lang==='km'?1:0;
 const cap=s=>s[0].toUpperCase()+s.slice(1),cents=d=>Math.round(d*100),usd=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
@@ -775,12 +774,13 @@ function goLevel(i){
 }
 
 /* ---------- order ---------- */
-const nm=i=>NAME[i]||T('kn')(cap(i)),price=i=>i==='party'?cents(KEY_PRICE[S.pk]*PARTY_KEYS):cents(KEY_PRICE[i]??PACK[i]?.usd??PET_PRICE[i]??MORE_PRICE[i]);
+const nm=i=>NAME[i]||T('kn')(cap(i)),price=i=>cents(KEY_PRICE[i]??PACK[i]?.usd??PET_PRICE[i]??MORE_PRICE[i]);
 const inside=i=>Object.entries(PACK[i].has),keysIn=i=>inside(i).reduce((n,x)=>n+x[1],0),worth=i=>inside(i).reduce((n,x)=>n+x[1]*cents(KEY_PRICE[x[0]]),0);
 const evenly=i=>{const e=inside(i);return e.length===IDS.length&&e.every(x=>x[1]===e[0][1])&&e[0][1]},what=i=>evenly(i)?T('of')(evenly(i)):T('mix')(inside(i));
 /* with a rank already: only higher ranks, and only the difference */
 const canUp=i=>!S.from||IDS.indexOf(i)<IDS.indexOf(S.from),rankC=i=>Math.max(0,cents(RANK_PRICE[i])-(S.from?cents(RANK_PRICE[S.from]):0));
-const has=i=>!!S.one[i]&&(i!=='house'||!!S.hs.trim());
+/* the Pet Pack has every pet inside, so a single pet is never paid two times */
+const packed=i=>!!PETS[i]&&!!S.one.petpack,has=i=>!!S.one[i]&&!packed(i)&&(i!=='house'||!!S.hs.trim());
 const well=t=>[...t].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join(''),clean=t=>well(t).replace(/[\[\]<>"&§\\\u0000-\u001f]/g,''),esc=t=>t.replace(/[<>&"]/g,c=>`&#${c.charCodeAt(0)};`);
 /* everything in the order: id, amount, price in cents, name, small words, line in the message, picture */
 function items(){
@@ -790,15 +790,15 @@ function items(){
  if(has('start'))add('start',1,price('start'),NAME.start,what('start'),`${T('lp')(NAME.start,1)} (${what('start')})`,'pk-start');
  amount('set');amount('chest');
  PID.forEach(i=>{if(has(i))add(i,1,price(i),T('pn')(NAME[i]),T('lvS')(PETS[i][2]),T('pn')(NAME[i]),'pet-'+i)});
+ if(has('petpack'))add('petpack',1,price('petpack'),NAME.petpack,cap(T('ppA')),`${NAME.petpack} (${T('ppA')})`,'petpack');
  amount('gear');
- if(has('party'))add('party',1,price('party'),NAME.party,T('paE')(cap(S.pk)),T('paM')(cap(S.pk)),'party');
  if(has('house'))add('house',1,price('house'),NAME.house,S.hs.trim(),`${NAME.house} "${S.hs.trim()}"`,'house');
  return o}
 const count=()=>items().reduce((n,x)=>n+x.n,0),total=()=>items().reduce((n,x)=>n+x.c,0);
 const stepper=(id,w)=>`<div class="step" data-key="${id}"><button type="button" id="${w}-${id}-m" data-d="-1" aria-label="${T('less')}">${svg('minus')}</button><input id="${w}-${id}-q" inputmode="numeric" maxlength="2" value="${S.keys[id]}" aria-label="${T('qty')}: ${nm(id)}"><button type="button" id="${w}-${id}-p" data-d="1" aria-label="${T('more')}">${svg('plus')}</button></div>`;
 const message=()=>[T('hi'),...items().map(x=>`- ${x.line}: ${usd(x.c)}`),`${T('tot')} ${usd(total())}`,`${T('nm')} ${S.name.trim()||'______'}`].join('\n');
 function bar(){const n=count();$('bar').hidden=!(n&&view==='shop');$('barT').textContent=`${T('items')(n)} · ${usd(total())}`}
-const toggle=(b,on,name)=>{b.classList.toggle('in',on);b.setAttribute('aria-pressed',on);b.innerHTML=on?svg('ok')+T('inO'):T('add');b.setAttribute('aria-label',`${on?T('inO'):T('add')}: ${name}`)};
+const toggle=(b,on,name,yes=T('inO'))=>{b.classList.toggle('in',on);b.setAttribute('aria-pressed',on);b.innerHTML=on?svg('ok')+yes:T('add');b.setAttribute('aria-label',`${on?yes:T('add')}: ${name}`)};
 function sync(){
  const n=count(),old=document.activeElement?.id;
  $('cnt').textContent=n;$('bag').dataset.n=n;$('bag').setAttribute('aria-label',`${T('yo')}: ${T('items')(n)}, ${usd(total())}`);
@@ -806,11 +806,9 @@ function sync(){
  IDS.forEach(i=>{const b=$('r-'+i),ok=canUp(i),full=usd(cents(RANK_PRICE[i]));toggle(b,S.rank===i,T('rn')(cap(i)));b.disabled=!ok;if(!ok){b.textContent=T(i===S.from?'have':'low');b.removeAttribute('aria-label')}
   $('t-'+i).innerHTML=S.from&&ok?`${usd(rankC(i))}<s>${full}</s>`:full;$('s-'+i).textContent=ok?usd(rankC(i)):full;$('g-'+i).classList.toggle('off',!ok)});
  $('fromSel').value=S.from;
- ONE.forEach(i=>toggle($('o-'+i),has(i),nm(i)));
- $('q-party').innerHTML=`${usd(price('party'))} <small>${T('paE')(cap(S.pk))}</small>`;
- all('#kp button').forEach(b=>{const on=b.dataset.pk===S.pk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ ONE.forEach(i=>packed(i)?toggle($('o-'+i),true,nm(i),T('inP')):toggle($('o-'+i),has(i),nm(i)));
  $('houseV').textContent=S.hs.trim()||'Dragon Palace';all('.me').forEach(e=>e.textContent=S.name.trim()||'Dara');
- $('lines').innerHTML=items().map(x=>`<div class="li"><div class="f${/^(party|house)$/.test(x.pic)?' cv':''}"><img src="img/${x.pic}.webp" alt=""></div><div><b>${x.name}</b><small>${x.id==='rank'||ONE.includes(x.id)?usd(x.c)+(x.sub?' · ':''):''}${esc(x.sub)}</small></div>${QTY.includes(x.id)?stepper(x.id,'c'):`<button class="del" type="button" id="c-${x.id}" data-out="${x.id}" aria-label="${T('del')}: ${x.name}">${T('del')}</button>`}</div>`).join('');
+ $('lines').innerHTML=items().map(x=>`<div class="li"><div class="f${/^(petpack|house)$/.test(x.pic)?' cv':''}"><img src="img/${x.pic}.webp" alt=""></div><div><b>${x.name}</b><small>${x.id==='rank'||ONE.includes(x.id)?usd(x.c)+(x.sub?' · ':''):''}${esc(x.sub)}</small></div>${QTY.includes(x.id)?stepper(x.id,'c'):`<button class="del" type="button" id="c-${x.id}" data-out="${x.id}" aria-label="${T('del')}: ${x.name}">${T('del')}</button>`}</div>`).join('');
  $('none').hidden=!!n;$('pay').hidden=!n;$('sum').textContent=usd(total());
  const m=message();$('msg').textContent=m;$('tg').href='https://t.me/hourapx?text='+encodeURIComponent(m);
  bar();save();
@@ -823,21 +821,22 @@ const setRank=id=>{const was=S.rank;S.rank=id;sync();if(id)toast(was&&was!==id?T
 const setFrom=id=>{const was=S.rank;S.from=id;if(was&&!canUp(was))S.rank='';sync();if(was&&!S.rank)toast(T('out')(T('rn')(cap(was))))};
 /* a house name needs words first */
 const need=bad=>{$('houseE').textContent=bad?T('hnN'):'';if(bad){$('houseT').setAttribute('aria-invalid',true);$('houseT').focus()}else $('houseT').removeAttribute('aria-invalid')};
-const setOne=i=>{if(has(i))return openCart();if(i==='house'&&!S.hs.trim())return need(true);S.one[i]=1;sync();toast(T('added'))};
-const save=()=>{try{localStorage.setItem('heaven-lang',S.lang);localStorage.setItem('heaven-order',JSON.stringify({rank:S.rank,from:S.from,keys:S.keys,one:S.one,pk:S.pk,hs:S.hs,name:S.name}))}catch{}};
+const setOne=i=>{if(has(i)||packed(i))return openCart();if(i==='house'&&!S.hs.trim())return need(true);const pets=i==='petpack'&&PID.some(has);S.one[i]=1;sync();toast(pets?T('ppT'):T('added'))};
+const save=()=>{try{localStorage.setItem('heaven-lang',S.lang);localStorage.setItem('heaven-order',JSON.stringify({rank:S.rank,from:S.from,keys:S.keys,one:S.one,hs:S.hs,name:S.name}))}catch{}};
 const load=d=>{if(!d||typeof d!=='object')return;
  if(d.lang==='km'||d.lang==='en')S.lang=d.lang;if(PLACES[d.place]&&Number.isInteger(d.place))S.place=d.place;if(IDS.includes(d.show))S.show=d.show;if(Number.isInteger(d.level)&&ARENAS[d.level])S.level=d.level;
  if(typeof d.hs==='string')S.hs=clean(d.hs.slice(0,24));if(typeof d.name==='string')S.name=well(d.name.slice(0,20));
- if(IDS.indexOf(d.from)>0)S.from=d.from;if(d.keys&&IDS.includes(d.rank)&&canUp(d.rank))S.rank=d.rank;if(IDS.includes(d.pk))S.pk=d.pk;
+ if(IDS.indexOf(d.from)>0)S.from=d.from;if(d.keys&&IDS.includes(d.rank)&&canUp(d.rank))S.rank=d.rank;
  if(d.one)ONE.forEach(i=>S.one[i]=d.one[i]===1?1:0);QTY.forEach(i=>{const n=d.keys?.[i];if(Number.isInteger(n)&&n>=0&&n<100)S.keys[i]=n})};
 
 /* ---------- draw all words again when the language changes ---------- */
+const less=(p,all)=>usd(p)+(all>p?`<s>${usd(all)}</s><em>${T('save')(usd(all-p))}</em>`:'');   // price of a pack, and what the things in it cost one by one
 function draw(){
  const km=L();document.documentElement.lang=S.lang;$('lang').textContent=km?'English':'ខ្មែរ';$('lang').lang=km?'en':'km';
  els.forEach(e=>e.textContent=T(e.dataset.k));['x','mx'].forEach(i=>$(i).setAttribute('aria-label',T('close')));['burger','menu'].forEach(i=>$(i).setAttribute('aria-label',T('menu')));$('nerr').textContent='';
  all('[data-lang]').forEach(b=>{const on=b.dataset.lang===S.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  const least=(...o)=>T('fromP')(usd(cents(Math.min(...o)))),V=Object.values,cat=(to,pic,name,from)=>`<a class="cat" href="#${to}"><div class="f"><img src="img/${pic}.webp" alt="" loading="lazy"></div><div><div><h3>${name}</h3><span>${from}</span></div>${svg('go')}</div></a>`;
- $('cats').innerHTML=cat('ranks','box-heaven',T('jR'),least(...V(RANK_PRICE)))+cat('keys','big-heaven',T('jK'),least(...V(KEY_PRICE)))+cat('packs','pk-chest',T('jG'),least(...V(PACK).map(p=>p.usd)))+cat('more','big-gear',T('jE'),least(...V(MORE_PRICE),...V(KEY_PRICE).map(p=>p*PARTY_KEYS)));
+ $('cats').innerHTML=cat('ranks','box-heaven',T('jR'),least(...V(RANK_PRICE)))+cat('keys','big-heaven',T('jK'),least(...V(KEY_PRICE)))+cat('packs','pk-chest',T('jG'),least(...V(PACK).map(p=>p.usd)))+cat('more','big-gear',T('jE'),least(...V(MORE_PRICE)));
  $('q-pets').textContent=least(...V(PET_PRICE));$('neP').textContent=T('neP')(keysIn('start'),usd(price('start')));
  $('j1').innerHTML=$('j2').innerHTML=JOIN.map(j=>`<li><b>${j[km*2]}</b><span>${j[km*2+1]}</span></li>`).join('');
  $('cl').innerHTML=CMDS.map(c=>`<li><b class="cmd">${c[0]}</b><span>${c[1+km]}</span></li>`).join('');
@@ -846,11 +845,11 @@ function draw(){
  $('chips').innerHTML=PLACES.map((p,i)=>`<button type="button" data-i="${i}">${svg('pin')}${km?p.k:p.n}</button>`).join('');
  goPlace(S.place);goLevel(S.level);
  $('keyList').innerHTML=IDS.map((i,x)=>{const r=RANKS[i],N=cap(i);return`<article class="pd key" id="k-${i}"><div class="f"><img src="img/big-${i}.webp" width="${x?236:494}" height="${x?440:520}" alt="${x?T('can')(r.k[km]):T('star')}" loading="lazy"></div><div class="bd"><h3>${T('kn')(N)}</h3><p>${T('fr')(N,x?2:1)}</p><p class="pr">${usd(cents(KEY_PRICE[i]))} <small>${T('each')}</small></p><button class="btn d" type="button" data-add="${i}" aria-label="${T('add')}: ${T('kn')(N)}">${T('add')}</button>${stepper(i,'k')}</div></article>`}).join('');
- $('packList').innerHTML=Object.keys(PACK).map(i=>{const p=price(i),w=worth(i);return`<article class="pd pk" id="k-${i}"><div class="f"><img src="img/pk-${i}.webp" alt="" loading="lazy"></div><div class="bd"><h3>${NAME[i]}</h3><p>${i==='start'?T('pkS'):T('pkN')(evenly(i),keysIn(i))}</p><ul class="has">${inside(i).map(([k,n])=>`<li><img src="img/key-${k}.webp" width="132" height="132" alt="${n} × ${T('kn')(cap(k))}"><b aria-hidden="true">${n}</b></li>`).join('')}</ul><p class="pr">${usd(p)}${w>p?`<s>${usd(w)}</s><em>${T('save')(usd(w-p))}</em>`:''}</p>${i==='start'?'<button class="btn d" type="button" id="o-start" data-one="start"></button>':`<button class="btn d" type="button" data-add="${i}" aria-label="${T('add')}: ${NAME[i]}">${T('add')}</button>${stepper(i,'k')}`}</div></article>`}).join('');
+ $('packList').innerHTML=Object.keys(PACK).map(i=>`<article class="pd pk" id="k-${i}"><div class="f"><img src="img/pk-${i}.webp" alt="" loading="lazy"></div><div class="bd"><h3>${NAME[i]}</h3><p>${i==='start'?T('pkS'):T('pkN')(evenly(i),keysIn(i))}</p><ul class="has">${inside(i).map(([k,n])=>`<li><img src="img/key-${k}.webp" width="132" height="132" alt="${n} × ${T('kn')(cap(k))}"><b aria-hidden="true">${n}</b></li>`).join('')}</ul><p class="pr">${less(price(i),worth(i))}</p>${i==='start'?'<button class="btn d" type="button" id="o-start" data-one="start"></button>':`<button class="btn d" type="button" data-add="${i}" aria-label="${T('add')}: ${NAME[i]}">${T('add')}</button>${stepper(i,'k')}`}</div></article>`).join('');
  $('petList').innerHTML=PID.map(i=>{const[n,t,l,fx]=PETS[i],[c,k]=TIER[t];return`<article class="pd pt" id="k-${i}"><div class="f"><img src="img/pet-${i}.webp" alt="" loading="lazy"></div><div class="bd"><p class="tier"><b style="--c:${c};--k:${k}">${t}</b>${T('lvS')(l)}</p><h3>${n}</h3><p class="fx">${fx.map((f,x)=>{const from=f.match(/^Fly (\d+)$/),w=from?T('flF')(from[1]):f;return`<span>${STRONG.test(f)?`<b>${w}</b>`:w}${x<fx.length-1?',':''}</span>`}).join(' ')}</p><div class="ch"><p class="pr">${usd(price(i))}</p><button class="btn d" type="button" id="o-${i}" data-one="${i}"></button></div></div></article>`}).join('');
  $('fromSel').innerHTML=['',...IDS.slice(1).reverse()].map(i=>`<option value="${i}">${i?cap(i):T('noR')}</option>`).join('');
  $('rankTabs').innerHTML=IDS.map(i=>`<button type="button" id="g-${i}" data-show="${i}"><img src="img/${i}.webp" alt=""><span><b>${cap(i)}</b><span id="s-${i}"></span></span></button>`).join('');
- $('kp').setAttribute('aria-label',T('paK'));$('kp').innerHTML=IDS.map(i=>`<button type="button" id="pk-${i}" data-pk="${i}" aria-label="${T('kn')(cap(i))}"><img src="img/key-${i}.webp" width="132" height="132" alt=""></button>`).join('');
+ $('ten').innerHTML=PID.map(i=>`<li><img src="img/pet-${i}.webp" alt="${NAME[i]}" loading="lazy"></li>`).join('');$('q-petpack').innerHTML=less(price('petpack'),PID.reduce((n,i)=>n+price(i),0));$('ppL').textContent=T('ppL')(usd(price('petpack')));
  [['gear','gcE'],['house','hnE']].forEach(([i,k])=>$('q-'+i).innerHTML=`${usd(price(i))} <small>${T(k)}</small>`);need();
  $('gearBuy').innerHTML=`<button class="btn d" type="button" data-add="gear" aria-label="${T('add')}: ${NAME.gear}">${T('add')}</button>${stepper('gear','k')}`;
  const ki=i=>`<img class="ki" src="img/key-${i}.webp" width="132" height="132" alt="">`,sp=(k,v)=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`,day=`<span>${T('day')}</span>`;
@@ -889,7 +888,6 @@ document.addEventListener('click',e=>{
  else if(b=q('[data-out]')){const i=b.dataset.out;if(i==='rank')S.rank='';else S.one[i]=0;sync()}
  else if(b=q('[data-show]'))showRank(b.dataset.show);
  else if(b=q('[data-lang]')){S.lang=b.dataset.lang;draw()}
- else if(b=q('[data-pk]')){S.pk=b.dataset.pk;sync()}
  else if(b=q('[data-copy]'))copy(b.dataset.copy);
  else if(q('[data-copyip]'))copy(SERVER_IP);
  /* a link to the place where you are already */

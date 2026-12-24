@@ -15,7 +15,7 @@ for n in('start','set','chest'):
     if there('pk_'+n):sv(high(cut('pk_'+n),520),'pk-'+n)
 if there('cloudbank'):                       # the clouds end in white, so they can stand on a white page
     c=Image.open(O+'cloudbank.png');c=c.crop((0,c.getbbox()[1],c.width,c.height));q=np.array(c).astype(float);h=q.shape[0];t=np.clip((np.arange(h)/h-.30)/.5,0,1)[:,None,None];q[...,:3]=q[...,:3]*(1-t)+255*t;sv(Image.fromarray(q.astype(np.uint8),'RGBA'),'clouds',84)
-for n in('keys','gear','pets'):
+for n in('keys','gear','pets','petpack'):
     if there(n):sv(Image.open(O+n+'.png').convert('RGB'),n,84)
 if there('cut_gear'):sv(high(cut('cut_gear',0),440),'big-gear')
 for n in('allay','parrot','bee','wolf','fox','axolotl','breeze','knight','seraph','archangel'):
