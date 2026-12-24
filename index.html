@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heaven SMP website</title>
+<meta name="claude:search" content="Website and store for the Heaven SMP Minecraft server, in English and Khmer. Players add ranks, keys, key packs, a key party, a chat tag or a house name to an order, see the total and send it on Telegram, compare five ranks, look around the city map and pictures, choose one of 20 dungeon arenas, and find commands, rules and answers. Cinematic 3D block pictures of a golden palace at sunset, with blue, white and gold. Also called a server website, rank store or key shop.">
+<meta name="description" content="Heaven SMP is a Khmer Minecraft survival server with its own city, a dungeon with 20 bosses, ranks and keys.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Outfit:wght@400;500;600;700;800&family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:light;--navy:#0f2553;--night:#0a0b1c;--soft:#54668a;--line:#dde5f1;--tint:#f3f7fd;--sky:#1b6fd6;--gold:#ffc62b;--field:linear-gradient(#1a5cab,#4f9bec 60%,#b3d8ff);--h:68px;--s:52px;--g:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--navy);font:17px/1.55 Outfit,"Kantumruy Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Moul,serif;font-weight:800;line-height:1.1;text-wrap:balance}
+h1,h2,h3{margin:0;outline:0}h3{font-size:19px;font-weight:700;line-height:1.25}
+h1{font-size:clamp(34px,min(4.6vw,7vh),60px)}h2{font-size:clamp(27px,3.3vw,40px)}
+:lang(km) h1,:lang(km) h2{font-weight:400;line-height:1.5}:lang(km) h1{font-size:clamp(28px,4vw,48px)}:lang(km) h2{font-size:clamp(24px,2.9vw,35px)}
+p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+img{max-width:100%;height:auto;display:block}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}.clear :focus-visible,.hero :focus-visible,.ban :focus-visible,footer :focus-visible,#menu :focus-visible,#dungeon :focus-visible,.navy :focus-visible{outline-color:var(--gold)}h1:focus-visible{outline:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:1200px;margin-inline:auto}
+section{padding:clamp(48px,6vw,84px) var(--g)}[data-view=dungeon]{background:var(--night)}
+/* room for the two rows at the top (and the order bar below) when the page moves to a part or the keyboard to a button */
+section,footer,#bosskeys,#know{scroll-margin-top:calc(var(--h) + var(--s) - 1px)}main :is(a,button,input,select,summary){scroll-margin:calc(var(--h) + var(--s) + 14px) 0 90px}.sub a,.sub a:focus{scroll-margin:0}#cart :is(a,button,input,summary){scroll-margin:80px 0 12px}
+.tint{background:var(--tint)}
+.lead{max-width:62ch;margin-top:10px;color:var(--soft);font-size:18px}
+.fine{color:var(--soft);font-size:14px}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:28px}
+.go{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--sky);font-weight:600;text-decoration:none}.go svg{width:19px;height:19px;transition:transform .2s}@media(hover:hover){.go:hover svg,.tile:hover .go svg{transform:translateX(4px)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 22px;border:0;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:600;line-height:1.25;text-align:center;text-decoration:none;transition:background .15s,box-shadow .15s}
+@media(hover:hover){.btn:hover{background:#ffd768}}.btn:active{background:#f2b60f}
+.btn.o{background:#0b1c4559;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffcc}@media(hover:hover){.btn.o:hover{background:#ffffff2e}}
+.btn.d{background:var(--navy);color:#fff}@media(hover:hover){.btn.d:hover{background:#1c3f86}}.btn.d:active{background:#0a1b40}
+.btn.l{background:#fff;box-shadow:inset 0 0 0 1.5px #c3d1e8}@media(hover:hover){.btn.l:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}}
+.btn.d.in{background:#e6f0fd;color:#0f4f9e}@media(hover:hover){.btn.d.in:hover{background:#d8e8fc}}
+.btn:disabled{background:#eef2f8!important;color:#5b6b8b!important;cursor:default}@media(hover:hover){.btn:disabled:hover{background:#eef2f8!important;color:#5b6b8b!important;cursor:default}}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.cmd{display:inline-block;padding:3px 10px;border-radius:7px;background:#e9f0fa;color:var(--navy);font-size:15px;font-weight:600;white-space:nowrap}
+
+/* ---------- header ---------- */
+.head{position:sticky;top:0;z-index:20;height:var(--h);margin-bottom:calc(var(--h)*-1);padding:0 var(--g);background:#fff;border-bottom:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.head .w{display:flex;align-items:center;gap:6px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;color:inherit;font:800 20px/1 Cinzel,serif;text-decoration:none;white-space:nowrap}.brand img{width:48px}
+.head nav{display:flex;align-self:stretch;margin-right:14px}
+.head nav a{position:relative;display:flex;align-items:center;padding:0 15px;color:inherit;font-weight:500;text-decoration:none}
+.head nav a::after{content:"";position:absolute;inset:auto 15px 0;height:3px;border-radius:3px 3px 0 0;background:currentColor;transform:scaleX(0);transition:transform .2s}
+.head nav [aria-current]::after{transform:none}@media(hover:hover){.head nav a:hover::after{transform:none}}.head nav [aria-current]{font-weight:600}.head nav [aria-current]::after{background:var(--gold)}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 11px;border:0;border-radius:10px;background:none;color:inherit;font-weight:500;white-space:nowrap}@media(hover:hover){.ib:hover{background:#0f25530f}}@media(hover:hover){.clear .ib:hover{background:#ffffff24}}
+.ib svg{width:23px;height:23px}
+#bag b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:700;line-height:1}#bag[data-n="0"] b{display:none}
+#burger{display:none}
+.clear{background:none;color:#fff;border-color:#0000}
+[data-view=dungeon] .head:not(.clear),[data-view=dungeon] .sub{background:var(--night);color:#fff;border-color:#262a4d}@media(min-width:601px){[data-view=home] .clear .brand{visibility:hidden}}
+@media(max-width:1080px){.head .ad{display:none}}
+@media(max-width:860px){:root{--h:60px;--s:48px}
+ .head nav,#bag span{display:none}#burger{display:inline-flex;margin-right:-10px}.brand{font-size:18px;gap:8px}.brand img{width:42px}
+ #bag{position:relative}#bag b{position:absolute;right:0;top:1px;min-width:20px;height:20px;padding:0 5px}}
+@media(max-width:345px){.head .brand b{display:none}}
+
+/* ---------- phone menu ---------- */
+#menu{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--navy);color:#fff;overflow-y:auto;overscroll-behavior:contain}
+#menu[open]{animation:down .22s ease-out}@keyframes down{from{opacity:0;transform:translateY(-14px)}}
+.mh{display:flex;align-items:center;height:var(--h);padding:0 var(--g)}#mx{margin-right:-10px}@media(hover:hover){#mx:hover{background:#ffffff1f}}
+#menu nav{padding:6px var(--g) 0}
+#menu nav a{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid #ffffff24;color:#fff;text-decoration:none}
+#menu nav img{width:76px;height:57px;border-radius:9px;object-fit:cover}
+#menu nav b{display:block;font-size:20px;font-weight:600;line-height:1.3}#menu nav small{display:block;color:#b6c8ec;font-size:15px;line-height:1.35}
+#menu nav svg{color:#8fa9da}#menu nav [aria-current] b{color:var(--gold)}
+.mb{display:grid;gap:20px;padding:22px var(--g) 30px}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:#ffffff1a}.lg button{min-height:44px;border:0;border-radius:9px;background:none;color:#fff;font-weight:600}.lg .on{background:#fff;color:var(--navy)}
+.so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.so>*{display:grid;justify-items:center;gap:6px;padding:12px 2px;border:0;border-radius:12px;background:#ffffff1a;color:#fff;font-size:14px;font-weight:500;text-decoration:none}
+.br{fill:currentColor;stroke:none}
+
+/* ---------- section menu ---------- */
+.sub{position:sticky;top:var(--h);z-index:10;padding:0 var(--g);background:#fff;border-bottom:1px solid var(--line)}
+.sub .w{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}.sub .w::-webkit-scrollbar{display:none}
+.sub a{flex:none;display:flex;align-items:center;height:var(--s);color:var(--soft);font-weight:500;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -3px #0000}@media(hover:hover){.sub a:hover{color:var(--navy)}}
+.sub [aria-current]{color:var(--navy);font-weight:600;box-shadow:inset 0 -3px var(--sky)}
+[data-view=dungeon] .sub a{color:#a9b4dd}[data-view=dungeon] .sub [aria-current]{color:#fff}@media(hover:hover){[data-view=dungeon] .sub a:hover{color:#fff}}[data-view=dungeon] .sub [aria-current]{box-shadow:inset 0 -3px var(--gold)}
+@media(max-width:860px){.sub{padding:0}.sub .w{gap:24px;padding:0 var(--g)}}
+
+/* ---------- pictures on top of a page ---------- */
+.hero,.ban{position:relative;display:grid;align-items:end;color:#fff;background:var(--navy);overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after,.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b1c45d1,#0b1c4599 64px,#0b1c4500 170px),linear-gradient(90deg,#0b1c45e0,#0b1c458f 32%,#0b1c4500 62%)}
+.hero .w,.ban .w{position:relative;z-index:1;width:100%}
+.hero .lead,.ban .lead{color:#fff;max-width:44ch}
+.ban{min-height:clamp(340px,34vw,440px);padding-block:calc(var(--h) + 30px) 44px}
+.hero{min-height:min(760px,calc(100vh - 98px));padding-block:calc(var(--h) + 8px) 48px}.hero .bg{object-position:88% 45%}
+.hero .in{width:min(560px,max(48%,340px))}
+.logo{width:clamp(170px,min(18vw,29vh),270px);margin:0 0 6px -14px}
+.hero .lead{margin:12px 0 22px;font-weight:500}
+.ip{display:flex;align-items:center;justify-content:space-between;gap:16px;width:fit-content;max-width:100%;margin-bottom:16px;padding:8px 8px 8px 18px;border-radius:14px;background:#fff;color:var(--navy)}
+.ip small{display:block;color:var(--soft);font-size:14px;line-height:1.25}.ip b{font-size:clamp(18px,2vw,21px);font-weight:600;line-height:1.25;white-space:nowrap}
+.ip .btn{background:#e6f0fd;color:#0f4f9e;padding-inline:16px}@media(hover:hover){.ip .btn:hover{background:#d3e4fb}}.ip svg{width:19px;height:19px}
+.pet i{position:absolute;z-index:1;top:-20px;width:11px;height:11px;background:#ff9fc4;animation:fall 14s linear infinite}
+@keyframes fall{to{transform:translate(-160px,860px) rotate(320deg)}}
+@media(min-width:861px){#shop .bg{object-position:50% 62%}}
+@media(max-width:860px){.pet{display:none}
+ .ban{min-height:0;padding-block:clamp(170px,46vw,300px) 26px}.ban .bg{height:clamp(240px,62vw,390px)}.ban::after{inset:0 0 auto;height:calc(clamp(240px,62vw,390px) + 1px);background:linear-gradient(#0b1c45d1,#0b1c4599 56px,#0b1c4500 140px),linear-gradient(#0f255300 42%,#0f2553)}#shop .bg{object-position:88% 50%}#dungeon .ban{background:var(--night)}#dungeon .ban::after{background:linear-gradient(#0a0b1cd1,#0a0b1c99 56px,#0a0b1c00 140px),linear-gradient(#0a0b1c00 42%,#0a0b1c)}}
+@media(max-width:600px){.hd{gap:6px 16px;margin-bottom:22px}.sp .cmd{padding-inline:8px}
+ .hero{display:block;min-height:0;padding:0 var(--g) 30px}.hero::after{display:none}
+ .hero picture{display:block;position:relative;margin:0 calc(var(--g)*-1)}.hero .bg{position:static;height:clamp(290px,54vh,470px);object-position:50% 65%}
+ .hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b1c45bf,#0b1c458c 52px,#0b1c4500 130px),linear-gradient(#0f255300 44%,#0f2553)}
+ .hero .w{position:static}.hero .in{width:auto;margin-top:-104px}.hero .in>*{position:relative;z-index:1}.hero .logo{display:none}
+ .hero .lead{margin:10px 0 20px;font-size:17px}.hero .ip,.hero .row{max-width:460px}.hero .ip{width:auto}.hero .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .btn{padding-inline:10px}}
+@media(min-width:601px) and (max-width:960px){.hero::after{background:linear-gradient(#0b1c45d1,#0b1c4599 64px,#0b1c4500 170px),linear-gradient(90deg,#0b1c45f0,#0b1c45c4 42%,#0b1c4500 86%)}}
+@media(max-width:345px){.ip{gap:8px;padding-left:12px}.ip b{font-size:16px}.ip .btn{padding-inline:11px}}
+@media(min-width:601px) and (max-height:700px){.logo{width:150px}.hero{padding-bottom:28px}}
+
+/* ---------- home ---------- */
+.facts{padding-block:0;border-bottom:1px solid var(--line)}
+.facts ul{display:grid;grid-template-columns:1.3fr .85fr .85fr 1.3fr}
+.facts li{padding:22px 24px;border-left:1px solid var(--line)}.facts li:first-child{border:0;padding-left:0}
+.facts b{display:block;font-size:27px;font-weight:700;line-height:1.2}.facts span{color:var(--soft);font-size:16px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cat{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;transition:box-shadow .2s,border-color .2s}
+@media(hover:hover){.cat:hover,.pd:hover{border-color:#b9cae6;box-shadow:0 12px 30px #0f25531c}}
+.cat .f{height:200px}.cat .f img{height:172px;object-fit:contain}.cat .f.cv img{height:100%;width:100%;object-fit:cover}
+.cat>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 16px}.cat span{color:var(--soft);font-size:16px}.cat svg{color:var(--sky)}
+.promo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 40px;margin-top:20px;padding:0 clamp(20px,6vw,90px) 0 clamp(20px,4vw,48px);border-radius:16px;background:linear-gradient(100deg,#0f2553,#1b5fb8);color:#fff;overflow:hidden}
+.promo>div{padding:30px 0}.promo img{height:220px;width:auto;margin:14px 0 -6px}.promo .lead{margin:6px 0 18px;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:var(--navy);color:#fff;text-decoration:none}
+.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}@media(hover:hover){.tile:hover>img{transform:scale(1.04)}}
+.tile div{position:relative;width:100%;padding:90px 26px 16px;background:linear-gradient(#0b1c4500,#0b1c45eb)}
+.tile h3{font:800 clamp(23px,2.3vw,30px)/1.15 Cinzel,Moul,serif}.tile p{margin-top:5px;max-width:44ch}.tile .go{color:var(--gold)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li{padding:15px 0 15px 16px}.facts li:nth-child(odd){border:0;padding-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}.facts b{font-size:21px}.facts span{display:block;font-size:15px;line-height:1.35}
+ .cats{gap:12px}.cat .f{height:132px}.cat .f img{height:114px}.cat>div:last-child{padding:12px 13px 13px}.cat h3{font-size:17px}.cat span{font-size:15px}.cat svg{width:19px}
+ .promo{gap:4px;margin-top:12px;padding:0 6px 0 18px}.promo>div{padding:22px 0}.promo img{height:auto;width:112px;margin:10px 0}.promo h2{font-size:22px}.promo .lead{margin:4px 0 14px;font-size:16px;line-height:1.4}.promo .btn{padding-inline:14px;min-height:46px}
+ .tiles{grid-template-columns:minmax(0,1fr);gap:14px}.tile div{padding:80px 18px 10px}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;counter-reset:s}
+.steps li{position:relative;counter-increment:s;display:grid;grid-template:auto 1fr/44px minmax(0,1fr);gap:0 16px}
+.steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-size:19px;font-weight:600}
+.steps b{padding-top:8px;font-size:19px;font-weight:700;line-height:1.35}.steps span{color:var(--soft)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:24px}.steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:52px;bottom:-16px;width:2px;background:var(--line)}}
+
+/* ---------- shop ---------- */
+.f{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--field)}
+.f::after{content:"";position:absolute;inset:auto 0 -1px;height:64px;background:url(img/clouds.webp) 30% 0/420px auto repeat-x}.f.cv::after{display:none}
+.f img{position:relative;z-index:1;width:auto;transition:transform .3s}@media(hover:hover){.pd:hover .f img,.cat:hover .f:not(.cv) img{transform:translateY(-4px)}}
+.pd{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;transition:box-shadow .2s,border-color .2s}
+.bd{display:flex;flex-direction:column;flex:1;gap:6px;padding:16px 18px 18px}
+.bd p{color:var(--soft);font-size:15px;line-height:1.45;text-wrap:pretty}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-top:auto!important;padding:4px 0 6px;color:var(--navy)!important;font-size:25px!important;font-weight:700;line-height:1.2!important}.pr small{font-size:15px;font-weight:400;color:var(--soft)}
+.pr s{font-size:16px;font-weight:400;color:var(--soft)}.pr em{align-self:center;padding:4px 9px;border-radius:6px;background:#fff1c7;color:#5d4300;font-size:14px;font-style:normal;font-weight:600}
+.bd .btn{width:100%;padding-inline:8px}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.key .f{height:196px}.key .f img{height:160px}
+.step{display:grid;grid-template-columns:48px minmax(36px,1fr) 48px;height:48px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #c3d1e8;overflow:hidden}
+.step button{display:grid;place-items:center;border:0;background:none;color:var(--navy)}@media(hover:hover){.step button:hover{background:#e9f0fa}}.step svg{width:20px;height:20px}
+.step input{width:100%;border:0;background:none;text-align:center;font-size:18px;font-weight:600}
+@media(max-width:1000px){.keys{grid-template-columns:repeat(6,minmax(0,1fr))}.key{grid-column:span 2}.key:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:640px){.keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.key{grid-column:auto!important}.key .f{height:138px}.key .f img{height:116px}.bd{padding:13px 13px 14px}.key:first-child{grid-column:1/-1!important;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}.key:first-child .f{height:auto;min-height:196px}.key:first-child .f img{height:150px}.key:first-child .bd{padding:18px 16px}.key:first-child h3{font-size:21px}.key .pr{font-size:22px!important}.key .btn{font-size:16px}}
+
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pk .f{height:236px}.pk .f img{height:212px;max-width:none}.pk h3{font-size:22px}.pk .bd{gap:9px}
+.has{display:flex;gap:6px}.has li{position:relative;width:46px;border-radius:9px;background:#172653}.has img{width:100%;padding:3px 6px 6px 3px}
+.has b{position:absolute;right:5px;bottom:1px;color:#fff;font:400 23px/1 "Jersey 15",Outfit,sans-serif;text-shadow:2px 2px 0 #0b1c45}
+@media(max-width:900px){.packs{grid-template-columns:minmax(0,1fr);gap:14px}.pk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.pk .f{height:auto;min-height:250px}}
+@media(max-width:600px){.pk{grid-template-columns:122px minmax(0,1fr)}.pk .f{min-height:0}.pk .f img{height:auto;width:112px;object-fit:contain}.pk[id=k-set] .f img{width:auto;height:112px}.pk h3{font-size:20px}.has{gap:4px}.has li{width:38px}.has b{font-size:20px}.pr em{padding:3px 7px}.pk .pr{gap:3px 6px}}
+
+.upg{display:flex;align-items:center;gap:12px 18px}.upg b{display:block;font-weight:600;line-height:1.35}.upg small{color:var(--soft);font-size:15px}
+select{flex:none;min-height:48px;padding:8px 42px 8px 15px;border:1.5px solid #c3d1e8;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2553' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;font-size:16px;font-weight:600;appearance:none;-webkit-appearance:none;cursor:pointer}
+.rt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:16px 16px 0 0;background:var(--tint);overflow:hidden}
+.rt button{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 8px;border:0;border-right:1px solid var(--line);background:none;text-align:start;box-shadow:inset 0 -3px #0000}.rt button:last-child{border:0}
+@media(hover:hover){.rt button:hover{background:#fff}}.rt .on{background:#fff;box-shadow:inset 0 3px var(--sky)}
+.rt img{width:46px;height:46px;object-fit:contain}.rt .off{color:var(--soft)}.rt .off img{opacity:.45}.rt b{display:block;font-weight:600;line-height:1.25}.rt span span{color:var(--soft);font-size:16px}.rt s{display:none}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;background:#fff;overflow:hidden}
+.rk .f{min-height:470px}.rk .f::after{height:130px;background-size:760px auto}.rk .f img{height:min(400px,86%);width:auto;object-fit:contain}.rk.all .f img{height:auto;width:min(90%,520px)}
+.rk .bd{gap:0;padding:30px 34px 32px}
+.rk h3{font:800 clamp(30px,3.2vw,42px)/1.1 Cinzel,serif}.rk .pr{margin:8px 0 10px!important;padding:0;font-size:32px!important}.rk .pr s{font-size:20px}
+.sp>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.sp dt{color:var(--soft);font-size:16px}.sp dd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-weight:600;line-height:1.4}.sp dd span{color:var(--soft);font-weight:400}.sp dd .ki:first-child+div{flex:1}.sp dd .ki+.ki~div{flex-basis:100%}
+.ki{width:38px;height:38px;padding:2px;border:2px solid var(--gold);border-radius:8px;background:#172653}
+.kit{position:relative;margin:6px 0 18px}.kit img{width:100%;border-radius:8px}.kit i{position:absolute;border:3px solid var(--gold);border-radius:7px;box-shadow:0 0 0 2px var(--navy),0 0 0 5px #ffc62b80}
+.rk .btn{margin-top:auto}
+@media(max-width:900px){.rk{grid-template-columns:minmax(0,1fr)}.rk .f{min-height:0;height:300px}.rk .f img{height:262px}.rk .f::after{height:84px;background-size:560px auto}.rk.all .f img{width:auto;height:250px}.rt button{flex-direction:column;gap:5px;padding:10px 2px 9px;text-align:center}}
+@media(max-width:600px){.upg{width:100%;margin-top:14px;justify-content:space-between}.rt b{font-size:14px;letter-spacing:-.01em}.rt span span{font-size:14px}.rt img{width:36px;height:36px}.rk .f{height:246px}.rk .f img{height:212px}.rk.all .f img{height:auto;width:88%}.rk .bd{padding:20px 16px 18px}.sp>div{grid-template-columns:96px minmax(0,1fr);gap:4px 12px;padding:9px 0}.sp dt{font-size:15px}.ki{width:34px;height:34px}}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:center;font-weight:600}
+th:first-child{width:25%;padding-left:0;text-align:start}tbody th small{display:block;color:var(--soft);font-size:15px;font-weight:400}
+thead img{height:54px;width:auto;margin:0 auto 7px;object-fit:contain}thead th{font-weight:600;border-bottom:2px solid var(--navy)}
+td b{font-size:19px;font-weight:600}td small{display:block;color:var(--soft);font-size:14px;font-weight:400}td .ki{width:34px;height:34px;margin:0 auto 4px}
+.y{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e1edfd;color:var(--sky)}.y svg{width:17px;height:17px;stroke-width:3}
+.n{display:inline-block;width:14px;height:2px;border-radius:2px;background:#a9b7cf}
+@media(max-width:700px){table,thead,tbody{display:block}tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}th,td{padding:10px 0;border:0}
+ thead tr{border-bottom:2px solid var(--navy)}thead th:first-child{display:none}thead th{width:auto!important;padding:0 0 9px;font-size:14px;text-align:center!important}thead img{height:40px}
+ tbody th{grid-column:1/-1;width:auto!important;padding:12px 0 0;font-size:16px}tbody th small{display:inline;margin-left:8px}td{padding:7px 0 12px}td b{font-size:18px}td small{font-size:13px;line-height:1.3}}
+
+.mo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:18px}
+.pc{position:relative;width:100%;aspect-ratio:16/9;object-fit:cover;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover}
+.xc h3{font-size:22px}.xc .bd{gap:9px;padding:20px 22px 22px}.xc .bd>p:first-of-type{font-size:16px}
+.kp,.sw{display:flex;gap:9px;margin:3px 0}.kp button,.sw button{min-width:0;height:auto;aspect-ratio:1}
+.kp button{flex:0 1 52px;padding:3px;border:2px solid #172653;border-radius:10px;background:#172653}.kp .on{border-color:#fff;box-shadow:0 0 0 3px var(--sky)}
+.sw button{flex:0 1 46px;padding:4px;border:2px solid #c3d1e8;border-radius:50%;background:var(--c) content-box}.sw .on{padding:3px;border:3px solid var(--navy)}
+.xc label{margin-bottom:-4px;font-weight:600}
+.er{color:#b3261e!important;font-weight:600}.er:empty{display:none}
+.chat,.holo{position:absolute;color:#fff;font-family:"Jersey 15","Kantumruy Pro",sans-serif;font-weight:400;font-variant-ligatures:none;text-shadow:1.5px 1.5px 0 #222}
+.chat{left:0;right:12%;bottom:7%;font-size:clamp(20px,1.9vw,25px);line-height:1.35}
+.chat p{width:fit-content;max-width:100%;padding:0 12px;background:#0000008f;color:#fff;font-size:inherit;line-height:inherit}
+.chat b,.holo b{font-weight:400;overflow-wrap:anywhere}
+.holo{left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:84%;padding:9px 20px 11px;background:#00000099;text-align:center;font-size:clamp(18px,1.65vw,22px);line-height:1.25}
+.holo b{display:block;color:#ffb521;font-size:clamp(27px,2.9vw,38px);line-height:1.1}.holo span{color:#cf9bff}.holo i{color:#6ff2f2;font-style:normal}
+@media(max-width:760px){.mo{grid-template-columns:minmax(0,1fr);gap:14px}.xc .bd{padding:16px 16px 18px}}
+@media(max-width:400px){.kp{gap:6px}.sw{gap:4px}}
+#bar{display:none}
+@media(max-width:860px){#bar{position:fixed;inset:auto 12px 12px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:0 10px 30px #0f255366;font-weight:600}body:has(#bar:not([hidden])) footer{padding-bottom:104px}}
+
+/* ---------- city ---------- */
+.mapg{display:grid;grid-template:"m ." 1fr "m h" auto "m c" auto "m t" auto "m ." 1.3fr/minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,64px)}
+.mapg h2{grid-area:h;align-self:end}.map{grid-area:m;overflow:hidden;aspect-ratio:1;border-radius:16px}
+.map img{width:100%;transform-origin:0 0;transition:transform .8s ease}
+.chips{grid-area:c;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:20px 0 18px}
+.chips button{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--soft);font-weight:500;text-align:start}.chips svg{width:20px;height:20px}
+@media(hover:hover){.chips button:hover{color:var(--navy)}}.chips .on{color:var(--sky);font-weight:600}
+#ptxt{grid-area:t;min-height:3.2em;font-size:18px}
+.navy{background:var(--navy);color:#fff}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;scroll-snap-align:start;position:relative}.gal img{width:100%;aspect-ratio:16/8.4;object-fit:cover;border-radius:16px}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:60px 24px 18px;border-radius:0 0 16px 16px;background:linear-gradient(#0b1c4500,#0b1c45d9);font-size:20px;font-weight:600}
+.gn{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:16px}.gn p{margin:0 auto 0 0;color:#b6c8ec;font-size:15px}
+.gn button{flex:none;display:grid;place-items:center;width:48px;height:48px;border:1.5px solid #ffffff59;border-radius:50%;background:none;color:#fff}@media(hover:hover){.gn button:hover{background:#fff;color:var(--navy)}}
+.hg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,5vw,64px);align-items:start}
+.hs{border-top:2px solid var(--navy)}
+.hs li{display:grid;grid-template-columns:14px minmax(0,1fr) minmax(0,1.3fr) 76px;align-items:center;gap:0 16px;min-height:62px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hs i{width:14px;height:14px;border-radius:4px;background:var(--c)}.hs span{font-size:18px;font-weight:600}.hs small{color:var(--soft);font-size:16px}.hs b{font-size:21px;font-weight:700;text-align:end}
+.nl li{position:relative;padding:0 0 14px 30px}.nl svg{position:absolute;left:0;top:4px;width:19px;height:19px;color:var(--sky)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.box{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 30px 30px;border:1px solid var(--line);border-radius:16px;background:#fff}.box p{color:var(--soft)}.box .cmd{margin-top:auto}
+@media(max-width:920px){.hg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.mapg{grid-template:"h" "c" "m" "t"/minmax(0,1fr)}.chips{display:flex;gap:8px;margin:14px calc(var(--g)*-1) 16px;padding:0 var(--g);overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips svg{display:none}.chips button{flex:none;min-height:44px;padding:0 15px;border:1.5px solid #c3d1e8;border-radius:22px}.chips button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+ #ptxt{margin-top:14px;font-size:17px}.gal img{aspect-ratio:4/3}.gal figcaption{padding:50px 16px 12px;font-size:18px}.two{grid-template-columns:minmax(0,1fr)}.two{gap:14px}.box{padding:20px}
+ .hs li{grid-template-columns:14px minmax(0,1fr) auto;min-height:64px}.hs i{grid-row:span 2}.hs span{font-size:17px;line-height:1.3}.hs small{grid-column:2;font-size:15px;line-height:1.3}.hs b{grid-area:1/3/3/4}}
+
+/* ---------- dungeon ---------- */
+#dungeon{background:var(--night);color:#fff}#dungeon .lead{color:#d3daf5}
+.dv{display:grid;grid-template:"a b" auto "c b" 1fr/minmax(0,1fr) minmax(0,1fr);gap:18px clamp(20px,3.4vw,48px)}
+.dv figure{grid-area:a;position:relative}.dv figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.dv figcaption{position:absolute;inset:auto 0 0;padding:70px 22px 18px;border-radius:0 0 16px 16px;background:linear-gradient(#0a0b1c00,#0a0b1ce6)}
+.dv figcaption b{display:block;font:800 clamp(23px,2.8vw,34px)/1.15 Cinzel,Moul,serif}.dv figcaption span{font-weight:500}
+.pick{grid-area:b}.star{position:relative;margin:14px 0 0 -2%;width:104%}.star img{width:100%}
+.star button{position:absolute;translate:-50% -50%;display:grid;place-items:center;width:clamp(34px,8.8%,54px);aspect-ratio:1;padding:0;border:2px solid #0000;border-radius:50%;background:none}
+.star span{padding:2px 6px;border-radius:8px;background:#0a0b1cd9;color:#fff;font-size:14px;font-weight:700;line-height:1.2}@media(hover:hover){.star button:hover{border-color:#fff}}
+.star .on{border-color:var(--t);box-shadow:0 0 0 3px #0a0b1c,0 0 0 5px var(--t)}.star .on span{background:var(--t);color:#0a0b1c}
+.info{grid-area:c;align-self:start;padding:4px 22px 18px;border:1px solid #2a2f57;border-radius:16px;background:#12142b}
+.info dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:16px}.info dl>div{grid-column:span 2}.info dl>div:nth-child(n+4){grid-column:span 3}.info dl>div{padding:14px 10px 12px 0;border-bottom:1px solid #2a2f57}
+.info dt{color:#a9b4dd;font-size:15px}.info dd{font-size:18px;font-weight:600;line-height:1.35}
+.info p{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.info i{display:inline-block;margin:3px 4px 3px 0;padding:4px 11px;border-radius:7px;background:var(--t,#272c56);color:#fff;font-size:16px;font-style:normal;font-weight:500}.info i[style]{color:#0a0b1c}
+#dungeon section+section{padding-top:0}
+#dungeon .steps li::before{background:#272c56}#dungeon .steps span{color:#b9c3e8}#dungeon .steps li::after{background:#272c56}
+#dungeon .two{gap:44px clamp(28px,5vw,64px)}#dungeon .two p{margin:10px 0 18px;color:#d3daf5}
+.kc4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kc4 li{padding:12px 16px;border:1px solid #2a2f57;border-radius:12px;background:#12142b}.kc4 b{display:block;font-size:19px;color:var(--gold)}
+.gk{margin-top:8px}.gk li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid #2a2f57}.gk svg{position:absolute;left:0;top:15px;width:19px;height:19px;color:var(--gold)}
+#dungeon .fine{margin-top:34px;color:#a9b4dd}
+@media(max-width:820px){.dv{grid-template:"a" "b" "c"/minmax(0,1fr)}}
+@media(max-width:760px){.star span{font-size:13px;padding:1px 5px}.info{padding:2px 16px 16px}.info dl>div{grid-column:span 3!important}.info dl>div:first-child{grid-column:1/-1!important}.info dd{font-size:17px}.kc4 li{padding:11px 13px}}
+
+/* ---------- help ---------- */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px)}
+.cl li{display:grid;grid-template-columns:168px minmax(0,1fr);gap:14px;align-items:center;min-height:54px;padding:8px 0;border-bottom:1px solid var(--line)}.cl .cmd{justify-self:start}
+.ru{counter-reset:r}.ru li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);padding:15px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}.ru li::before{content:counter(r);color:var(--sky);font-weight:700}
+.sd{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:24px clamp(28px,5vw,64px);align-items:start}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:12px 0;font-size:18px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:0 5px 5px 0;border:solid var(--sky);border-width:0 2.5px 2.5px 0;rotate:45deg;transition:rotate .2s}[open]>summary::after{rotate:225deg;margin-bottom:-5px}
+details p{padding:0 44px 20px 0;max-width:72ch;color:var(--soft)}
+@media(max-width:760px){.cl,.sd{grid-template-columns:minmax(0,1fr)}.cl li{grid-template-columns:150px minmax(0,1fr)}}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(44px,5vw,68px) var(--g) 34px;background:var(--navy);color:#fff}
+.fg{display:grid;grid-template-columns:minmax(312px,1.2fr) minmax(0,.6fr) minmax(0,.6fr) minmax(376px,1.5fr);gap:36px 40px}
+footer h2{margin-bottom:12px;font:600 17px/1.4 Outfit,"Kantumruy Pro",sans-serif!important}footer .ip{gap:12px}footer .ip b{font-size:18px}footer .brand{font-size:22px;margin-bottom:18px}footer .brand img{width:62px}
+footer li a{display:inline-block;padding:9px 0;color:#c6d5f3;text-decoration:none}@media(hover:hover){footer li a:hover{color:#fff;text-decoration:underline}}
+.con{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.con>:first-child{grid-column:1/-1}
+.con>*{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 13px;border:1px solid #ffffff2e;border-radius:12px;background:none;color:#fff;text-align:start;text-decoration:none}@media(hover:hover){.con>*:hover{background:#ffffff17}}
+.con small{display:block;color:#b6c8ec;font-size:14px;line-height:1.3}.con b{display:block;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
+footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid #ffffff2e;color:#b6c8ec}
+@media(max-width:1180px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>:first-child,.fg>:last-child{grid-column:1/-1}.fg>:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}footer .brand,footer .ip{margin-bottom:0}.fg>:last-child{order:-1}.fg>:first-child{order:-2}}
+@media(max-width:600px){.con>*{gap:9px;padding:8px 10px}.con b{font-size:15px;letter-spacing:-.01em}.con svg{width:20px;height:20px}.fg>:first-child .ip{width:100%}}
+@media(max-width:374px){.con{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- order ---------- */
+#cart{width:min(470px,100vw);height:100vh;height:100dvh;max-width:none;max-height:none;margin:0 0 0 auto;padding:0;border:0;color:var(--navy);background:#fff;overflow-y:auto;overscroll-behavior:contain}
+#cart[open]{animation:in .25s ease-out}@keyframes in{from{transform:translateX(60px);opacity:0}}
+dialog::backdrop{background:#081c4599}
+@media(max-width:860px){html:has(dialog[open]){overflow:hidden}}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 14px 0 24px;background:#fff;border-bottom:1px solid var(--line)}.dh h2{font-size:24px}
+.db{padding:4px 24px 30px}
+.li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li .f{width:60px;height:60px;border-radius:10px}.li .f img{max-width:50px;height:52px;object-fit:contain}.li .f::after{height:16px;background-size:100px auto}.li .f.cv img{width:100%;max-width:none;height:100%;object-fit:cover}
+.li b{display:block;font-size:17px;font-weight:600;line-height:1.3}.li small{display:block;color:var(--soft);font-size:15px;line-height:1.35}
+.li .step{grid-template-columns:44px 38px 44px;height:44px}
+.li .del{min-height:44px;padding:6px 10px;border:0;border-radius:9px;background:none;color:#0f4f9e;font-weight:500}@media(hover:hover){.li .del:hover{background:#e9f0fa}}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;font-size:19px;font-weight:600}.tot b{font-size:34px;font-weight:700;line-height:1}
+.db label{font-weight:600}
+#mcname,.ti{width:100%;min-height:50px;margin:6px 0 4px;padding:8px 14px;border:1.5px solid #c3d1e8;border-radius:10px;background:#fff;font-size:17px;font-weight:500}#mcname::placeholder,.ti::placeholder{color:#6d7d9c;opacity:1}
+[aria-invalid=true]{border-color:#c4322b!important}
+#nerr{display:block;min-height:1.6em;font-size:16px}
+.db .btn{width:100%;margin-top:12px}.db .btn svg{width:20px;height:20px}
+.db details{margin-top:16px;border:0}.db summary{font-size:16px;min-height:48px}
+#msg{margin:0 0 14px;padding:14px;border-radius:12px;background:var(--tint);font:400 16px/1.55 Outfit,"Kantumruy Pro",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.none{padding:34px 0 10px;text-align:center;font-size:18px;font-weight:500}
+#toast{position:fixed;left:50%;bottom:92px;z-index:99;translate:-50% 0;width:max-content;max-width:min(430px,90vw);padding:12px 20px;border-radius:12px;background:#081c45;color:#fff;font-weight:500;box-shadow:0 10px 30px #0f255366;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+dialog #toast{bottom:24px}
+@media(min-width:861px){#toast{bottom:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pet{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-view="home">
+<svg style="display:none" aria-hidden="true">
+ <!-- icons: Lucide (ISC licence) and Simple Icons (CC0) -->
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+ <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+ <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+ <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+</svg>
+
+<header class="head clear" id="head"><div class="w">
+ <a class="brand" href="#home" aria-label="Heaven SMP"><img src="img/logo.webp" width="640" height="640" alt=""><b>Heaven SMP</b></a>
+ <nav aria-label="Main"><a href="#home" data-v="home" data-k="nHome">Home</a><a href="#shop" data-v="shop" data-k="nShop">Shop</a><a href="#city" data-v="city" data-k="nCity">City</a><a href="#dungeon" data-v="dungeon" data-k="nDun">Dungeon</a><a href="#help" data-v="help" data-k="nHelp">Help</a></nav>
+ <button class="ib ad" type="button" data-ip data-copyip hidden><b></b><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+ <button class="ib" id="lang" type="button" lang="km">ខ្មែរ</button>
+ <button class="ib" id="bag" type="button" data-n="0"><svg aria-hidden="true"><use href="#i-bag"/></svg><span data-k="order">Order</span><b id="cnt">0</b></button>
+ <button class="ib" id="burger" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+
+<dialog id="menu">
+ <div class="mh"><a class="brand" href="#home" aria-label="Heaven SMP"><img src="img/logo.webp" width="640" height="640" loading="lazy" alt=""><b>Heaven SMP</b></a><button class="ib" id="mx" type="button"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <nav aria-label="Menu">
+  <a href="#home" data-v="home"><img src="img/m-home.webp" width="228" height="171" loading="lazy" alt=""><span><b data-k="nHome"></b><small data-k="mHome">A Khmer survival server</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+  <a href="#shop" data-v="shop"><img src="img/m-shop.webp" width="228" height="171" loading="lazy" alt=""><span><b data-k="nShop"></b><small data-k="mShop">Keys, ranks and more</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+  <a href="#city" data-v="city"><img src="img/m-city.webp" width="228" height="171" loading="lazy" alt=""><span><b data-k="nCity"></b><small data-k="mCity">Map, pictures, houses and market</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+  <a href="#dungeon" data-v="dungeon"><img src="img/m-dungeon.webp" width="228" height="171" loading="lazy" alt=""><span><b data-k="nDun"></b><small data-k="mDun">20 boss arenas</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+  <a href="#help" data-v="help"><img src="img/m-help.webp" width="228" height="171" loading="lazy" alt=""><span><b data-k="nHelp"></b><small data-k="mHelp">How to join, commands and rules</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+ </nav>
+ <div class="mb">
+  <div class="ip" data-ip hidden style="width:auto;margin:0"><div><small data-k="ipL"></small><b></b></div><button class="btn" type="button" data-copyip><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-k="copy"></span></button></div>
+  <div class="lg" role="group" aria-label="Language"><button type="button" data-lang="km" lang="km">ខ្មែរ</button><button type="button" data-lang="en" lang="en">English</button></div>
+  <div class="so"><a href="https://t.me/hourapx"><svg class="br" aria-hidden="true"><use href="#i-telegram"/></svg>Telegram</a><a href="https://www.tiktok.com/@168from_arisan"><svg class="br" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><button type="button" data-copy="arisanapx"><svg class="br" aria-hidden="true"><use href="#i-discord"/></svg>Discord</button></div>
+ </div>
+</dialog>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" id="home">
+ <section class="hero">
+  <picture><source media="(max-width:600px)" srcset="img/hero-phone.webp"><img class="bg" src="img/hero.webp" width="2200" height="1200" alt="The golden palace of Heaven City at sunset, with lamps, trees and a red bridge"></picture>
+  <span class="pet" id="pet" aria-hidden="true"></span>
+  <div class="w"><div class="in">
+   <img class="logo" src="img/logo.webp" width="640" height="640" alt="Heaven SMP">
+   <h1 tabindex="-1" data-k="h1">A Khmer survival server with its own city</h1>
+   <p class="lead" data-k="sub">Build, fight and live with friends on Minecraft Java 1.21.11.</p>
+   <div class="ip" data-ip hidden><div><small data-k="ipL">Server address</small><b></b></div><button class="btn" type="button" data-copyip><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-k="copy">Copy</span></button></div>
+   <div class="row"><a class="btn" href="#shop" data-k="open">Open the shop</a><a class="btn o" href="#join" data-k="nJoin">How to join</a></div>
+  </div></div>
+ </section>
+ <section class="facts"><ul class="w"><li><b>1600 × 1600</b><span data-k="f0">blocks of city and farms</span></li><li><b>75</b><span data-k="f1">city houses</span></li><li><b>20</b><span data-k="f2">boss arenas</span></li><li><b>5</b><span data-k="f3">ranks with a daily kit</span></li></ul></section>
+ <section><div class="w">
+  <div class="hd"><h2 data-k="shH">Heaven shop</h2><a class="go" href="#shop"><span data-k="sAll">See all</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></div>
+  <div class="cats" id="cats"></div>
+  <div class="promo"><div><h2 data-k="neH">New player?</h2><p class="lead" id="neP"></p><a class="btn" href="#packs" data-k="neB">See the pack</a></div><img src="img/pk-start.webp" width="372" height="520" loading="lazy" alt="Open green gift box with a star key, a white candle and a pink candle"></div>
+ </div></section>
+ <section class="tint"><div class="w">
+  <div class="hd"><h2 data-k="exH">Places to explore</h2></div>
+  <div class="tiles">
+   <a class="tile" href="#city"><img src="img/market.webp" width="1600" height="900" loading="lazy" alt="Night market with hundreds of lanterns"><div><h3>Heaven City</h3><p data-k="t1">Buy a house, rent a market stall and trade with other players.</p><span class="go"><span data-k="t1b">Visit the city</span><svg aria-hidden="true"><use href="#i-go"/></svg></span></div></a>
+   <a class="tile" href="#dungeon"><img src="img/d0.webp" width="1200" height="750" loading="lazy" alt="Dungeon hub at night with a glowing fountain and coloured gates"><div><h3>Heaven Dungeon</h3><p data-k="t2">Beat 20 bosses, win Boss Keys and trade them for HeavenAbility powers.</p><span class="go"><span data-k="t2b">See the arenas</span><svg aria-hidden="true"><use href="#i-go"/></svg></span></div></a>
+  </div>
+ </div></section>
+ <section><div class="w">
+  <div class="hd"><h2 data-k="nJoin">How to join</h2><a class="go" href="#help"><span data-k="heH">Need help?</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></div>
+  <ol class="steps" id="j1"></ol>
+ </div></section>
+</div>
+
+<!-- ================= SHOP ================= -->
+<div class="view" id="shop" hidden>
+ <section class="ban"><img class="bg" src="img/keys.webp" width="1800" height="900" loading="lazy" alt="Five keys on stands in a sky temple: a star and four candles"><div class="w">
+  <h1 tabindex="-1" data-k="shH">Heaven shop</h1>
+  <p class="lead" data-k="shP">Choose ranks, keys and more. Send your order on Telegram, and we answer you there.</p>
+ </div></section>
+ <nav class="sub" aria-label="Shop"><div class="w"><a href="#keys" data-k="jK">Keys</a><a href="#packs" data-k="jG">Key packs</a><a href="#ranks" data-k="jR">Ranks</a><a href="#compare" data-k="jC">Compare ranks</a><a href="#more" data-k="jE">More items</a><a href="#howto" data-k="jB">How to buy</a></div></nav>
+ <section id="keys"><div class="w">
+  <div class="hd"><div><h2 data-k="jK">Keys</h2><p class="lead" data-k="kyP">The same keys as in the rank kits. Buy as many as you like.</p></div></div>
+  <div class="keys" id="keyList"></div>
+ </div></section>
+ <section class="tint" id="packs"><div class="w">
+  <div class="hd"><div><h2 data-k="jG">Key packs</h2><p class="lead" data-k="pkP">More keys for a lower price.</p></div></div>
+  <div class="packs" id="packList"></div>
+ </div></section>
+ <section id="ranks"><div class="w">
+  <div class="hd"><div><h2 data-k="rkH">Season ranks</h2><p class="lead" data-k="rkP">Claim your kit once every 24 hours. Higher ranks get more land and more commands.</p></div>
+   <label class="upg" for="fromSel"><span><b data-k="upH">Do you have a rank now?</b><small data-k="upP">Choose it and pay only the difference.</small></span><select id="fromSel"></select></label></div>
+  <div class="rt" id="rankTabs" role="group" aria-label="Ranks"></div>
+  <div id="rankList"></div>
+ </div></section>
+ <section class="tint" id="compare"><div class="w">
+  <div class="hd"><h2 data-k="jC">Compare ranks</h2></div>
+  <table><thead id="th"></thead><tbody id="tb"></tbody></table>
+ </div></section>
+ <section id="more"><div class="w">
+  <div class="hd"><div><h2 data-k="jE">More items</h2><p class="lead" data-k="moP">Give something to every player, or get something only for you.</p></div></div>
+  <div class="mo">
+   <article class="pd xc"><img class="pc" src="img/party.webp" width="1200" height="750" loading="lazy" alt="Candle keys and star keys fall from the sky over the night market">
+    <div class="bd"><h3>Key Party</h3><p data-k="paP">One key for every player online. Everyone sees your name in chat.</p><div class="kp" id="kp" role="group"></div><p class="pr" id="q-party"></p><button class="btn d" type="button" id="o-party" data-one="party"></button></div></article>
+   <article class="pd xc"><img class="pc" src="img/two.webp" width="1200" height="750" loading="lazy" alt="A golden 2× made of blocks shines over the dungeon hub at night">
+    <div class="bd"><h3>2× Dungeon Day</h3><p data-k="boP">For 24 hours, dungeon play time counts 2× and monsters drop 2× loot. Every player gets it.</p><p class="pr" id="q-boost"></p><button class="btn d" type="button" id="o-boost" data-one="boost"></button></div></article>
+   <article class="pd xc"><div class="pc"><img src="img/gate.webp" width="1600" height="900" loading="lazy" alt=""><div class="chat" aria-hidden="true"><p>Sok: <span data-k="c1">Hi everyone!</span></p><p><span class="me"></span> <b id="tagV"></b>: <span data-k="c2">Boss fight tonight!</span></p><p>Sok: <span data-k="c3">Nice tag!</span></p></div></div>
+    <div class="bd"><h3>Chat Tag</h3><p data-k="taP">Your own tag next to your name in chat. Choose the word and the colour.</p><label for="tagT" data-k="taL">Your tag</label><input class="ti" id="tagT" maxlength="14" placeholder="Dragon" autocomplete="off" spellcheck="false" aria-describedby="tagE rule"><div class="sw" id="sw" role="group"></div><p class="er" id="tagE" role="alert"></p><p class="pr" id="q-tag"></p><button class="btn d" type="button" id="o-tag" data-one="tag"></button></div></article>
+   <article class="pd xc"><div class="pc"><img src="img/house.webp" width="1200" height="800" loading="lazy" alt=""><div class="holo" aria-hidden="true"><b id="houseV"></b><span>Avatar</span> • 64 × 56<br><i>Home of <span class="me"></span></i></div></div>
+    <div class="bd"><h3>House Name</h3><p data-k="hnP">Your house gets the name you want. Everyone sees it at your gate. You need a house in Heaven City.</p><label for="houseT" data-k="hnL">House name</label><input class="ti" id="houseT" maxlength="24" placeholder="Dragon Palace" autocomplete="off" spellcheck="false" aria-describedby="houseE rule"><p class="er" id="houseE" role="alert"></p><p class="pr" id="q-house"></p><button class="btn d" type="button" id="o-house" data-one="house"></button></div></article>
+  </div>
+  <p class="fine" id="rule" data-k="moN">Please use English letters for tags and names. No bad words and no staff names.</p>
+ </div></section>
+ <section class="tint" id="howto"><div class="w">
+  <div class="hd"><h2 data-k="jB">How to buy</h2></div>
+  <ol class="steps">
+   <li><b data-k="b1">Make your order</b><span data-k="b1p">Add what you want, then write your Minecraft name.</span></li>
+   <li><b data-k="b2">Send it on Telegram</b><span data-k="b2p">The message is already written. You only press send.</span></li>
+   <li><b data-k="b3">Pay and play</b><span data-k="b3p">We tell you how to pay. Then you get everything in the game.</span></li>
+  </ol>
+ </div></section>
+</div>
+
+<!-- ================= CITY ================= -->
+<div class="view" id="city" hidden>
+ <section class="ban"><img class="bg" src="img/houses.webp" width="1600" height="900" loading="lazy" alt="Khmer block houses with dark and green roofs"><div class="w">
+  <h1 tabindex="-1">Heaven City</h1>
+  <p class="lead" data-k="cityP">A Khmer city with 75 houses, a player market, safe trading, temples and lantern streets. Type /city to start.</p>
+ </div></section>
+ <nav class="sub" aria-label="City"><div class="w"><a href="#map" data-k="jM">Map</a><a href="#pictures" data-k="jP">Pictures</a><a href="#houses" data-k="jH">House prices</a><a href="#market" data-k="jT">Market and trade</a></div></nav>
+ <section id="map"><div class="w mapg">
+  <h2 data-k="mapH">Explore the map</h2>
+  <div class="chips" id="chips"></div>
+  <div class="map"><img id="mapi" src="img/map.webp" width="2000" height="2000" loading="lazy" alt="Heaven City map from above"></div>
+  <p id="ptxt" aria-live="polite"></p>
+ </div></section>
+ <section class="navy" id="pictures"><div class="w">
+  <div class="hd"><h2 data-k="jP">Pictures</h2></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="City pictures">
+   <figure><img src="img/owner.webp" width="1600" height="900" alt="A huge golden Khmer palace above the trees at sunset" loading="lazy"><figcaption data-k="g1">Royal Lotus Citadel</figcaption></figure>
+   <figure><img src="img/apsara.webp" width="1600" height="900" alt="Tall white and gold Apsara statue above the trees" loading="lazy"><figcaption data-k="g2">Apsara Garden</figcaption></figure>
+   <figure><img src="img/wat.webp" width="1600" height="900" alt="Pagoda with a red and green roof covered in lamps" loading="lazy"><figcaption data-k="g4">Wat Heaven Pagoda</figcaption></figure>
+   <figure><img src="img/market.webp" width="1600" height="900" alt="Night market with hundreds of lanterns" loading="lazy"><figcaption data-k="g5">Night Market</figcaption></figure>
+   <figure><img src="img/silk.webp" width="1600" height="900" alt="Path between rows of glowing lanterns" loading="lazy"><figcaption data-k="g6">Silk Lantern Lane</figcaption></figure>
+   <figure><img src="img/gate.webp" width="1600" height="900" alt="Stone gate tower with a carved face" loading="lazy"><figcaption data-k="g7">East Gate</figcaption></figure>
+  </div>
+  <div class="gn"><p data-k="picN">3D pictures made from the real city builds, with shader light.</p><button id="gp" type="button" aria-label="Previous picture"><svg aria-hidden="true"><use href="#i-back"/></svg></button><button id="gx" type="button" aria-label="Next picture"><svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
+ </div></section>
+ <section id="houses"><div class="w">
+  <div class="hd"><div><h2 data-k="jH">House prices</h2><p class="lead" data-k="hoP">You pay with money from the game, not real money. Type /city to buy a house.</p></div></div>
+  <div class="hg"><ul class="hs" id="hs"></ul>
+  <ul class="nl"><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="ho1">Each player can own one house.</span></li><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="ho2">A higher rank can also buy the houses of lower ranks.</span></li><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="ho3">Sell your house back to the city and get 75% of the price.</span></li><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="ho4">21 more houses are for creators and staff.</span></li></ul></div>
+ </div></section>
+ <section class="tint" id="market"><div class="w two">
+  <div class="box"><h2 data-k="maH">Player market</h2><p data-k="maP">Rent one stall for 5M for 7 days. Sell up to 9 items, even when you are offline. The market keeps 5% of each sale.</p><b class="cmd">/market</b></div>
+  <div class="box"><h2 data-k="trH">Safe trade</h2><p data-k="trP">Stand within 10 blocks of the other player. Type /trade and their name.</p><b class="cmd">/trade Dara</b></div>
+ </div></section>
+</div>
+
+<!-- ================= DUNGEON ================= -->
+<div class="view" id="dungeon" hidden>
+ <section class="ban"><img class="bg" src="img/d0.webp" width="1200" height="750" loading="lazy" alt="Dungeon hub at night with a glowing fountain and coloured gates"><div class="w">
+  <h1 tabindex="-1">Heaven Dungeon</h1>
+  <p class="lead" data-k="dP">One safe hub, 5 wings and 20 boss arenas. Every level has its own arena, boss and monsters. It is always night there.</p>
+ </div></section>
+ <nav class="sub" aria-label="Dungeon"><div class="w"><a href="#arenas" data-k="sAr">Arenas</a><a href="#fight" data-k="dH">How a fight works</a><a href="#bosskeys" data-k="kH">Get Boss Keys</a><a href="#know" data-k="gH">Good to know</a></div></nav>
+ <section id="arenas" style="padding-top:clamp(40px,5vw,68px)"><div class="w dv">
+  <figure><img id="dimg" src="img/d20.webp" width="1200" height="750" loading="lazy" alt=""><figcaption><b id="dn"></b><span id="db"></span></figcaption></figure>
+  <div class="pick"><h2 style="font-size:clamp(23px,2.6vw,31px)" data-k="dPick">Choose an arena</h2>
+   <div class="star" id="lv" role="group" aria-label="Dungeon levels"><img src="img/star.webp" width="1400" height="1164" loading="lazy" alt=""></div></div>
+  <div class="info" aria-live="polite"><dl id="facts"></dl><p><b id="needT"></b><span id="need"></span></p></div>
+ </div></section>
+ <section id="fight"><div class="w">
+  <div class="hd"><h2 data-k="dH">How a fight works</h2></div>
+  <ol class="steps">
+   <li><b data-k="d1">Round 1</b><span data-k="d1p">Kill 10 to 20 monsters.</span></li>
+   <li><b data-k="d2">Round 2</b><span data-k="d2p">Kill 20 to 30 monsters.</span></li>
+   <li><b data-k="d3">Boss round</b><span data-k="d3p">Beat the giant boss and pick up the Boss Keys it drops. If 4 or more players fight, 2 bosses come.</span></li>
+  </ol>
+ </div></section>
+ <section><div class="w"><div class="two">
+  <div id="bosskeys"><h2 data-k="kH">Get Boss Keys</h2>
+   <p data-k="kP">Trade Boss Keys for HeavenAbility powers with the Dungeon Master in the hub. Bosses drop them, and you can also make them from monster loot. Each level has its own keys.</p>
+   <ol class="kc4"><li><b data-k="k1">64 loot</b><span>= 1 Grade 1 Key</span></li><li><b>3 Grade 1</b><span>= 1 Grade 2 Key</span></li><li><b>3 Grade 2</b><span>= 1 Grade 3 Key</span></li><li><b>3 Grade 3</b><span>= 1 Boss Key</span></li></ol></div>
+  <div id="know"><h2 data-k="gH">Good to know</h2>
+   <ul class="gk"><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="w1">Type /dungeon to open the menu.</span></li><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="w2">PvP is off in the whole dungeon.</span></li><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="w3">If you die, you drop your items.</span></li><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="w4">After a win, wait 30 minutes before you fight in the same arena again.</span></li><li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-k="w5">Stuck in a fight? Type /dungeon giveup.</span></li></ul></div>
+  </div>
+  <p class="fine" data-k="dPic">3D pictures made from the plugin's own building code, with shader light.</p>
+ </div></section>
+</div>
+
+<!-- ================= HELP ================= -->
+<div class="view" id="help" hidden>
+ <section class="ban"><img class="bg" src="img/silk.webp" width="1600" height="900" loading="lazy" alt="Path between rows of glowing lanterns"><div class="w">
+  <h1 tabindex="-1" data-k="heH">Need help?</h1>
+  <p class="lead" data-k="heP">How to join, commands, rules and answers.</p>
+ </div></section>
+ <nav class="sub" aria-label="Help"><div class="w"><a href="#join" data-k="nJoin">How to join</a><a href="#commands" data-k="coT">Commands</a><a href="#rules" data-k="ruH">Server rules</a><a href="#questions" data-k="quH">Questions</a><a href="#contact" data-k="coH">Talk to us</a></div></nav>
+ <section id="join"><div class="w">
+  <div class="hd"><h2 data-k="nJoin">How to join</h2><div class="ip" data-ip hidden style="margin:0;border:1px solid var(--line)"><div><small data-k="ipL">Server address</small><b></b></div><button class="btn" type="button" data-copyip><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-k="copy">Copy</span></button></div></div>
+  <ol class="steps" id="j2"></ol>
+  <p style="margin-top:24px" data-noip><a class="btn" href="https://t.me/hourapx" data-k="ask">Ask for the server address on Telegram</a></p>
+ </div></section>
+ <section class="tint" id="commands"><div class="w"><div class="hd" style="margin-bottom:14px"><h2 data-k="coT">Commands</h2></div><ul class="cl" id="cl"></ul></div></section>
+ <section id="rules"><div class="w sd">
+  <h2 data-k="ruH">Server rules</h2>
+  <ol class="ru"><li><span data-k="r1">Be kind. No hate and no bullying.</span></li><li><span data-k="r2">No hacks, x-ray or cheat clients.</span></li><li><span data-k="r3">Do not steal or break other players' builds.</span></li><li><span data-k="r4">No spam and no ads for other servers.</span></li><li><span data-k="r5">Listen to the staff. Ask if you need help.</span></li></ol>
+ </div></section>
+ <section class="tint" id="questions"><div class="w sd"><h2 data-k="quH">Questions</h2><div id="qa"></div></div></section>
+</div>
+</main>
+
+<footer id="contact"><div class="w">
+ <div class="fg">
+  <div><a class="brand" href="#home" aria-label="Heaven SMP"><img src="img/logo.webp" width="640" height="640" loading="lazy" alt=""><b>Heaven SMP</b></a><div class="ip" data-ip hidden><div><small data-k="ipL">Server address</small><b></b></div><button class="btn" type="button" data-copyip><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-k="copy">Copy</span></button></div></div>
+  <div><h2 data-k="nShop">Shop</h2><ul><li><a href="#keys" data-k="jK">Keys</a></li><li><a href="#packs" data-k="jG">Key packs</a></li><li><a href="#ranks" data-k="jR">Ranks</a></li><li><a href="#more" data-k="jE">More items</a></li></ul></div>
+  <div><h2 data-k="fSrv">Server</h2><ul><li><a href="#city" data-k="nCity">City</a></li><li><a href="#dungeon" data-k="nDun">Dungeon</a></li><li><a href="#rules" data-k="ruH">Server rules</a></li><li><a href="#questions" data-k="quH">Questions</a></li></ul></div>
+  <div><h2 data-k="coH">Talk to us</h2><div class="con">
+   <a href="https://t.me/hourapx"><svg class="br" aria-hidden="true"><use href="#i-telegram"/></svg><span><small>Telegram</small><b>hourapx</b></span></a>
+   <a href="https://www.tiktok.com/@168from_arisan"><svg class="br" aria-hidden="true"><use href="#i-tiktok"/></svg><span><small>TikTok</small><b>168from_arisan</b></span></a>
+   <button type="button" data-copy="arisanapx"><svg class="br" aria-hidden="true"><use href="#i-discord"/></svg><span><small>Discord</small><b>arisanapx</b></span></button>
+  </div></div>
+ </div>
+ <p class="fine">NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+</div></footer>
+
+<div id="bar" hidden><span id="barT"></span><button class="btn" type="button" id="barB" data-k="seeO">See my order</button></div>
+
+<dialog id="cart" aria-labelledby="ct">
+ <div class="dh"><h2 id="ct" data-k="yo">Your order</h2><button class="ib" id="x" type="button"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="db">
+  <div id="lines"></div>
+  <div id="none" hidden><p class="none" data-k="empty">Your order is empty.</p><button class="btn" type="button" id="toShop" data-k="open">Open the shop</button></div>
+  <form id="pay" novalidate>
+   <p class="tot"><span data-k="total">Total</span><b id="sum"></b></p>
+   <label for="mcname" data-k="bName">Your Minecraft name</label>
+   <input id="mcname" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="nerr nhint">
+   <p class="er" id="nerr" role="alert"></p>
+   <p class="fine" id="nhint" data-k="friend">Buying for a friend? Write your friend's name.</p>
+   <a class="btn" id="tg" href="https://t.me/hourapx"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-k="send">Send on Telegram</span></a>
+   <button class="btn l" id="copyMsg" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-k="bCopy">Copy message</span></button>
+   <p class="fine" style="margin-top:14px" data-k="after">Telegram opens with your message. If it is empty, press Copy message and paste it there.</p>
+   <details id="see"><summary data-k="seeM">See the message</summary><pre id="msg"></pre></details>
+  </form>
+ </div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ============ CHANGE THESE ============ */
+const SERVER_IP='heavensmp.lol:62077';   // your server address and port
+const RANK_PRICE={heaven:20,arktitep:15,tevada:10,warrior:6,avatar:4};      // in dollars
+const KEY_PRICE={heaven:.5,arktitep:.4,tevada:.3,warrior:.2,avatar:.1};     // in dollars, for 1 key
+const PACK={start:{usd:1,has:{heaven:1,warrior:2,avatar:5}},                // Starter Pack: price and keys inside
+ set:{usd:1.25,has:{heaven:1,arktitep:1,tevada:1,warrior:1,avatar:1}},      // Key Set
+ chest:{usd:6,has:{heaven:5,arktitep:5,tevada:5,warrior:5,avatar:5}}};      // Key Chest
+const PARTY_KEYS=20;                          // Key Party price = the price of 20 keys
+const MORE_PRICE={boost:3,tag:2,house:1};     // 2× Dungeon Day, Chat Tag, House Name, in dollars
+/* ====================================== */
+
+const KM={nHome:'ទំព័រដើម',nShop:'ហាង',nCity:'ទីក្រុង',nDun:'Dungeon',nHelp:'ជំនួយ',order:'កម្ម៉ង់',nJoin:'របៀបចូលលេង',menu:'ម៉ឺនុយ',mHome:'ម៉ាស៊ីនមេ Survival ខ្មែរ',mShop:'Key, Rank និងរបស់ផ្សេងទៀត',mCity:'ផែនទី រូបភាព ផ្ទះ និងផ្សារ',mDun:'សង្វៀន Boss 20',mHelp:'របៀបចូលលេង ពាក្យបញ្ជា និងច្បាប់',fSrv:'ម៉ាស៊ីនមេ',sAll:'មើលទាំងអស់',sAr:'សង្វៀន',fromP:v=>`ចាប់ពី ${v}`,
+h1:'ម៉ាស៊ីនមេ Survival ខ្មែរ ដែលមានទីក្រុងផ្ទាល់ខ្លួន',sub:'សាងសង់ ប្រយុទ្ធ និងរស់នៅជាមួយមិត្តភក្តិ លើ Minecraft Java 1.21.11។',ipL:'អាសយដ្ឋានម៉ាស៊ីនមេ',copy:'ចម្លង',open:'ចូលហាង',
+f0:'ប្លុក ទីក្រុង និងស្រែ',f1:'ផ្ទះក្នុងទីក្រុង',f2:'សង្វៀន Boss',f3:'Rank មាន Kit រាល់ថ្ងៃ',exH:'កន្លែងដើរលេង',t1:'ទិញផ្ទះ ជួលតូបក្នុងផ្សារ និងដោះដូរជាមួយអ្នកលេងផ្សេង។',t1b:'ទៅមើលទីក្រុង',t2:'ឈ្នះ Boss 20 យក Boss Key ទៅដូរថាមពល HeavenAbility។',t2b:'មើលសង្វៀន',
+shH:'ហាង Heaven',shP:'ជ្រើសរើស Rank, Key និងរបស់ផ្សេងទៀត។ ផ្ញើការកម្ម៉ង់តាម Telegram ហើយយើងនឹងតបទៅអ្នកនៅទីនោះ។',jK:'Key',jR:'Rank',jC:'ប្រៀបធៀប Rank',jB:'របៀបទិញ',kyP:'ដូចគ្នានឹង Key ក្នុង Kit របស់ Rank។ ទិញប៉ុន្មានក៏បាន។',
+rkH:'Rank ប្រចាំរដូវកាល',rkP:'យក Kit បានម្តងរៀងរាល់ 24 ម៉ោង។ Rank ខ្ពស់ បានដី និងពាក្យបញ្ជាច្រើនជាង។',
+b1:'បង្កើតការកម្ម៉ង់',b1p:'បន្ថែមអ្វីដែលអ្នកចង់បាន រួចសរសេរឈ្មោះ Minecraft របស់អ្នក។',b2:'ផ្ញើតាម Telegram',b2p:'សារសរសេររួចហើយ។ អ្នកគ្រាន់តែចុចផ្ញើ។',b3:'បង់ប្រាក់ ហើយលេង',b3p:'យើងប្រាប់អ្នកពីរបៀបបង់ប្រាក់។ បន្ទាប់មក អ្នកទទួលបានរបស់ទាំងអស់ក្នុងហ្គេម។',
+neH:'អ្នកលេងថ្មី?',neP:(n,p)=>`យក Starter Pack៖ ${n} Key តម្លៃ ${p}។`,neB:'មើល Starter Pack',jG:'កញ្ចប់ Key',pkP:'បាន Key ច្រើនជាង ក្នុងតម្លៃថោកជាង។',pkS:'សម្រាប់អ្នកលេងថ្មី។ ម្នាក់ទិញបានតែម្តង។',pkN:(q,n)=>`Key ទាំង 5 ប្រភេទ មួយមុខ ${q}។ សរុប ${n} Key។`,save:v=>`សន្សំ ${v}`,
+upH:'តើអ្នកមាន Rank ហើយឬនៅ?',upP:'ជ្រើសរើស Rank ដែលអ្នកមាន ហើយបង់តែប្រាក់បន្ថែម។',noR:'មិនទាន់មាន',have:'អ្នកមាន Rank នេះហើយ',low:'ទាបជាង Rank របស់អ្នក',upf:r=>`ឡើងពី ${r}`,out:n=>`បានដក ${n} ចេញពីការកម្ម៉ង់`,
+jE:'របស់ផ្សេងទៀត',moP:'ជូនអ្វីមួយដល់អ្នកលេងទាំងអស់ ឬយកអ្វីដែលសម្រាប់តែអ្នក។',moN:'សូមប្រើអក្សរអង់គ្លេសសម្រាប់ Tag និងឈ្មោះ។ ហាមពាក្យមិនល្អ និងឈ្មោះក្រុមការងារ។',
+paP:'អ្នកលេងម្នាក់ៗដែលកំពុង online បាន Key មួយ។ គ្រប់គ្នាឃើញឈ្មោះអ្នកក្នុង Chat។',paK:'ជ្រើសរើស Key',paE:r=>`${r} Key ម្នាក់ 1`,paM:r=>`Key Party ជាមួយ ${r} Key`,boP:'រយៈពេល 24 ម៉ោង ម៉ោងលេងក្នុង Dungeon រាប់ 2 ដង ហើយសត្វចម្លែកទម្លាក់ Loot 2 ដង។ អ្នកលេងទាំងអស់ទទួលបានដូចគ្នា។',boE:'សម្រាប់ 24 ម៉ោង',
+taP:'Tag ផ្ទាល់ខ្លួននៅជិតឈ្មោះអ្នកក្នុង Chat។ ជ្រើសរើសពាក្យ និងពណ៌។',taL:'Tag របស់អ្នក',taC:'ពណ៌',taE:'សម្រាប់ Tag 1',taN:'សូមសរសេរ Tag ជាមុនសិន។',hnP:'ដាក់ឈ្មោះផ្ទះតាមចិត្តអ្នក។ គ្រប់គ្នាឃើញវានៅច្រកផ្ទះ។ អ្នកត្រូវមានផ្ទះក្នុង Heaven City។',hnL:'ឈ្មោះផ្ទះ',hnE:'សម្រាប់ឈ្មោះ 1',hnN:'សូមសរសេរឈ្មោះផ្ទះជាមុនសិន។',c1:'សួស្តីទាំងអស់គ្នា!',c2:'យប់នេះវាយ Boss!',c3:'Tag ស្អាតណាស់!',
+cityP:'ទីក្រុងខ្មែរ មានផ្ទះ 75 ផ្សារអ្នកលេង ការដោះដូរមានសុវត្ថិភាព វត្ត និងផ្លូវគោម។ វាយ /city ដើម្បីចាប់ផ្តើម។',jM:'ផែនទី',jP:'រូបភាព',jH:'តម្លៃផ្ទះ',jT:'ផ្សារ និងការដោះដូរ',mapH:'មើលផែនទី',
+picN:'រូប 3D ធ្វើពីសំណង់ពិតក្នុងទីក្រុង ជាមួយពន្លឺ Shader។',g1:'Royal Lotus Citadel',g2:'សួនអប្សរា',g4:'វត្ត Heaven',g5:'ផ្សាររាត្រី',g6:'ផ្លូវគោមសូត្រ',g7:'ច្រកខាងកើត',
+hoP:'អ្នកបង់ដោយលុយក្នុងហ្គេម មិនមែនលុយពិតទេ។ វាយ /city ដើម្បីទិញផ្ទះ។',ho1:'អ្នកលេងម្នាក់មានផ្ទះបានមួយ។',ho2:'Rank ខ្ពស់ក៏អាចទិញផ្ទះរបស់ Rank ទាបជាងបានដែរ។',ho3:'លក់ផ្ទះឱ្យទីក្រុងវិញ បាន 75% នៃតម្លៃ។',ho4:'មានផ្ទះ 21 ទៀត សម្រាប់អ្នកបង្កើតវីដេអូ និងក្រុមការងារ។',
+maH:'ផ្សារអ្នកលេង',maP:'ជួលតូបមួយ តម្លៃ 5M រយៈពេល 7 ថ្ងៃ។ លក់របស់បានដល់ 9 មុខ ទោះអ្នកមិននៅក្នុងហ្គេមក៏ដោយ។ ផ្សារយក 5% នៃការលក់នីមួយៗ។',trH:'ដោះដូរសុវត្ថិភាព',trP:'ឈរក្នុងចម្ងាយ 10 ប្លុកពីអ្នកលេងម្នាក់ទៀត។ វាយ /trade និងឈ្មោះគេ។',
+dP:'Hub សុវត្ថិភាពមួយ ផ្លូវ 5 និងសង្វៀន Boss 20។ កម្រិតនីមួយៗមានសង្វៀន Boss និងសត្វចម្លែកផ្ទាល់ខ្លួន។ ទីនោះយប់ជានិច្ច។',dPick:'ជ្រើសរើសសង្វៀន',
+dH:'របៀបប្រយុទ្ធ',d1:'ជុំទី 1',d1p:'សម្លាប់សត្វចម្លែក 10 ទៅ 20។',d2:'ជុំទី 2',d2p:'សម្លាប់សត្វចម្លែក 20 ទៅ 30។',d3:'ជុំ Boss',d3p:'ឈ្នះ Boss យក្ស រួចរើស Boss Key ដែលវាទម្លាក់។ បើអ្នកលេង 4 នាក់ឡើងទៅប្រយុទ្ធ នឹងមាន Boss 2។',
+kH:'យក Boss Key',kP:'យក Boss Key ទៅដូរថាមពល HeavenAbility ជាមួយ Dungeon Master ក្នុង Hub។ Boss ទម្លាក់ Key ហើយអ្នកក៏អាចផ្សំវាពីរបស់ដែលសត្វចម្លែកទម្លាក់បានដែរ។ កម្រិតនីមួយៗមាន Key ផ្ទាល់ខ្លួន។',k1:'Loot 64',
+gH:'គួរដឹង',w1:'វាយ /dungeon ដើម្បីបើក Menu។',w2:'គ្មាន PvP ក្នុង Dungeon ទាំងមូល។',w3:'បើអ្នកស្លាប់ របស់របររបស់អ្នកនឹងធ្លាក់។',w4:'ក្រោយឈ្នះ ត្រូវរង់ចាំ 30 នាទី មុនប្រយុទ្ធក្នុងសង្វៀនដដែលម្តងទៀត។',w5:'ចេញពីការប្រយុទ្ធមិនបាន? វាយ /dungeon giveup។',dPic:'រូប 3D ធ្វើពីកូដសាងសង់របស់ Plugin ជាមួយពន្លឺ Shader។',
+lvl:'កម្រិត',boss:'Boss',hp:'ឈាម Boss',size:'ទំហំសង្វៀន',back:'Boss ត្រឡប់មកវិញក្រោយ',win:'រង្វាន់',start:'ចាប់ផ្តើមនៅទីនេះ',final:'Boss ចុងក្រោយ',pvp:'PvP',off:'បិទ',afk:'AFK Shrine',afk2:'ម៉ោងលេងរាប់លឿន 1.5 ដង',dm:'Dungeon Master',dm2:'ឡើងកម្រិត និងដូរ Key',gates:'ច្រកបើកនៅកម្រិត',top:'នេះជាកម្រិតខ្ពស់បំផុត។',
+wing:n=>`ផ្លូវពណ៌${n}`,up:n=>`ដើម្បីឡើងកម្រិត ${n}៖`,min:m=>m%60?(m>60?`${m/60|0} ម៉ោង ${m%60} នាទី`:`${m} នាទី`):`${m/60} ម៉ោង`,keyn:n=>`Boss Key ${n}`,nd:[n=>`ឈ្នះ Boss ${n} ដង`,t=>`លេង ${t}`,n=>`សម្លាប់សត្វចម្លែក ${n}`,n=>`វាយ Boss ${n} Damage`,n=>`ផ្សំ Key ${n}`],
+heH:'ត្រូវការជំនួយ?',heP:'របៀបចូលលេង ពាក្យបញ្ជា ច្បាប់ និងចម្លើយ។',ask:'សួរអាសយដ្ឋានម៉ាស៊ីនមេតាម Telegram',coT:'ពាក្យបញ្ជា',quH:'សំណួរ',
+ruH:'ច្បាប់ម៉ាស៊ីនមេ',r1:'គោរពគ្នា។ ហាមប្រមាថ និងធ្វើបាបអ្នកដទៃ។',r2:'ហាមប្រើ hack, x-ray ឬកម្មវិធីបន្លំ។',r3:'ហាមលួច ឬបំផ្លាញសំណង់អ្នកដទៃ។',r4:'ហាម spam និងផ្សាយពាណិជ្ជកម្មម៉ាស៊ីនមេផ្សេង។',r5:'ស្តាប់តាមក្រុមការងារ។ សួរបើត្រូវការជំនួយ។',
+coH:'ទាក់ទងមកយើង',yo:'ការកម្ម៉ង់របស់អ្នក',empty:'មិនទាន់មានអ្វីក្នុងការកម្ម៉ង់ទេ។',total:'សរុប',bName:'ឈ្មោះ Minecraft របស់អ្នក',friend:'ទិញឱ្យមិត្តភក្តិ? សរសេរឈ្មោះមិត្តរបស់អ្នក។',send:'ផ្ញើតាម Telegram',bCopy:'ចម្លងសារ',after:'Telegram នឹងបើកជាមួយសាររបស់អ្នក។ បើវាទទេ សូមចុច «ចម្លងសារ» រួចបិទភ្ជាប់នៅទីនោះ។',seeM:'មើលសារ',seeO:'មើលការកម្ម៉ង់',
+close:'បិទ',copied:'បានចម្លង',hand:'សូមចម្លងដោយដៃ៖ ',added:'បានដាក់ក្នុងការកម្ម៉ង់',one:r=>`ការកម្ម៉ង់មួយយកបាន Rank មួយ។ បានប្តូរទៅ ${r}។`,name1:'សូមសរសេរឈ្មោះ Minecraft ជាមុនសិន។',less:'ដក 1',more:'ថែម 1',qty:'ចំនួន',del:'ដកចេញ',add:'ដាក់ក្នុងការកម្ម៉ង់',inO:'មានក្នុងការកម្ម៉ង់',items:n=>`${n} មុខ`,
+kn:n=>`${n} Key`,each:'ក្នុងមួយ',star:'ផ្កាយ',can:c=>`ទៀនពណ៌${c}`,fr:(r,n)=>`Rank ${r} បាន ${n} ឥតគិតថ្លៃ រាល់ថ្ងៃ`,rn:r=>`Rank ${r}`,
+sLand:'ដី',land:n=>`${n} chunks`,sKit:'Kit',sKey:'Key ក្នុង Kit',sFree:'បន្ថែមទៀត',kit:r=>`Kit ${r}`,all:'Kit របស់គ្រប់ Rank',day:'ម្តងរៀងរាល់ 24 ម៉ោង',nocmd:'គ្មានពាក្យបញ្ជាពិសេស',rkey:(r,c)=>`${r} Key 2 <span>ទៀនពណ៌${c}</span>`,akey:'Key របស់ Rank នីមួយៗ 2 <span>ក្នុង Kit ទាំង 4</span>',hkey:'Heaven Key 1',book:'សៀវភៅ Wind Burst I 1',
+cP:'តម្លៃ',cL:'ដី (chunks)',cK:'Key ក្នុង Kit រៀងរាល់ 24 ម៉ោង',cH:'ផ្ទះក្នុងទីក្រុងដែលអាចទិញបាន',worth:v=>`ស្មើ ${v}`,'/anvil':'បើក Anvil គ្រប់ទីកន្លែង','/craft':'បើកតុ Craft គ្រប់ទីកន្លែង','/ec':'បើក Ender Chest គ្រប់ទីកន្លែង','/fly':'ហោះហើរ',yes:'មាន',no:'គ្មាន',
+hn:n=>`ផ្ទះ ${n}`,nor:'មិនត្រូវការ Rank',ned:'ត្រូវការ Rank',
+hi:'សួស្តី! ខ្ញុំចង់ទិញ៖',tot:'សរុប៖',nm:'ឈ្មោះ Minecraft៖',lk:(r,n)=>`${r} Key × ${n}`,lp:(p,n)=>`${p} × ${n}`,of:q=>`Key មួយមុខ ${q}`,mix:a=>a.map(([k,n])=>`${cap(k)} ${n}`).join(', ')};
+const EN={menu:'Menu',fromP:v=>`From ${v}`,lvl:'Level',boss:'Boss',hp:'Boss health',size:'Arena size',back:'Boss comes back after',win:'Reward',start:'Start here',final:'Final boss',pvp:'PvP',off:'Off',afk:'AFK Shrine',afk2:'Play time counts 1.5× faster',dm:'Dungeon Master',dm2:'Level up and trade keys',gates:'Gates open at level',top:'This is the top level.',
+wing:n=>`${n} wing`,up:n=>`To reach level ${n}:`,min:m=>m%60?(m>60?`${m/60|0} h ${m%60} min`:`${m} minutes`):m>60?`${m/60} hours`:'1 hour',keyn:n=>`${n} Boss Key${n>1?'s':''}`,nd:[n=>`Beat the boss ${n} times`,t=>`Play ${t}`,n=>`Kill ${n} monsters`,n=>`Deal ${n} boss damage`,n=>`Make ${n} key${n>1?'s':''}`],
+close:'Close',copied:'Copied',hand:'Copy by hand: ',added:'Added to your order',one:r=>`One rank for each order. Changed to ${r}.`,name1:'Write the Minecraft name first.',less:'1 less',more:'1 more',qty:'How many',del:'Remove',add:'Add to order',inO:'In your order',items:n=>`${n} item${n>1?'s':''}`,
+kn:n=>`${n} Key`,each:'each',star:'The star',can:c=>`The ${c} candle`,fr:(r,n)=>`${n} free a day with ${r} rank`,rn:r=>`${r} rank`,
+sLand:'Land',land:n=>`${n} chunks`,sKit:'Claim kit',sKey:'Keys in the kit',sFree:'Also free',kit:r=>`${r} kit`,all:'The kits of all 4 ranks',day:'once every 24 hours',nocmd:'No special commands',rkey:(r,c)=>`2 ${r} Keys <span>the ${c} candle</span>`,akey:'2 of each rank key <span>in the 4 kits</span>',hkey:'1 Heaven Key',book:'1 Wind Burst I book',
+cP:'Price',cL:'Land chunks',cK:'Kit keys every 24 hours',cH:'City houses you can buy',worth:v=>`worth ${v}`,'/anvil':'Open an anvil anywhere','/craft':'Open a crafting table anywhere','/ec':'Open your Ender Chest anywhere','/fly':'Fly',yes:'Yes',no:'No',
+hn:n=>`${n} houses`,nor:'No rank needed',ned:'Rank needed',
+hi:'Hi! I want to buy:',tot:'Total:',nm:'Minecraft name:',lk:(r,n)=>`${n} ${r} Key${n>1?'s':''}`,lp:(p,n)=>`${n} ${p}${n>1?'s':''}`,of:q=>`${q} of each key`,mix:a=>a.map(([k,n])=>`${n} ${cap(k)}`).join(', ')+' Keys',
+neP:(n,p)=>`Get the Starter Pack: ${n} keys for ${p}.`,pkS:'For new players. One for each player.',pkN:(q,n)=>`${q} of each key. ${n} keys in all.`,save:v=>`Save ${v}`,noR:'No rank',have:'You have this rank',low:'Lower than your rank',upf:r=>`upgrade from ${r}`,out:n=>`Removed from your order: ${n}`,
+paK:'Choose the key',paE:r=>`for 1 ${r} Key each`,paM:r=>`Key Party with ${r} Keys`,boE:'for 24 hours',taC:'Colour',taE:'for 1 tag',taN:'Write your tag first.',hnE:'for 1 name',hnN:'Write the house name first.'};
+const JOIN=[['Open Minecraft Java','Use version 1.21.11.','បើក Minecraft Java','ប្រើកំណែ 1.21.11។'],['Add the server',SERVER_IP?`Click Multiplayer, then Add Server. Paste ${SERVER_IP} with the numbers at the end.`:'Click Multiplayer, then Add Server. Paste the server address.','បន្ថែមម៉ាស៊ីនមេ',SERVER_IP?`ចុច Multiplayer រួច Add Server។ បិទភ្ជាប់ ${SERVER_IP} ទាំងលេខខាងចុង។`:'ចុច Multiplayer រួច Add Server។ បិទភ្ជាប់អាសយដ្ឋានម៉ាស៊ីនមេ។'],['Join and play','Double-click Heaven SMP in your list. See you inside!','ចូលលេង','ចុចពីរដងលើ Heaven SMP ក្នុងបញ្ជី។ ជួបគ្នាខាងក្នុង!']];
+const CMDS=[['/city','Open the city menu','បើក Menu ទីក្រុង'],['/myhome','Open your house menu','បើក Menu ផ្ទះរបស់អ្នក'],['/market','Rent a stall, sell and buy','ជួលតូប លក់ និងទិញ'],['/trade Dara','Trade with the player Dara','ដោះដូរជាមួយអ្នកលេងឈ្មោះ Dara'],['/dungeon','Open the dungeon menu','បើក Menu Dungeon'],['/dungeon hub','Go to the safe hub','ទៅ Hub សុវត្ថិភាព'],['/dungeon boss','See the bosses and timers','មើល Boss និងម៉ោង'],['/dungeon craft','Make Boss Keys from loot','ផ្សំ Boss Key ពី Loot'],['/dungeon top','See the best players','មើលអ្នកលេងល្អបំផុត'],['/dungeon leave','Leave the dungeon','ចេញពី Dungeon']];
+const QA=[['I can not join. What can I do?',`Use Minecraft Java 1.21.11 and check the address${SERVER_IP?`: ${SERVER_IP}. You need the numbers at the end too`:''}. If it still does not work, write to us on Telegram.`,'ខ្ញុំចូលមិនបាន។ តើត្រូវធ្វើម៉េច?',`ប្រើ Minecraft Java 1.21.11 ហើយពិនិត្យអាសយដ្ឋាន${SERVER_IP?`៖ ${SERVER_IP}។ ត្រូវមានលេខខាងចុងផងដែរ`:''}។ បើនៅតែមិនបាន សូមសរសេរមកយើងតាម Telegram។`],
+['How do I get what I buy?','We give it to the Minecraft name in your order. Check the name before you send it.','តើខ្ញុំទទួលបានរបស់ដែលខ្ញុំទិញយ៉ាងម៉េច?','យើងដាក់ឱ្យឈ្មោះ Minecraft ដែលមានក្នុងការកម្ម៉ង់របស់អ្នក។ សូមពិនិត្យឈ្មោះមុនពេលផ្ញើ។'],
+['Can I buy a rank for a friend?',"Yes. Write your friend's Minecraft name in the order.",'តើខ្ញុំអាចទិញ Rank ឱ្យមិត្តភក្តិបានទេ?','បាន។ សរសេរឈ្មោះ Minecraft របស់មិត្តអ្នកក្នុងការកម្ម៉ង់។'],
+['I have a rank already. Can I upgrade?','Yes. In the shop, choose the rank you have now. You pay only the difference.','ខ្ញុំមាន Rank ហើយ។ តើខ្ញុំអាចឡើង Rank បានទេ?','បាន។ ក្នុងហាង សូមជ្រើសរើស Rank ដែលអ្នកមាន។ អ្នកបង់តែប្រាក់បន្ថែមប៉ុណ្ណោះ។'],
+['When does my Key Party or 2× Dungeon Day start?','We choose the time with you on Telegram.','តើ Key Party ឬ 2× Dungeon Day របស់ខ្ញុំចាប់ផ្តើមពេលណា?','យើងកំណត់ម៉ោងជាមួយអ្នកតាម Telegram។'],
+['How often can I claim my kit?','Once every 24 hours.','តើខ្ញុំយក Kit បានញឹកញាប់ប៉ុណ្ណា?','ម្តងរៀងរាល់ 24 ម៉ោង។'],
+['Are shop keys and Boss Keys the same?','No. Shop keys are the star and the four candles. Boss Keys come only from the dungeon, and we do not sell them.','តើ Key ក្នុងហាង និង Boss Key ដូចគ្នាទេ?','ទេ។ Key ក្នុងហាងគឺផ្កាយ និងទៀនទាំង 4។ Boss Key បានមកពី Dungeon ប៉ុណ្ណោះ ហើយយើងមិនលក់វាទេ។'],
+['Can other players kill me in the dungeon?','No. PvP is off in the whole dungeon. But if a monster or a boss kills you, you drop your items.','តើអ្នកលេងផ្សេងអាចសម្លាប់ខ្ញុំក្នុង Dungeon បានទេ?','មិនបានទេ។ PvP បិទក្នុង Dungeon ទាំងមូល។ ប៉ុន្តែបើសត្វចម្លែក ឬ Boss សម្លាប់អ្នក របស់របររបស់អ្នកនឹងធ្លាក់។'],
+['Will my game look like these pictures?','The buildings are the same. You see this light only with a shader.','តើហ្គេមរបស់ខ្ញុំនឹងមើលទៅដូចរូបទាំងនេះទេ?','សំណង់គឺដូចគ្នា។ អ្នកឃើញពន្លឺបែបនេះតែពេលប្រើ Shader ប៉ុណ្ណោះ។']];
+
+/* ranks: commands, land, city houses they can buy, key colour [English, Khmer], key place in the kit picture [column, row] */
+const RANKS={heaven:{cmd:['/ec','/anvil','/craft','/fly'],land:64,ho:54},
+ arktitep:{cmd:['/ec','/anvil','/craft'],land:48,ho:52,k:['yellow','លឿង'],at:[6,2]},
+ tevada:{cmd:['/anvil','/craft'],land:20,ho:50,k:['orange','ទឹកក្រូច'],at:[4,1]},
+ warrior:{cmd:['/anvil'],land:12,ho:46,k:['white','ស'],at:[4,2]},
+ avatar:{cmd:[],land:8,ho:40,k:['pink','ផ្កាឈូក'],at:[4,1]}};
+const IDS=Object.keys(RANKS);
+/* things with an amount, and things you can have one time in an order */
+const QTY=[...IDS,'set','chest'],ONE=['start','party','boost','tag','house'];
+const NAME={start:'Starter Pack',set:'Key Set',chest:'Key Chest',party:'Key Party',boost:'2× Dungeon Day',tag:'Chat Tag',house:'House Name'};
+/* chat tag colours: English, Khmer, Minecraft colour code, colour */
+const TAGC=[['gold','មាស','&6','#ffaa00'],['yellow','លឿង','&e','#ffff55'],['green','បៃតង','&a','#55ff55'],['sky blue','ខៀវខ្ចី','&b','#55ffff'],['pink','ផ្កាឈូក','&d','#ff55ff'],['red','ក្រហម','&c','#ff5555']];
+/* city houses: name, how many, price in game money, colour (from HeavenCity 5.2.10) */
+const HOUSES=[['Default',30,'300M','#4cbf62'],['Avatar',10,'750M','#b03fc0'],['Warrior',6,'1.2B','#b9c6da'],['Tevada',4,'1.8B','#ff8f2e'],['Arktitep',2,'4.5B','#ffcb2e'],['Heaven',2,'8B','#3f9bf5']];
+
+/* map: x and y are % of the picture */
+const PLACES=[
+ {n:"Whole city",k:"ទីក្រុងទាំងមូល",x:50.0,y:50.0,z:1,t:"The city in the middle, a river on the right, farms and forest around it.",h:"ទីក្រុងនៅកណ្តាល ទន្លេនៅខាងស្តាំ មានស្រែ និងព្រៃនៅជុំវិញ។"},
+ {n:"Royal Citadel",k:"ប្រាសាទរាជ",x:77.8,y:26.0,z:5,t:"The owner palace. Its towers are the tallest in the city.",h:"ប្រាសាទម្ចាស់ម៉ាស៊ីនមេ។ ប៉មរបស់វាខ្ពស់ជាងគេក្នុងទីក្រុង។"},
+ {n:"Apsara Garden",k:"សួនអប្សរា",x:89.9,y:60.8,z:6,t:"A giant Apsara statue with gardens around it, near the East Gate.",h:"រូបសំណាកអប្សរាធំ មានសួននៅជុំវិញ ក្បែរច្រកខាងកើត។"},
+ {n:"Night Market",k:"ផ្សាររាត្រី",x:62.3,y:38.5,z:6,t:"Rent a stall and sell your items to other players.",h:"ជួលតូប ហើយលក់របស់របស់អ្នកទៅអ្នកលេងផ្សេង។"},
+ {n:"Wat Heaven Pagoda",k:"វត្ត Heaven",x:25.3,y:42.2,z:4.5,t:"A big pagoda with a red and green roof and golden towers.",h:"វត្តធំ ដំបូលក្រហម និងបៃតង មានប៉មមាស។"},
+ {n:"Player houses",k:"ផ្ទះអ្នកលេង",x:40.6,y:56.9,z:5,t:"Default houses for new players. Each house has a name, like Lotus Court or Rain Pavilion.",h:"ផ្ទះ Default សម្រាប់អ្នកលេងថ្មី។ ផ្ទះនីមួយៗមានឈ្មោះ ដូចជា Lotus Court ឬ Rain Pavilion។"},
+ {n:"Heaven Lake",k:"បឹង Heaven",x:58.0,y:74.4,z:4,t:"A round lake with a sand beach.",h:"បឹងមូល មានឆ្នេរខ្សាច់។"},
+ {n:"Event Arena",k:"សង្វៀនព្រឹត្តិការណ៍",x:31.0,y:97.0,z:6,t:"A big open arena near the South Gate for server events.",h:"សង្វៀនធំ ក្បែរច្រកខាងត្បូង សម្រាប់ព្រឹត្តិការណ៍។"}];
+
+/* dungeon: values from HeavenDungeon 1.0.0. Wing = [name, Khmer, colour, arena size, minutes until the boss returns] */
+const WINGS=[["Green","បៃតង","#62e08a",55,60],["Blue","ខៀវ","#4fd3f0",59,90],["Gold","មាស","#ffc24a",63,120],["Red","ក្រហម","#ff7b7b",67,150],["Purple","ស្វាយ","#c792ff",71,180]];
+/* arena = [name, boss, health from, health to, bosses, Boss Keys, then to level up: boss kills, minutes, monsters, boss damage, keys made] */
+const ARENAS=[['Safe Hub'],
+ ["Ruined Graveyard","Crypt Warden",220,280,1,1,2,20,25,0,0],
+ ["Bone Catacombs","Bone Stalker",290,360,1,1,2,25,35,0,0],
+ ["Venom Spider Nest","Venom Spider King",360,440,2,1,2,30,45,0,0],
+ ["Ancient Golem Monolith","Stone Guardian",440,520,1,1,2,35,55,0,1],
+ ["Frozen Ice Citadel","Frost Archmage",600,700,1,1,2,40,65,0,1],
+ ["Sunken Ocean Temple","Glacier Ravager",720,820,1,1,2,45,75,0,2],
+ ["Phoenix Lava Caldera","Ember Phoenix",840,950,1,2,2,50,85,0,2],
+ ["Crimson Blood Pit","Crimson Warlord",950,1080,1,2,2,55,95,0,3],
+ ["Toxic Plague Lab","Plague Surgeon",1200,1350,2,2,3,60,100,2000,0],
+ ["Soul Fire Crypt","Cursed Striker",1380,1550,1,2,3,60,110,2800,0],
+ ["Haunted Mirror Hall","Mirage Assassin",1560,1750,2,2,3,60,120,3600,0],
+ ["Shattered Gravity Temple","Gravity Warden",1750,1980,1,2,3,60,130,4500,0],
+ ["Golden Clockwork Sanctum","Chrono Knight",2200,2500,1,2,3,60,0,5500,3],
+ ["Obsidian Shogun Castle","Obsidian Samurai",2450,2800,1,2,3,60,0,6800,3],
+ ["Meteor Crater","Planetary Titan",2720,3100,1,2,4,60,0,8200,4],
+ ["Shadow Monarch Throne","Blood Commander Igris",3000,3400,2,3,4,60,0,9800,4],
+ ["Infinite Void Rift","Void Sorcerer",3700,4100,1,3,4,60,160,11500,0],
+ ["Senbonzakura Shrine","Sakura Shogun",4100,4550,1,3,4,60,180,13000,0],
+ ["Unlimited Blade Hill","Sword Sovereign",4550,5050,1,3,4,60,200,14500,0],
+ ["Malevolent Shrine","King of Curses",5000,5600,1,3,0,0,0,0,0]];
+const SPOT=[[50.2,46.7],[61.0,50.2],[72.4,54.0],[83.9,57.8],[95.3,61.6],[50.2,58.3],[50.2,70.5],[50.2,82.7],[50.2,94.9],[39.5,50.2],[28.1,54.0],[16.6,57.8],[5.2,61.6],[43.5,37.3],[36.5,27.4],[29.5,17.5],[22.5,7.6],[56.9,37.3],[64.0,27.4],[71.0,17.5],[78.0,7.6]];
+
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],els=all('[data-k]');
+els.forEach(e=>{if(e.textContent)EN[e.dataset.k]??=e.textContent});
+const S={lang:/^km/i.test(navigator.language||'')?'km':'en',place:0,level:20,show:'heaven',rank:'',from:'',keys:{},one:{},pk:'avatar',tag:'',tagc:0,hs:'',name:''};
+QTY.forEach(i=>S.keys[i]=0);ONE.forEach(i=>S.one[i]=0);
+const T=k=>(S.lang==='km'?KM:EN)[k]??EN[k],L=()=>S.lang==='km'?1:0;
+const cap=s=>s[0].toUpperCase()+s.slice(1),cents=d=>Math.round(d*100),usd=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
+const svg=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* ---------- pages: the name after # is the page or a place in it ---------- */
+const views=all('.view'),calm=matchMedia('(prefers-reduced-motion:reduce)');let view='home',tabs=[],lit;
+function go(h,first){
+ const el=/^[a-z]+$/.test(h)&&$(h)||$('home'),v=el.closest('.view')||(first&&$('home')),stay=v&&v.id===view&&!first;
+ if(v){view=document.body.dataset.view=v.id;views.forEach(x=>x.hidden=x!==v);tabs=[...v.querySelectorAll('.sub a')].map(a=>[a,$(a.hash.slice(1))]);all('[data-v]').forEach(a=>a.dataset.v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+ if(el===v){scrollTo({top:0,behavior:'instant'});if(!first)v.querySelector('h1').focus({preventScroll:true})}
+ else el.scrollIntoView({behavior:(stay||!v)&&!calm.matches?'smooth':'instant'});
+ bar();mark();
+}
+/* the header is clear over the top picture, and the section menu shows where you are */
+function mark(){
+ $('head').classList.toggle('clear',scrollY<24);
+ if(!tabs.length)return;
+ const end=innerHeight+scrollY>=document.documentElement.scrollHeight-3,top=s=>s.getBoundingClientRect().top;let[now,at]=tabs[0];
+ tabs.forEach(([a,s])=>{if(end||top(s)<innerHeight*.33){now=a;at=s}});
+ /* two parts on one line, or the end of the page: the part you asked for wins */
+ const ask=tabs.find(([a])=>a.hash===location.hash);if(ask&&top(ask[1])>0&&top(ask[1])<innerHeight*.8&&(end||Math.abs(top(ask[1])-top(at))<5))now=ask[0];
+ if(now===lit)return;
+ tabs.forEach(([a])=>a===now?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));lit=now;
+ const row=now.parentNode;row.scrollTo({left:now.offsetLeft-row.offsetLeft-row.clientWidth/2+now.offsetWidth/2,behavior:calm.matches?'instant':'smooth'});
+}
+addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});addEventListener('resize',mark);
+const shut=()=>['cart','menu'].forEach(i=>{if($(i).open)$(i).close()});
+addEventListener('hashchange',()=>{shut();go(location.hash.slice(1))});
+
+function goPlace(i){
+ S.place=i;const p=PLACES[i],lim=v=>Math.min(0,Math.max(100-100*p.z,50-v*p.z));
+ $('mapi').style.transform=`translate(${lim(p.x)}%,${lim(p.y)}%) scale(${p.z})`;
+ $('ptxt').textContent=L()?p.h:p.t;
+ [...$('chips').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
+}
+function goLevel(i){
+ S.level=i;const a=ARENAS[i],km=L(),w=WINGS[(i-1)/4|0],num=n=>n.toLocaleString('en-US');
+ $('dimg').src=`img/d${i}.webp`;$('dimg').alt=`${a[0]}, 3D picture`;
+ $('dn').textContent=a[0];$('db').textContent=i?`${T('lvl')} ${i} · ${i===20?T('final'):T('wing')(w[km])}`:T('start');
+ const f=i?[['boss',(a[4]>1?'2 × ':'')+a[1]],['hp',`${num(a[2])}–${num(a[3])}`],['size',`${w[3]} × ${w[3]}`],['back',T('min')(w[4])],['win',T('keyn')(a[5])]]:[['pvp',T('off')],['afk',T('afk2')],['dm',T('dm2')]];
+ $('facts').innerHTML=f.map(([k,v])=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`).join('');
+ $('needT').textContent=i===20?T('top'):i?T('up')(i+1):T('gates');
+ $('need').innerHTML=i===20?'':i?a.slice(6).map((v,j)=>v?`<i>${T('nd')[j](j===1?T('min')(v):num(v))}</i>`:'').join(' '):WINGS.map((g,j)=>`<i style="--t:${g[2]}">${g[km]} ${j*4+1}</i>`).join(' ');
+ $('lv').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
+}
+
+/* ---------- order ---------- */
+const nm=i=>NAME[i]||T('kn')(cap(i)),price=i=>i==='party'?cents(KEY_PRICE[S.pk]*PARTY_KEYS):cents(KEY_PRICE[i]??PACK[i]?.usd??MORE_PRICE[i]);
+const inside=i=>Object.entries(PACK[i].has),keysIn=i=>inside(i).reduce((n,x)=>n+x[1],0),worth=i=>inside(i).reduce((n,x)=>n+x[1]*cents(KEY_PRICE[x[0]]),0);
+const evenly=i=>{const e=inside(i);return e.length===IDS.length&&e.every(x=>x[1]===e[0][1])&&e[0][1]},what=i=>evenly(i)?T('of')(evenly(i)):T('mix')(inside(i));
+/* with a rank already: only higher ranks, and only the difference */
+const canUp=i=>!S.from||IDS.indexOf(i)<IDS.indexOf(S.from),rankC=i=>Math.max(0,cents(RANK_PRICE[i])-(S.from?cents(RANK_PRICE[S.from]):0));
+const has=i=>!!S.one[i]&&(i==='tag'?!!S.tag.trim():i==='house'?!!S.hs.trim():true);
+const well=t=>[...t].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join(''),clean=t=>well(t).replace(/[\[\]<>"&§\\\u0000-\u001f]/g,''),esc=t=>t.replace(/[<>&"]/g,c=>`&#${c.charCodeAt(0)};`);
+/* everything in the order: id, amount, price in cents, name, small words, line in the message, picture */
+function items(){
+ const o=[],add=(id,n,c,name,sub,line,pic)=>o.push({id,n,c,name,sub,line,pic}),amount=i=>{const n=S.keys[i],p=price(i);if(n)add(i,n,n*p,nm(i),`${usd(p)} ${T('each')}`,PACK[i]?`${T('lp')(nm(i),n)} (${what(i)})`:T('lk')(cap(i),n),(PACK[i]?'pk-':'big-')+i)};
+ if(S.rank){const N=T('rn')(cap(S.rank)),u=S.from?T('upf')(cap(S.from)):'';add('rank',1,rankC(S.rank),N,u,u?`${N} (${u})`:N,'box-'+S.rank)}
+ IDS.forEach(amount);
+ if(has('start'))add('start',1,price('start'),NAME.start,what('start'),`${T('lp')(NAME.start,1)} (${what('start')})`,'pk-start');
+ amount('set');amount('chest');
+ if(has('party'))add('party',1,price('party'),NAME.party,T('paE')(cap(S.pk)),T('paM')(cap(S.pk)),'party');
+ if(has('boost'))add('boost',1,price('boost'),NAME.boost,T('boE'),NAME.boost,'two');
+ if(has('tag')){const t=`[${S.tag.trim()}]`,c=TAGC[S.tagc];add('tag',1,price('tag'),NAME.tag,`${t} ${c[L()]}`,`${NAME.tag} ${t} ${c[L()]} (${c[2]})`,'gate')}
+ if(has('house'))add('house',1,price('house'),NAME.house,S.hs.trim(),`${NAME.house} "${S.hs.trim()}"`,'house');
+ return o}
+const count=()=>items().reduce((n,x)=>n+x.n,0),total=()=>items().reduce((n,x)=>n+x.c,0);
+const stepper=(id,w)=>`<div class="step" data-key="${id}"><button type="button" id="${w}-${id}-m" data-d="-1" aria-label="${T('less')}">${svg('minus')}</button><input id="${w}-${id}-q" inputmode="numeric" maxlength="2" value="${S.keys[id]}" aria-label="${T('qty')}: ${nm(id)}"><button type="button" id="${w}-${id}-p" data-d="1" aria-label="${T('more')}">${svg('plus')}</button></div>`;
+const message=()=>[T('hi'),...items().map(x=>`- ${x.line}: ${usd(x.c)}`),`${T('tot')} ${usd(total())}`,`${T('nm')} ${S.name.trim()||'______'}`].join('\n');
+function bar(){const n=count();$('bar').hidden=!(n&&view==='shop');$('barT').textContent=`${T('items')(n)} · ${usd(total())}`}
+const toggle=(b,on,name)=>{b.classList.toggle('in',on);b.setAttribute('aria-pressed',on);b.innerHTML=on?svg('ok')+T('inO'):T('add');b.setAttribute('aria-label',`${on?T('inO'):T('add')}: ${name}`)};
+function sync(){
+ const n=count(),old=document.activeElement?.id;
+ $('cnt').textContent=n;$('bag').dataset.n=n;$('bag').setAttribute('aria-label',`${T('yo')}: ${T('items')(n)}, ${usd(total())}`);
+ QTY.forEach(i=>{const c=$('k-'+i),q=S.keys[i];c.querySelector('.btn').hidden=!!q;c.querySelector('.step').hidden=!q;c.querySelector('input').value=q});
+ IDS.forEach(i=>{const b=$('r-'+i),ok=canUp(i),full=usd(cents(RANK_PRICE[i]));toggle(b,S.rank===i,T('rn')(cap(i)));b.disabled=!ok;if(!ok){b.textContent=T(i===S.from?'have':'low');b.removeAttribute('aria-label')}
+  $('t-'+i).innerHTML=S.from&&ok?`${usd(rankC(i))}<s>${full}</s>`:full;$('s-'+i).textContent=ok?usd(rankC(i)):full;$('g-'+i).classList.toggle('off',!ok)});
+ $('fromSel').value=S.from;
+ ONE.forEach(i=>toggle($('o-'+i),has(i),nm(i)));
+ $('q-party').innerHTML=`${usd(price('party'))} <small>${T('paE')(cap(S.pk))}</small>`;
+ all('#kp button').forEach(b=>{const on=b.dataset.pk===S.pk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ all('#sw button').forEach((b,j)=>{b.classList.toggle('on',j===S.tagc);b.setAttribute('aria-pressed',j===S.tagc)});
+ $('tagV').textContent=`[${S.tag.trim()||'Dragon'}]`;$('tagV').style.color=TAGC[S.tagc][3];$('houseV').textContent=S.hs.trim()||'Dragon Palace';all('.me').forEach(e=>e.textContent=S.name.trim()||'Dara');
+ $('lines').innerHTML=items().map(x=>`<div class="li"><div class="f${/^(party|two|gate|house)$/.test(x.pic)?' cv':''}"><img src="img/${x.pic}.webp" alt=""></div><div><b>${x.name}</b><small>${x.id==='rank'||ONE.includes(x.id)?usd(x.c)+(x.sub?' · ':''):''}${esc(x.sub)}</small></div>${QTY.includes(x.id)?stepper(x.id,'c'):`<button class="del" type="button" id="c-${x.id}" data-out="${x.id}" aria-label="${T('del')}: ${x.name}">${T('del')}</button>`}</div>`).join('');
+ $('none').hidden=!!n;$('pay').hidden=!n;$('sum').textContent=usd(total());
+ const m=message();$('msg').textContent=m;$('tg').href='https://t.me/hourapx?text='+encodeURIComponent(m);
+ bar();save();
+ /* keep the keyboard where it was, also when a button goes away */
+ if(old){const e=$(old),k=old.match(/^k-([a-z]+)-/);if(e?.offsetParent){if(e!==document.activeElement)e.focus()}else if(k&&!$('cart').open)$('k-'+k[1]).querySelector('.btn').focus();else if($('cart').open)$('x').focus()}
+}
+const setKey=(id,n)=>{const was=S.keys[id];S.keys[id]=Math.max(0,Math.min(99,n|0));sync();if(!was&&S.keys[id])toast(T('added'))};
+const showRank=i=>{S.show=i;IDS.forEach(x=>{const on=x===i;$('p-'+x).hidden=!on;$('g-'+x).classList.toggle('on',on);$('g-'+x).setAttribute('aria-pressed',on)})};
+const setRank=id=>{const was=S.rank;S.rank=id;sync();if(id)toast(was&&was!==id?T('one')(id.toUpperCase()):T('added'))};
+const setFrom=id=>{const was=S.rank;S.from=id;if(was&&!canUp(was))S.rank='';sync();if(was&&!S.rank)toast(T('out')(T('rn')(cap(was))))};
+/* a tag or a house name needs words first */
+const need=(i,bad)=>{$(i+'E').textContent=bad?T(i==='tag'?'taN':'hnN'):'';if(bad){$(i+'T').setAttribute('aria-invalid',true);$(i+'T').focus()}else $(i+'T').removeAttribute('aria-invalid')};
+const setOne=i=>{if(has(i))return openCart();if(i==='tag'&&!S.tag.trim()||i==='house'&&!S.hs.trim())return need(i,true);S.one[i]=1;sync();toast(T('added'))};
+const save=()=>{try{localStorage.setItem('heaven-lang',S.lang);localStorage.setItem('heaven-order',JSON.stringify({rank:S.rank,from:S.from,keys:S.keys,one:S.one,pk:S.pk,tag:S.tag,tagc:S.tagc,hs:S.hs,name:S.name}))}catch{}};
+const load=d=>{if(!d||typeof d!=='object')return;
+ if(d.lang==='km'||d.lang==='en')S.lang=d.lang;if(PLACES[d.place]&&Number.isInteger(d.place))S.place=d.place;if(IDS.includes(d.show))S.show=d.show;if(Number.isInteger(d.level)&&ARENAS[d.level])S.level=d.level;
+ const words=(k,n)=>{if(typeof d[k]==='string')S[k]=clean(d[k].slice(0,n))};words('tag',14);words('hs',24);if(typeof d.name==='string')S.name=well(d.name.slice(0,20));
+ if(IDS.indexOf(d.from)>0)S.from=d.from;if(d.keys&&IDS.includes(d.rank)&&canUp(d.rank))S.rank=d.rank;if(IDS.includes(d.pk))S.pk=d.pk;if(Number.isInteger(d.tagc)&&TAGC[d.tagc])S.tagc=d.tagc;
+ if(d.one)ONE.forEach(i=>S.one[i]=d.one[i]===1?1:0);QTY.forEach(i=>{const n=d.keys?.[i];if(Number.isInteger(n)&&n>=0&&n<100)S.keys[i]=n})};
+
+/* ---------- draw all words again when the language changes ---------- */
+function draw(){
+ const km=L();document.documentElement.lang=S.lang;$('lang').textContent=km?'English':'ខ្មែរ';$('lang').lang=km?'en':'km';
+ els.forEach(e=>e.textContent=T(e.dataset.k));['x','mx'].forEach(i=>$(i).setAttribute('aria-label',T('close')));['burger','menu'].forEach(i=>$(i).setAttribute('aria-label',T('menu')));$('nerr').textContent='';
+ all('[data-lang]').forEach(b=>{const on=b.dataset.lang===S.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const least=(...o)=>T('fromP')(usd(cents(Math.min(...o)))),V=Object.values,cat=(to,pic,name,from,wide)=>`<a class="cat" href="#${to}"><div class="f${wide?' cv':''}"><img src="img/${pic}.webp" alt="" loading="lazy"></div><div><div><h3>${name}</h3><span>${from}</span></div>${svg('go')}</div></a>`;
+ $('cats').innerHTML=cat('ranks','box-heaven',T('jR'),least(...V(RANK_PRICE)))+cat('keys','big-heaven',T('jK'),least(...V(KEY_PRICE)))+cat('packs','pk-chest',T('jG'),least(...V(PACK).map(p=>p.usd)))+cat('more','party',T('jE'),least(...V(MORE_PRICE),...V(KEY_PRICE).map(p=>p*PARTY_KEYS)),true);
+ $('neP').textContent=T('neP')(keysIn('start'),usd(price('start')));
+ $('j1').innerHTML=$('j2').innerHTML=JOIN.map(j=>`<li><b>${j[km*2]}</b><span>${j[km*2+1]}</span></li>`).join('');
+ $('cl').innerHTML=CMDS.map(c=>`<li><b class="cmd">${c[0]}</b><span>${c[1+km]}</span></li>`).join('');
+ $('qa').innerHTML=QA.map(q=>`<details><summary>${q[km*2]}</summary><p>${q[km*2+1]}</p></details>`).join('');
+ $('hs').innerHTML=HOUSES.map((h,i)=>`<li style="--c:${h[3]}"><i></i><span>${h[0]}</span><small>${T('hn')(h[1])} · ${i?T('ned'):T('nor')}</small><b>${h[2]}</b></li>`).join('');
+ $('chips').innerHTML=PLACES.map((p,i)=>`<button type="button" data-i="${i}">${svg('pin')}${km?p.k:p.n}</button>`).join('');
+ goPlace(S.place);goLevel(S.level);
+ $('keyList').innerHTML=IDS.map((i,x)=>{const r=RANKS[i],N=cap(i);return`<article class="pd key" id="k-${i}"><div class="f"><img src="img/big-${i}.webp" width="${x?236:494}" height="${x?440:520}" alt="${x?T('can')(r.k[km]):T('star')}" loading="lazy"></div><div class="bd"><h3>${T('kn')(N)}</h3><p>${T('fr')(N,x?2:1)}</p><p class="pr">${usd(cents(KEY_PRICE[i]))} <small>${T('each')}</small></p><button class="btn d" type="button" data-add="${i}" aria-label="${T('add')}: ${T('kn')(N)}">${T('add')}</button>${stepper(i,'k')}</div></article>`}).join('');
+ $('packList').innerHTML=Object.keys(PACK).map(i=>{const p=price(i),w=worth(i);return`<article class="pd pk" id="k-${i}"><div class="f"><img src="img/pk-${i}.webp" alt="" loading="lazy"></div><div class="bd"><h3>${NAME[i]}</h3><p>${i==='start'?T('pkS'):T('pkN')(evenly(i),keysIn(i))}</p><ul class="has">${inside(i).map(([k,n])=>`<li><img src="img/key-${k}.webp" width="132" height="132" alt="${n} × ${T('kn')(cap(k))}"><b aria-hidden="true">${n}</b></li>`).join('')}</ul><p class="pr">${usd(p)}${w>p?`<s>${usd(w)}</s><em>${T('save')(usd(w-p))}</em>`:''}</p>${i==='start'?'<button class="btn d" type="button" id="o-start" data-one="start"></button>':`<button class="btn d" type="button" data-add="${i}" aria-label="${T('add')}: ${NAME[i]}">${T('add')}</button>${stepper(i,'k')}`}</div></article>`}).join('');
+ $('fromSel').innerHTML=['',...IDS.slice(1).reverse()].map(i=>`<option value="${i}">${i?cap(i):T('noR')}</option>`).join('');
+ $('rankTabs').innerHTML=IDS.map(i=>`<button type="button" id="g-${i}" data-show="${i}"><img src="img/${i}.webp" alt=""><span><b>${cap(i)}</b><span id="s-${i}"></span></span></button>`).join('');
+ $('kp').setAttribute('aria-label',T('paK'));$('kp').innerHTML=IDS.map(i=>`<button type="button" id="pk-${i}" data-pk="${i}" aria-label="${T('kn')(cap(i))}"><img src="img/key-${i}.webp" width="132" height="132" alt=""></button>`).join('');
+ $('sw').setAttribute('aria-label',T('taC'));$('sw').innerHTML=TAGC.map((c,j)=>`<button type="button" id="tc-${j}" data-tc="${j}" style="--c:${c[3]}" aria-label="${c[km]}"></button>`).join('');
+ [['boost','boE'],['tag','taE'],['house','hnE']].forEach(([i,k])=>$('q-'+i).innerHTML=`${usd(price(i))} <small>${T(k)}</small>`);need('tag');need('house');
+ const ki=i=>`<img class="ki" src="img/key-${i}.webp" width="132" height="132" alt="">`,sp=(k,v)=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`,day=`<span>${T('day')}</span>`;
+ $('rankList').innerHTML=IDS.map((i,x)=>{
+  const r=RANKS[i],N=cap(i);
+  /* gold ring on the key: kit pictures have 9 x 3 places, the Heaven picture has 6 */
+  const at=x?[r.at[0]*11.2,r.at[1]*34,10.5,32]:[67.6,0,15.6,100];
+  return`<article class="rk ${x?'':'all'}" id="p-${i}"><div class="f"><img src="img/box-${i}.webp" width="${x?423:1000}" height="${x?560:775}" alt="" loading="lazy"></div><div class="bd"><h3>${N}</h3><p class="pr" id="t-${i}"></p><dl class="sp">${sp('coT',r.cmd.map(c=>`<b class="cmd">${c}</b>`).join('')||`<span>${T('nocmd')}</span>`)+sp('sLand',T('land')(r.land))+sp('sKit',`${x?T('kit')(N):T('all')} ${day}`)+sp('sKey',x?`${ki(i)}<div>${T('rkey')(N,r.k[km])}</div>`:`${IDS.slice(1).map(ki).join('')}<div>${T('akey')}</div>`)+(x?'':sp('sFree',`${ki(i)}<div>${T('hkey')}<br>${T('book')}<br>${day}</div>`))}</dl><div class="kit"><img loading="lazy" src="img/kit-${i}.webp" width="1000" height="${x?329:152}" alt="Items in the ${N} kit. The gold ring shows the key."><i style="left:${at[0]}%;top:${at[1]}%;width:${at[2]}%;height:${at[3]}%"></i></div><button class="btn d" type="button" id="r-${i}" data-rank="${i}"></button></div></article>`}).join('');
+ showRank(S.show);
+ $('th').innerHTML=`<tr><th scope="col"></th>${IDS.map(i=>`<th scope="col"><img src="img/${i}.webp" alt="" loading="lazy">${cap(i)}</th>`).join('')}</tr>`;
+ const line=(h,s,f)=>`<tr><th scope="row">${h}${s?`<small>${s}</small>`:''}</th>${IDS.map(i=>`<td>${f(i)}</td>`).join('')}</tr>`,y=`<span class="y" role="img" aria-label="${T('yes')}">${svg('ok')}</span>`,no=`<span class="n" role="img" aria-label="${T('no')}"></span>`;
+ const kv=i=>i==='heaven'?cents(KEY_PRICE.heaven)+2*IDS.slice(1).reduce((n,k)=>n+cents(KEY_PRICE[k]),0):2*cents(KEY_PRICE[i]);
+ $('tb').innerHTML=line(T('cP'),'',i=>`<b>${usd(cents(RANK_PRICE[i]))}</b>`)+line(T('cL'),'',i=>`<b>${RANKS[i].land}</b>`)+line(T('cK'),'',i=>`<img class="ki" src="img/key-${i}.webp" alt=""><b>${i==='heaven'?9:2}</b><small>${T('worth')(usd(kv(i)))}</small>`)+line(T('cH'),'',i=>`<b>${RANKS[i].ho}</b>`)+['/anvil','/craft','/ec','/fly'].map(c=>line(`<b class="cmd">${c}</b>`,T(c),i=>RANKS[i].cmd.includes(c)?y:no)).join('');
+ $('mcname').value=S.name;$('tagT').value=S.tag;$('houseT').value=S.hs;sync();
+}
+
+let tt;const toast=s=>{const t=$('toast');($('cart').open?$('cart'):$('menu').open?$('menu'):document.body).append(t);t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const copy=async(s,quiet)=>{try{await navigator.clipboard.writeText(s);if(!quiet)toast(T('copied'));return true}catch{if(!quiet)toast(T('hand')+(s.length<40?s:''));return false}};
+const openCart=()=>{if(!$('cart').open){$('cart').showModal();$('cart').scrollTop=0}};
+const nameOk=()=>{const ok=!!S.name.trim();$('nerr').textContent=ok?'':T('name1');$('mcname').setAttribute('aria-invalid',!ok);if(!ok)$('mcname').focus();return ok};
+
+$('lang').onclick=()=>{S.lang=L()?'en':'km';draw()};
+$('bag').onclick=$('barB').onclick=openCart;
+$('burger').onclick=()=>{$('menu').showModal();$('menu').scrollTop=0};$('mx').onclick=()=>$('menu').close();
+matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&$('menu').open)$('menu').close()});
+$('fromSel').onchange=e=>setFrom(e.target.value);
+$('x').onclick=()=>$('cart').close();
+$('cart').onclick=e=>{if(e.target===$('cart'))$('cart').close()};
+$('toShop').onclick=()=>{$('cart').close();if(view!=='shop'||scrollY>200){if(location.hash==='#shop')go('shop');else location.hash='shop'}};
+document.addEventListener('click',e=>{
+ const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-add]')){const id=b.dataset.add;setKey(id,1);$(`k-${id}-p`).focus({preventScroll:true})}
+ else if(b=q('[data-d]')){const id=b.parentNode.dataset.key;setKey(id,S.keys[id]+ +b.dataset.d)}
+ else if(b=q('[data-rank]'))S.rank===b.dataset.rank?openCart():setRank(b.dataset.rank);
+ else if(b=q('[data-one]'))setOne(b.dataset.one);
+ else if(b=q('[data-out]')){const i=b.dataset.out;if(i==='rank')S.rank='';else S.one[i]=0;sync()}
+ else if(b=q('[data-show]'))showRank(b.dataset.show);
+ else if(b=q('[data-lang]')){S.lang=b.dataset.lang;draw()}
+ else if(b=q('[data-pk]')){S.pk=b.dataset.pk;sync()}
+ else if(b=q('[data-tc]')){S.tagc=+b.dataset.tc;sync()}
+ else if(b=q('[data-copy]'))copy(b.dataset.copy);
+ else if(q('[data-copyip]'))copy(SERVER_IP);
+ /* a link to the place where you are already */
+ else if((b=q('a[href^="#"]'))&&(b.hash===location.hash||b.hash==='#home'&&!location.hash)){e.preventDefault();shut();go(b.hash.slice(1))}
+});
+document.addEventListener('change',e=>{const k=e.target.closest('.step')?.dataset.key;if(k)setKey(k,parseInt(e.target.value,10)||0)});
+[['tag','tag'],['house','hs']].forEach(([i,k])=>$(i+'T').oninput=e=>{const v=clean(e.target.value);if(v!==e.target.value)e.target.value=v;S[k]=v;if(v.trim())need(i);sync()});
+$('mcname').oninput=e=>{S.name=well(e.target.value);if(S.name.trim()){$('nerr').textContent='';$('mcname').removeAttribute('aria-invalid')}sync()};
+$('pay').onsubmit=e=>{e.preventDefault();if(nameOk())$('tg').focus()};
+$('tg').onclick=e=>{if(!nameOk())e.preventDefault();else copy(message(),true)};
+$('copyMsg').onclick=async()=>{if(nameOk()&&!await copy(message())){$('see').open=true;getSelection().selectAllChildren($('msg'))}};
+$('lv').insertAdjacentHTML('beforeend',ARENAS.map((a,i)=>`<button type="button" id="lv${i}" data-i="${i}" style="--t:${i?WINGS[(i-1)/4|0][2]:'#fff'};left:${SPOT[i][0]}%;top:${SPOT[i][1]}%" aria-label="${i?'Level '+i+', ':''}${a[0]}"><span>${i||'Hub'}</span></button>`).join(''));
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b)goLevel(+b.dataset.i)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){goPlace(+b.dataset.i);$('chips').scrollTo({left:b.offsetLeft-$('chips').offsetLeft-70,behavior:calm.matches?'instant':'smooth'})}};
+const gal=$('gal'),slide=d=>{const n=gal.children.length,i=Math.round(gal.scrollLeft/gal.clientWidth);gal.scrollTo({left:gal.children[(i+d+n)%n].offsetLeft-gal.children[0].offsetLeft,behavior:calm.matches?'auto':'smooth'})};
+$('gp').onclick=()=>slide(-1);$('gx').onclick=()=>slide(1);
+gal.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();slide(d)}};
+$('pet').innerHTML=[14,31,43,52,61,70,79,86,93].map((x,i)=>`<i style="left:${x}%;animation-delay:${-i*3.1%14}s;animation-duration:${12+i*2%7}s"></i>`).join('');
+all('[data-ip]').forEach(e=>{e.hidden=!SERVER_IP;e.querySelector('b').textContent=SERVER_IP});all('[data-noip]').forEach(e=>e.hidden=!!SERVER_IP);
+
+/* what the player chose stays after a visit and after an update of this page */
+try{load({lang:localStorage.getItem('heaven-lang')});load(JSON.parse(localStorage.getItem('heaven-order')))}catch{}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...S,view,cart:$('cart').open}));
+const start=d=>{load(d);if(S.rank&&!d?.show)S.show=S.rank;draw();go(location.hash.slice(1)||(typeof d?.view==='string'?d.view:'home'),true);if(d?.cart)openCart()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

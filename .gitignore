@@ -1,0 +1,8 @@
+# results of the tests and of the picture scripts
+out/
+__pycache__/
+
+# never save these
+node_modules/
+.env*
+*.log
