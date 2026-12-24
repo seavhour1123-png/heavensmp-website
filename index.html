@@ -6,11 +6,22 @@
 <title>Heaven SMP website</title>
 <meta name="claude:search" content="Website and store for the Heaven SMP Minecraft server, in English and Khmer. Players add ranks, keys, key packs, a key party, a chat tag or a house name to an order, see the total and send it on Telegram, compare five ranks, look around the city map and pictures, choose one of 20 dungeon arenas, and find commands, rules and answers. Cinematic 3D block pictures of a golden palace at sunset, with blue, white and gold. Also called a server website, rank store or key shop.">
 <meta name="description" content="Heaven SMP is a Khmer Minecraft survival server with its own city, a dungeon with 20 bosses, ranks and keys.">
+<!-- what Telegram, Discord and Facebook show under a shared link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heaven SMP">
+<meta property="og:title" content="Heaven SMP: Khmer Minecraft server">
+<meta property="og:description" content="See the city, the dungeon with 20 bosses, and the shop with ranks and keys.">
+<meta property="og:url" content="https://heavensmpwebsite.netlify.app/">
+<meta property="og:image" content="https://heavensmpwebsite.netlify.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heavensmpwebsite.netlify.app/">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Outfit:wght@400;500;600;700;800&family=Jersey+15&display=swap">
 <style>
-:root{color-scheme:light;--navy:#0f2553;--night:#0a0b1c;--soft:#54668a;--line:#dde5f1;--tint:#f3f7fd;--sky:#1b6fd6;--gold:#ffc62b;--field:linear-gradient(#1a5cab,#4f9bec 60%,#b3d8ff);--h:68px;--s:52px;--g:max(5vw,16px)}
+:root{color-scheme:light;--navy:#0f2553;--night:#0a0b1c;--soft:#54668a;--line:#dde5f1;--tint:#f3f7fd;--sky:#1b6fd6;--gold:#ffc62b;--field:linear-gradient(#1a5cab,#4f9bec 60%,#b3d8ff);--h:68px;--s:52px;--n:0px;--r:0px;--g:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -28,7 +39,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .w{max-width:1200px;margin-inline:auto}
 section{padding:clamp(48px,6vw,84px) var(--g)}[data-view=dungeon]{background:var(--night)}
 /* room for the two rows at the top (and the order bar below) when the page moves to a part or the keyboard to a button */
-section,footer,#bosskeys,#know{scroll-margin-top:calc(var(--h) + var(--s) - 1px)}main :is(a,button,input,select,summary){scroll-margin:calc(var(--h) + var(--s) + 14px) 0 90px}.sub a,.sub a:focus{scroll-margin:0}#cart :is(a,button,input,summary){scroll-margin:80px 0 12px}
+section,footer,#bosskeys,#know{scroll-margin-top:calc(var(--h) + var(--s) - 1px)}main :is(a,button,input,select,summary){scroll-margin:calc(var(--h) + var(--s) + 14px) 0 calc(90px + var(--n))}.sub a,.sub a:focus{scroll-margin:0}#cart :is(a,button,input,summary){scroll-margin:80px 0 12px}
 .tint{background:var(--tint)}
 .lead{max-width:62ch;margin-top:10px;color:var(--soft);font-size:18px}
 .fine{color:var(--soft);font-size:14px}
@@ -216,7 +227,9 @@ td b{font-size:19px;font-weight:600}td small{display:block;color:var(--soft);fon
 @media(max-width:760px){.mo{grid-template-columns:minmax(0,1fr);gap:14px}.xc .bd{padding:16px 16px 18px}}
 @media(max-width:400px){.kp{gap:6px}.sw{gap:4px}}
 #bar{display:none}
-@media(max-width:860px){#bar{position:fixed;inset:auto 12px 12px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:0 10px 30px #0f255366;font-weight:600}body:has(#bar:not([hidden])) footer{padding-bottom:104px}}
+@media(max-width:860px){#bar{position:fixed;inset:auto calc(12px + var(--r)) calc(12px + var(--n)) 12px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:0 10px 30px #0f255366;font-weight:600}body:has(#bar:not([hidden])) footer{padding-bottom:calc(104px + var(--n))}}
+/* Netlify's free plan puts its sign at the bottom right. While it is there, nothing of ours is under it: the order bar is above it on phones and beside it on tablets */
+.sign footer{padding-bottom:80px}@media(max-width:560px){.sign{--n:52px}}@media(min-width:561px) and (max-width:860px){.sign{--r:196px}}
 
 /* ---------- city ---------- */
 .mapg{display:grid;grid-template:"m ." 1fr "m h" auto "m c" auto "m t" auto "m ." 1.3fr/minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,64px)}
@@ -313,7 +326,7 @@ dialog::backdrop{background:#081c4599}
 .db details{margin-top:16px;border:0}.db summary{font-size:16px;min-height:48px}
 #msg{margin:0 0 14px;padding:14px;border-radius:12px;background:var(--tint);font:400 16px/1.55 Outfit,"Kantumruy Pro",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .none{padding:34px 0 10px;text-align:center;font-size:18px;font-weight:500}
-#toast{position:fixed;left:50%;bottom:92px;z-index:99;translate:-50% 0;width:max-content;max-width:min(430px,90vw);padding:12px 20px;border-radius:12px;background:#081c45;color:#fff;font-weight:500;box-shadow:0 10px 30px #0f255366;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--n));z-index:99;translate:-50% 0;width:max-content;max-width:min(430px,90vw);padding:12px 20px;border-radius:12px;background:#081c45;color:#fff;font-weight:500;box-shadow:0 10px 30px #0f255366;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 dialog #toast{bottom:24px}
 @media(min-width:861px){#toast{bottom:30px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pet{display:none}html{scroll-behavior:auto}}
@@ -877,6 +890,8 @@ all('[data-ip]').forEach(e=>{e.hidden=!SERVER_IP;e.querySelector('b').textConten
 
 /* what the player chose stays after a visit and after an update of this page */
 try{load({lang:localStorage.getItem('heaven-lang')});load(JSON.parse(localStorage.getItem('heaven-order')))}catch{}
+/* Netlify's sign: see .sign in the styles */
+const sign=()=>document.body.classList.toggle('sign',!!$('nl-badge-frame'));new MutationObserver(sign).observe(document.body,{childList:true});sign();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...S,view,cart:$('cart').open}));
 const start=d=>{load(d);if(S.rank&&!d?.show)S.show=S.rank;draw();go(location.hash.slice(1)||(typeof d?.view==='string'?d.view:'home'),true);if(d?.cart)openCart()};

@@ -3,6 +3,8 @@
 Website and store for the Heaven SMP Minecraft server, in English and Khmer.
 Players choose ranks, keys and more, see the total, and send the order on Telegram.
 
+**Website: https://heavensmpwebsite.netlify.app**
+
 ## What is here
 
 | Name | What it is |
@@ -12,8 +14,15 @@ Players choose ranks, keys and more, see the total, and send the order on Telegr
 | `tests/` | Checks for every page, button, word and price |
 | `tools/pictures/` | Scripts that make the 3D pictures of the keys, rank boxes and packs |
 | `licenses/` | Licence of the icons |
+| `netlify.toml` | Settings for Netlify, the service that puts the website online |
 
 To see the website, download the files and open `index.html` in a browser.
+
+## Online
+
+Netlify makes a new version of the website after every change saved on `main`. It takes about 1 minute, and each new version uses 15 of the 300 free credits per month. To save a change without a new version, write `[skip netlify]` in the commit message.
+
+If the website gets a different address, change it in the first lines of `index.html` too.
 
 ## Change a price or the server address
 
@@ -54,6 +63,8 @@ python3 tools/pictures/to_web.py
 ```
 
 The new pictures are in `tools/pictures/out/web/`. Copy them to `img/` when they look right.
+
+`node tools/pictures/share.js` makes `img/share.jpg`, the picture under a shared link. It needs Node with Playwright.
 
 ## Thanks
 

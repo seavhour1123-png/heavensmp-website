@@ -1,0 +1,6 @@
+# Settings for Netlify. There is nothing to build: the files are shown as they are.
+[build]
+  publish = "."
+  # Netlify has a second copy of this website that nobody uses. This stops new versions of that copy, so it uses no credits.
+  # When the copy is deleted in Netlify, this line can go too.
+  ignore = '[ "$SITE_ID" = "bcadab48-21c7-458b-96b7-7655e87a4326" ]'

@@ -19,9 +19,12 @@ ids=re.findall(r'\bid="([\w-]+)"',html);none('the same id two times:',{i for i i
 ic=set(re.findall(r'<symbol id="i-(\w+)"',s));got=set(re.findall(r'#i-(\w+)"',s))|set(re.findall(r"svg\('(\w+)'\)",js));none('icons that are missing or never used:',ic^got)
 # pictures
 R=['heaven','arktitep','tevada','warrior','avatar']
-im=set(re.findall(r'img/([\w-]+\.webp)',s))|{f'd{i}.webp' for i in range(21)}|{f'{p}{r}.webp' for r in R for p in('','big-','box-','key-','kit-')}|{'pk-set.webp','pk-chest.webp'};have=set(os.listdir(W+'img'))
+im=set(re.findall(r'img/([\w-]+\.(?:webp|jpg))',s))|{f'd{i}.webp' for i in range(21)}|{f'{p}{r}.webp' for r in R for p in('','big-','box-','key-','kit-')}|{'pk-set.webp','pk-chest.webp'};have=set(os.listdir(W+'img'))
 none('pictures that are missing:',im-have);none('pictures that are never used:',have-im)
 def shape(m):z=Image.open(W+'img/'+m[1]).size;return abs(z[0]/z[1]-int(m[2])/int(m[3]))>.01
+# shared links: the same address everywhere, and the picture has the size that the page says
+og=dict(re.findall(r'<meta property="(og:[\w:]+)" content="([^"]*)"',s));U=og['og:url'];sz=Image.open(W+'img/'+og['og:image'].split('/')[-1]).size
+none('shared links:',{x for x in(re.search(r'rel="canonical" href="([^"]*)"',s)[1],og['og:image'].split('img/')[0]) if x!=U}|({sz} if sz!=(int(og['og:image:width']),int(og['og:image:height'])) else set()))
 none('pictures with a wrong shape:',{m[1] for m in re.finditer(r'<img[^>]*src="img/([\w-]+\.webp)"[^>]*width="(\d+)" height="(\d+)"',s) if shape(m)})
 # contacts are only Telegram, TikTok and Discord
 none('phone number or mail address:',re.findall(r'(?<![\d.])(?:\+?855[ -]?|0)\d{2}[ -]?\d{3}[ -]?\d{3,4}(?![\d.])|[\w.+-]+@[\w-]+\.[a-z]{2,}(?![\w/])|\btel:|\bmailto:',s))
