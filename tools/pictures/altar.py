@@ -59,7 +59,8 @@ def boxes(L,O):
     from colors import col
     for b,n,*e in L:O.add(np.array([b],np.float32),range(6),np.array([col(n)],np.float32),np.array([[e[0] if e else 0,*mesh.matv(n)[1:]]],np.float32))
 SPOT=[('warrior',-5.1,1.3,.3),('arktitep',-2.75,1.9,-.25),('star',0,2.5,-.7),('tevada',2.75,1.9,-.25),('avatar',5.1,1.3,.3)]
-def build():
+def build(spot=SPOT,more=None,trees=((16,-10,8),(18,2,6))):
+    """spot: stands with keys on them. more(): draws other things in place of the keys, the columns and the ring"""
     bpy.ops.wm.read_factory_settings(use_empty=True);M=mesh.materials();scene.M=M
     names=['air','quartz_block','calcite','gold_block','dark_prismarine','smooth_quartz','lantern','cherry_log','cherry_leaves','grass_block','stone','dirt','white_concrete','quartz_bricks','sea_lantern','light_blue_concrete','moss_block','pink_concrete','blue_concrete']
     I={n:i for i,n in enumerate(names)};x0,x1,z0,z1,Y0=-46,46,-52,16,84;H=48;W=np.zeros((H,z1-z0,x1-x0),np.int16);rg=np.random.default_rng(5)
@@ -77,12 +78,12 @@ def build():
                 if W[100-Y0,z-z0,x-x0]==0:st(x,99,z,'grass_block')
                 for y in range(max(Y0,int(99-(1-r-n)*22)),99):st(x,y,z,'dirt' if y>95 else 'stone')
     # columns with lanterns
-    for sx in(10,):
+    for sx in() if more else(10,):
         for z in((-7,-1,5) if sx>0 else (-7,)):
             for y in range(101,108 if z==-7 else 105):st(sx,y,z,'quartz_block')
             t=108 if z==-7 else 105;st(sx,t,z,'gold_block');st(sx,t+1,z,'sea_lantern' if z==-7 else 'lantern')
     # cherry trees
-    for tx,tz,th in((16,-10,8),(18,2,6)):
+    for tx,tz,th in trees:
         for y in range(100,100+th):st(tx,y,tz,'cherry_log')
         for x in range(-5,6):
             for y in range(-2,4):
@@ -90,22 +91,24 @@ def build():
                     if (x/4.6)**2+(y/2.6)**2+(z/4.4)**2+rg.random()*.35<1:st(tx+x,100+th+y,tz+z,'cherry_leaves')
     mesh.city(W,names,x0,x1,z0,z1,Y0,M,pre=True)
     O=mesh.Out();L=[]
-    for k,x,h,z in SPOT:
+    for k,x,h,z in spot:
         y=101.;c=k=='star';w=.92 if c else .74
         L+=[((x-w-.22,y,z-w-.22,x+w+.22,y+.3,z+w+.22),'dark_prismarine'),((x-w,y+.3,z-w,x+w,y+h-.32,z+w),'quartz_block'),((x-w-.16,y+h-.32,z-w-.16,x+w+.16,y+h,z+w+.16),'gold_block')]
     cy,R,g=105.35,4.1,.4
     for i in range(-14,15):
         for j in range(-14,15):
             q=math.hypot(i*g,j*g)
-            if abs(q-R)<g*.62:L.append(((i*g-g/2,cy+j*g-g/2,-4.3,i*g+g/2,cy+j*g+g/2,-3.8),'gold_block'))
-    for t in range(0,360,45):
+            if abs(q-R)<g*.62 and not more:L.append(((i*g-g/2,cy+j*g-g/2,-4.3,i*g+g/2,cy+j*g+g/2,-3.8),'gold_block'))
+    for t in() if more else range(0,360,45):
         c,d=math.cos(math.radians(t))*(R+.75),math.sin(math.radians(t))*(R+.75);L.append(((c-.22,cy+d-.22,-4.25,c+.22,cy+d+.22,-3.85),'gold_block'))
-    boxes(L,O);O.mesh('ped',M[0])
-    Wx=wax('wax');K=mesh.Out()
-    for i,(k,x,h,z) in enumerate(SPOT):
-        if k=='star':star(K,x,101+h+1.85,z,1/6.2)
-        else:candle(K,k,x,101+h,z,seed=i)
-    K.mesh('keys',Wx)
+    if L:boxes(L,O);O.mesh('ped',M[0])
+    if more:more()
+    else:
+        Wx=wax('wax');K=mesh.Out()
+        for i,(k,x,h,z) in enumerate(spot):
+            if k=='star':star(K,x,101+h+1.85,z,1/6.2)
+            else:candle(K,k,x,101+h,z,seed=i)
+        K.mesh('keys',Wx)
     # blocky clouds
     Cc=mesh.Out();cl=np.array([lin('ffffff')],np.float32)
     for q in range(70):

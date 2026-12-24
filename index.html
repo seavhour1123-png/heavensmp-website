@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heaven SMP website</title>
-<meta name="claude:search" content="Website and store for the Heaven SMP Minecraft server, in English and Khmer. Players add ranks, keys, key packs, a key party, a chat tag or a house name to an order, see the total and send it on Telegram, compare five ranks, look around the city map and pictures, choose one of 20 dungeon arenas, and find commands, rules and answers. Cinematic 3D block pictures of a golden palace at sunset, with blue, white and gold. Also called a server website, rank store or key shop.">
+<meta name="claude:search" content="Website and store for the Heaven SMP Minecraft server, in English and Khmer. Players add ranks, keys, key packs, GearCoins, a key party or a house name to an order, see the total and send it on Telegram, compare five ranks, look around the city map and pictures, choose one of 20 dungeon arenas, and find commands, rules and answers. Cinematic 3D block pictures of a golden palace at sunset, with blue, white and gold. Also called a server website, rank store or key shop.">
 <meta name="description" content="Heaven SMP is a Khmer Minecraft survival server with its own city, a dungeon with 20 bosses, ranks and keys.">
 <!-- what Telegram, Discord and Facebook show under a shared link -->
 <meta property="og:type" content="website">
@@ -134,7 +134,7 @@ section,footer,#bosskeys,#know{scroll-margin-top:calc(var(--h) + var(--s) - 1px)
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .cat{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;transition:box-shadow .2s,border-color .2s}
 @media(hover:hover){.cat:hover,.pd:hover{border-color:#b9cae6;box-shadow:0 12px 30px #0f25531c}}
-.cat .f{height:200px}.cat .f img{height:172px;object-fit:contain}.cat .f.cv img{height:100%;width:100%;object-fit:cover}
+.cat .f{height:200px}.cat .f img{height:172px;object-fit:contain}
 .cat>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 16px}.cat span{color:var(--soft);font-size:16px}.cat svg{color:var(--sky)}
 .promo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 40px;margin-top:20px;padding:0 clamp(20px,6vw,90px) 0 clamp(20px,4vw,48px);border-radius:16px;background:linear-gradient(100deg,#0f2553,#1b5fb8);color:#fff;overflow:hidden}
 .promo>div{padding:30px 0}.promo img{height:220px;width:auto;margin:14px 0 -6px}.promo .lead{margin:6px 0 18px;color:#fff}
@@ -159,7 +159,7 @@ section,footer,#bosskeys,#know{scroll-margin-top:calc(var(--h) + var(--s) - 1px)
 /* ---------- shop ---------- */
 .f{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--field)}
 .f::after{content:"";position:absolute;inset:auto 0 -1px;height:64px;background:url(img/clouds.webp) 30% 0/420px auto repeat-x}.f.cv::after{display:none}
-.f img{position:relative;z-index:1;width:auto;transition:transform .3s}@media(hover:hover){.pd:hover .f img,.cat:hover .f:not(.cv) img{transform:translateY(-4px)}}
+.f img{position:relative;z-index:1;width:auto;transition:transform .3s}@media(hover:hover){.pd:hover .f img,.cat:hover .f img{transform:translateY(-4px)}}
 .pd{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;transition:box-shadow .2s,border-color .2s}
 .bd{display:flex;flex-direction:column;flex:1;gap:6px;padding:16px 18px 18px}
 .bd p{color:var(--soft);font-size:15px;line-height:1.45;text-wrap:pretty}
@@ -213,19 +213,16 @@ td b{font-size:19px;font-weight:600}td small{display:block;color:var(--soft);fon
 .mo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:18px}
 .pc{position:relative;width:100%;aspect-ratio:16/9;object-fit:cover;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover}
 .xc h3{font-size:22px}.xc .bd{gap:9px;padding:20px 22px 22px}.xc .bd>p:first-of-type{font-size:16px}
-.kp,.sw{display:flex;gap:9px;margin:3px 0}.kp button,.sw button{min-width:0;height:auto;aspect-ratio:1}
-.kp button{flex:0 1 52px;padding:3px;border:2px solid #172653;border-radius:10px;background:#172653}.kp .on{border-color:#fff;box-shadow:0 0 0 3px var(--sky)}
-.sw button{flex:0 1 46px;padding:4px;border:2px solid #c3d1e8;border-radius:50%;background:var(--c) content-box}.sw .on{padding:3px;border:3px solid var(--navy)}
+.kp{display:flex;gap:9px;margin:3px 0}
+.kp button{flex:0 1 52px;min-width:0;height:auto;aspect-ratio:1;padding:3px;border:2px solid #172653;border-radius:10px;background:#172653}.kp .on{border-color:#fff;box-shadow:0 0 0 3px var(--sky)}
 .xc label{margin-bottom:-4px;font-weight:600}
 .er{color:#b3261e!important;font-weight:600}.er:empty{display:none}
-.chat,.holo{position:absolute;color:#fff;font-family:"Jersey 15","Kantumruy Pro",sans-serif;font-weight:400;font-variant-ligatures:none;text-shadow:1.5px 1.5px 0 #222}
-.chat{left:0;right:12%;bottom:7%;font-size:clamp(20px,1.9vw,25px);line-height:1.35}
-.chat p{width:fit-content;max-width:100%;padding:0 12px;background:#0000008f;color:#fff;font-size:inherit;line-height:inherit}
-.chat b,.holo b{font-weight:400;overflow-wrap:anywhere}
-.holo{left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:84%;padding:9px 20px 11px;background:#00000099;text-align:center;font-size:clamp(18px,1.65vw,22px);line-height:1.25}
-.holo b{display:block;color:#ffb521;font-size:clamp(27px,2.9vw,38px);line-height:1.1}.holo span{color:#cf9bff}.holo i{color:#6ff2f2;font-style:normal}
+.holo{position:absolute;color:#fff;font-family:"Jersey 15","Kantumruy Pro",sans-serif;font-weight:400;font-variant-ligatures:none;text-shadow:1.5px 1.5px 0 #222;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:84%;padding:9px 20px 11px;background:#00000099;text-align:center;font-size:clamp(18px,1.65vw,22px);line-height:1.25}
+.holo b{display:block;color:#ffb521;font-weight:400;overflow-wrap:anywhere;font-size:clamp(27px,2.9vw,38px);line-height:1.1}.holo span{color:#cf9bff}.holo i{color:#6ff2f2;font-style:normal}
+/* GearCoins: the picture is as wide as the card under it */
+.wide{grid-column:1/-1}@media(min-width:761px){.wide{flex-direction:row}.wide .pc{flex:none;width:calc(50% - 11px)}.wide .bd{justify-content:center;gap:12px;padding:24px 44px}.wide h3{font-size:30px}.wide .bd>p:first-of-type{font-size:18px}.wide .pr{margin:4px 0 6px!important;font-size:34px!important}.buy{max-width:340px}}
 @media(max-width:760px){.mo{grid-template-columns:minmax(0,1fr);gap:14px}.xc .bd{padding:16px 16px 18px}}
-@media(max-width:400px){.kp{gap:6px}.sw{gap:4px}}
+@media(max-width:400px){.kp{gap:6px}}
 #bar{display:none}
 @media(max-width:860px){#bar{position:fixed;inset:auto calc(12px + var(--r)) calc(12px + var(--n)) 12px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:0 10px 30px #0f255366;font-weight:600}body:has(#bar:not([hidden])) footer{padding-bottom:calc(104px + var(--n))}}
 /* Netlify's free plan puts its sign at the bottom right. While it is there, nothing of ours is under it: the order bar is above it on phones and beside it on tablets */
@@ -416,7 +413,7 @@ dialog #toast{bottom:24px}
   <h1 tabindex="-1" data-k="shH">Heaven shop</h1>
   <p class="lead" data-k="shP">Choose ranks, keys and more. Send your order on Telegram, and we answer you there.</p>
  </div></section>
- <nav class="sub" aria-label="Shop"><div class="w"><a href="#keys" data-k="jK">Keys</a><a href="#packs" data-k="jG">Key packs</a><a href="#ranks" data-k="jR">Ranks</a><a href="#compare" data-k="jC">Compare ranks</a><a href="#more" data-k="jE">More items</a><a href="#howto" data-k="jB">How to buy</a></div></nav>
+ <nav class="sub" aria-label="Shop"><div class="w"><a href="#keys" data-k="jK">Keys</a><a href="#packs" data-k="jG">Key packs</a><a href="#ranks" data-k="jR">Ranks</a><a href="#compare" data-k="jC">Compare ranks</a><a href="#more" data-k="jE">GearCoins and more</a><a href="#howto" data-k="jB">How to buy</a></div></nav>
  <section id="keys"><div class="w">
   <div class="hd"><div><h2 data-k="jK">Keys</h2><p class="lead" data-k="kyP">The same keys as in the rank kits. Buy as many as you like.</p></div></div>
   <div class="keys" id="keyList"></div>
@@ -436,18 +433,16 @@ dialog #toast{bottom:24px}
   <table><thead id="th"></thead><tbody id="tb"></tbody></table>
  </div></section>
  <section id="more"><div class="w">
-  <div class="hd"><div><h2 data-k="jE">More items</h2><p class="lead" data-k="moP">Give something to every player, or get something only for you.</p></div></div>
+  <div class="hd"><div><h2 data-k="jE">GearCoins and more</h2><p class="lead" data-k="moP">Give something to every player, or get something only for you.</p></div></div>
   <div class="mo">
+   <article class="pd xc wide" id="k-gear"><img class="pc" src="img/gear.webp" width="1200" height="750" loading="lazy" alt="A big gold coin with a gear on it, and stacks of coins, in a sky temple at sunset">
+    <div class="bd"><h3>GearCoins</h3><p data-k="gcP">Buy as many as you like. You get them in the game.</p><p class="pr" id="q-gear"></p><div class="buy" id="gearBuy"></div></div></article>
    <article class="pd xc"><img class="pc" src="img/party.webp" width="1200" height="750" loading="lazy" alt="Candle keys and star keys fall from the sky over the night market">
     <div class="bd"><h3>Key Party</h3><p data-k="paP">One key for every player online. Everyone sees your name in chat.</p><div class="kp" id="kp" role="group"></div><p class="pr" id="q-party"></p><button class="btn d" type="button" id="o-party" data-one="party"></button></div></article>
-   <article class="pd xc"><img class="pc" src="img/two.webp" width="1200" height="750" loading="lazy" alt="A golden 2× made of blocks shines over the dungeon hub at night">
-    <div class="bd"><h3>2× Dungeon Day</h3><p data-k="boP">For 24 hours, dungeon play time counts 2× and monsters drop 2× loot. Every player gets it.</p><p class="pr" id="q-boost"></p><button class="btn d" type="button" id="o-boost" data-one="boost"></button></div></article>
-   <article class="pd xc"><div class="pc"><img src="img/gate.webp" width="1600" height="900" loading="lazy" alt=""><div class="chat" aria-hidden="true"><p>Sok: <span data-k="c1">Hi everyone!</span></p><p><span class="me"></span> <b id="tagV"></b>: <span data-k="c2">Boss fight tonight!</span></p><p>Sok: <span data-k="c3">Nice tag!</span></p></div></div>
-    <div class="bd"><h3>Chat Tag</h3><p data-k="taP">Your own tag next to your name in chat. Choose the word and the colour.</p><label for="tagT" data-k="taL">Your tag</label><input class="ti" id="tagT" maxlength="14" placeholder="Dragon" autocomplete="off" spellcheck="false" aria-describedby="tagE rule"><div class="sw" id="sw" role="group"></div><p class="er" id="tagE" role="alert"></p><p class="pr" id="q-tag"></p><button class="btn d" type="button" id="o-tag" data-one="tag"></button></div></article>
    <article class="pd xc"><div class="pc"><img src="img/house.webp" width="1200" height="800" loading="lazy" alt=""><div class="holo" aria-hidden="true"><b id="houseV"></b><span>Avatar</span> • 64 × 56<br><i>Home of <span class="me"></span></i></div></div>
     <div class="bd"><h3>House Name</h3><p data-k="hnP">Your house gets the name you want. Everyone sees it at your gate. You need a house in Heaven City.</p><label for="houseT" data-k="hnL">House name</label><input class="ti" id="houseT" maxlength="24" placeholder="Dragon Palace" autocomplete="off" spellcheck="false" aria-describedby="houseE rule"><p class="er" id="houseE" role="alert"></p><p class="pr" id="q-house"></p><button class="btn d" type="button" id="o-house" data-one="house"></button></div></article>
   </div>
-  <p class="fine" id="rule" data-k="moN">Please use English letters for tags and names. No bad words and no staff names.</p>
+  <p class="fine" id="rule" data-k="moN">For house names, please use English letters. No bad words and no staff names.</p>
  </div></section>
  <section class="tint" id="howto"><div class="w">
   <div class="hd"><h2 data-k="jB">How to buy</h2></div>
@@ -551,7 +546,7 @@ dialog #toast{bottom:24px}
 <footer id="contact"><div class="w">
  <div class="fg">
   <div><a class="brand" href="#home" aria-label="Heaven SMP"><img src="img/logo.webp" width="640" height="640" loading="lazy" alt=""><b>Heaven SMP</b></a><div class="ip" data-ip hidden><div><small data-k="ipL">Server address</small><b></b></div><button class="btn" type="button" data-copyip><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-k="copy">Copy</span></button></div></div>
-  <div><h2 data-k="nShop">Shop</h2><ul><li><a href="#keys" data-k="jK">Keys</a></li><li><a href="#packs" data-k="jG">Key packs</a></li><li><a href="#ranks" data-k="jR">Ranks</a></li><li><a href="#more" data-k="jE">More items</a></li></ul></div>
+  <div><h2 data-k="nShop">Shop</h2><ul><li><a href="#keys" data-k="jK">Keys</a></li><li><a href="#packs" data-k="jG">Key packs</a></li><li><a href="#ranks" data-k="jR">Ranks</a></li><li><a href="#more" data-k="jE">GearCoins and more</a></li></ul></div>
   <div><h2 data-k="fSrv">Server</h2><ul><li><a href="#city" data-k="nCity">City</a></li><li><a href="#dungeon" data-k="nDun">Dungeon</a></li><li><a href="#rules" data-k="ruH">Server rules</a></li><li><a href="#questions" data-k="quH">Questions</a></li></ul></div>
   <div><h2 data-k="coH">Talk to us</h2><div class="con">
    <a href="https://t.me/hourapx"><svg class="br" aria-hidden="true"><use href="#i-telegram"/></svg><span><small>Telegram</small><b>hourapx</b></span></a>
@@ -594,7 +589,7 @@ const PACK={start:{usd:1,has:{heaven:1,warrior:2,avatar:5}},                // S
  set:{usd:1.25,has:{heaven:1,arktitep:1,tevada:1,warrior:1,avatar:1}},      // Key Set
  chest:{usd:6,has:{heaven:5,arktitep:5,tevada:5,warrior:5,avatar:5}}};      // Key Chest
 const PARTY_KEYS=20;                          // Key Party price = the price of 20 keys
-const MORE_PRICE={boost:3,tag:2,house:1};     // 2× Dungeon Day, Chat Tag, House Name, in dollars
+const MORE_PRICE={gear:5,house:1};            // 1 GearCoin, House Name, in dollars
 /* ====================================== */
 
 const KM={nHome:'ទំព័រដើម',nShop:'ហាង',nCity:'ទីក្រុង',nDun:'Dungeon',nHelp:'ជំនួយ',order:'កម្ម៉ង់',nJoin:'របៀបចូលលេង',menu:'ម៉ឺនុយ',mHome:'ម៉ាស៊ីនមេ Survival ខ្មែរ',mShop:'Key, Rank និងរបស់ផ្សេងទៀត',mCity:'ផែនទី រូបភាព ផ្ទះ និងផ្សារ',mDun:'សង្វៀន Boss 20',mHelp:'របៀបចូលលេង ពាក្យបញ្ជា និងច្បាប់',fSrv:'ម៉ាស៊ីនមេ',sAll:'មើលទាំងអស់',sAr:'សង្វៀន',fromP:v=>`ចាប់ពី ${v}`,
@@ -605,9 +600,8 @@ rkH:'Rank ប្រចាំរដូវកាល',rkP:'យក Kit បានម�
 b1:'បង្កើតការកម្ម៉ង់',b1p:'បន្ថែមអ្វីដែលអ្នកចង់បាន រួចសរសេរឈ្មោះ Minecraft របស់អ្នក។',b2:'ផ្ញើតាម Telegram',b2p:'សារសរសេររួចហើយ។ អ្នកគ្រាន់តែចុចផ្ញើ។',b3:'បង់ប្រាក់ ហើយលេង',b3p:'យើងប្រាប់អ្នកពីរបៀបបង់ប្រាក់។ បន្ទាប់មក អ្នកទទួលបានរបស់ទាំងអស់ក្នុងហ្គេម។',
 neH:'អ្នកលេងថ្មី?',neP:(n,p)=>`យក Starter Pack៖ ${n} Key តម្លៃ ${p}។`,neB:'មើល Starter Pack',jG:'កញ្ចប់ Key',pkP:'បាន Key ច្រើនជាង ក្នុងតម្លៃថោកជាង។',pkS:'សម្រាប់អ្នកលេងថ្មី។ ម្នាក់ទិញបានតែម្តង។',pkN:(q,n)=>`Key ទាំង 5 ប្រភេទ មួយមុខ ${q}។ សរុប ${n} Key។`,save:v=>`សន្សំ ${v}`,
 upH:'តើអ្នកមាន Rank ហើយឬនៅ?',upP:'ជ្រើសរើស Rank ដែលអ្នកមាន ហើយបង់តែប្រាក់បន្ថែម។',noR:'មិនទាន់មាន',have:'អ្នកមាន Rank នេះហើយ',low:'ទាបជាង Rank របស់អ្នក',upf:r=>`ឡើងពី ${r}`,out:n=>`បានដក ${n} ចេញពីការកម្ម៉ង់`,
-jE:'របស់ផ្សេងទៀត',moP:'ជូនអ្វីមួយដល់អ្នកលេងទាំងអស់ ឬយកអ្វីដែលសម្រាប់តែអ្នក។',moN:'សូមប្រើអក្សរអង់គ្លេសសម្រាប់ Tag និងឈ្មោះ។ ហាមពាក្យមិនល្អ និងឈ្មោះក្រុមការងារ។',
-paP:'អ្នកលេងម្នាក់ៗដែលកំពុង online បាន Key មួយ។ គ្រប់គ្នាឃើញឈ្មោះអ្នកក្នុង Chat។',paK:'ជ្រើសរើស Key',paE:r=>`${r} Key ម្នាក់ 1`,paM:r=>`Key Party ជាមួយ ${r} Key`,boP:'រយៈពេល 24 ម៉ោង ម៉ោងលេងក្នុង Dungeon រាប់ 2 ដង ហើយសត្វចម្លែកទម្លាក់ Loot 2 ដង។ អ្នកលេងទាំងអស់ទទួលបានដូចគ្នា។',boE:'សម្រាប់ 24 ម៉ោង',
-taP:'Tag ផ្ទាល់ខ្លួននៅជិតឈ្មោះអ្នកក្នុង Chat។ ជ្រើសរើសពាក្យ និងពណ៌។',taL:'Tag របស់អ្នក',taC:'ពណ៌',taE:'សម្រាប់ Tag 1',taN:'សូមសរសេរ Tag ជាមុនសិន។',hnP:'ដាក់ឈ្មោះផ្ទះតាមចិត្តអ្នក។ គ្រប់គ្នាឃើញវានៅច្រកផ្ទះ។ អ្នកត្រូវមានផ្ទះក្នុង Heaven City។',hnL:'ឈ្មោះផ្ទះ',hnE:'សម្រាប់ឈ្មោះ 1',hnN:'សូមសរសេរឈ្មោះផ្ទះជាមុនសិន។',c1:'សួស្តីទាំងអស់គ្នា!',c2:'យប់នេះវាយ Boss!',c3:'Tag ស្អាតណាស់!',
+jE:'GearCoins និងផ្សេងទៀត',moP:'ជូនអ្វីមួយដល់អ្នកលេងទាំងអស់ ឬយកអ្វីដែលសម្រាប់តែអ្នក។',moN:'សម្រាប់ឈ្មោះផ្ទះ សូមប្រើអក្សរអង់គ្លេស។ ហាមពាក្យមិនល្អ និងឈ្មោះក្រុមការងារ។',
+paP:'អ្នកលេងម្នាក់ៗដែលកំពុង online បាន Key មួយ។ គ្រប់គ្នាឃើញឈ្មោះអ្នកក្នុង Chat។',paK:'ជ្រើសរើស Key',paE:r=>`${r} Key ម្នាក់ 1`,paM:r=>`Key Party ជាមួយ ${r} Key`,gcP:'ទិញប៉ុន្មានក៏បាន។ អ្នកទទួលបានវាក្នុងហ្គេម។',gcE:'សម្រាប់ GearCoin 1',hnP:'ដាក់ឈ្មោះផ្ទះតាមចិត្តអ្នក។ គ្រប់គ្នាឃើញវានៅច្រកផ្ទះ។ អ្នកត្រូវមានផ្ទះក្នុង Heaven City។',hnL:'ឈ្មោះផ្ទះ',hnE:'សម្រាប់ឈ្មោះ 1',hnN:'សូមសរសេរឈ្មោះផ្ទះជាមុនសិន។',
 cityP:'ទីក្រុងខ្មែរ មានផ្ទះ 75 ផ្សារអ្នកលេង ការដោះដូរមានសុវត្ថិភាព វត្ត និងផ្លូវគោម។ វាយ /city ដើម្បីចាប់ផ្តើម។',jM:'ផែនទី',jP:'រូបភាព',jH:'តម្លៃផ្ទះ',jT:'ផ្សារ និងការដោះដូរ',mapH:'មើលផែនទី',
 picN:'រូប 3D ធ្វើពីសំណង់ពិតក្នុងទីក្រុង ជាមួយពន្លឺ Shader។',g1:'Royal Lotus Citadel',g2:'សួនអប្សរា',g4:'វត្ត Heaven',g5:'ផ្សាររាត្រី',g6:'ផ្លូវគោមសូត្រ',g7:'ច្រកខាងកើត',
 hoP:'អ្នកបង់ដោយលុយក្នុងហ្គេម មិនមែនលុយពិតទេ។ វាយ /city ដើម្បីទិញផ្ទះ។',ho1:'អ្នកលេងម្នាក់មានផ្ទះបានមួយ។',ho2:'Rank ខ្ពស់ក៏អាចទិញផ្ទះរបស់ Rank ទាបជាងបានដែរ។',ho3:'លក់ផ្ទះឱ្យទីក្រុងវិញ បាន 75% នៃតម្លៃ។',ho4:'មានផ្ទះ 21 ទៀត សម្រាប់អ្នកបង្កើតវីដេអូ និងក្រុមការងារ។',
@@ -636,14 +630,14 @@ cP:'Price',cL:'Land chunks',cK:'Kit keys every 24 hours',cH:'City houses you can
 hn:n=>`${n} houses`,nor:'No rank needed',ned:'Rank needed',
 hi:'Hi! I want to buy:',tot:'Total:',nm:'Minecraft name:',lk:(r,n)=>`${n} ${r} Key${n>1?'s':''}`,lp:(p,n)=>`${n} ${p}${n>1?'s':''}`,of:q=>`${q} of each key`,mix:a=>a.map(([k,n])=>`${n} ${cap(k)}`).join(', ')+' Keys',
 neP:(n,p)=>`Get the Starter Pack: ${n} keys for ${p}.`,pkS:'For new players. One for each player.',pkN:(q,n)=>`${q} of each key. ${n} keys in all.`,save:v=>`Save ${v}`,noR:'No rank',have:'You have this rank',low:'Lower than your rank',upf:r=>`upgrade from ${r}`,out:n=>`Removed from your order: ${n}`,
-paK:'Choose the key',paE:r=>`for 1 ${r} Key each`,paM:r=>`Key Party with ${r} Keys`,boE:'for 24 hours',taC:'Colour',taE:'for 1 tag',taN:'Write your tag first.',hnE:'for 1 name',hnN:'Write the house name first.'};
+paK:'Choose the key',paE:r=>`for 1 ${r} Key each`,paM:r=>`Key Party with ${r} Keys`,gcE:'for 1 GearCoin',hnE:'for 1 name',hnN:'Write the house name first.'};
 const JOIN=[['Open Minecraft Java','Use version 1.21.11.','បើក Minecraft Java','ប្រើកំណែ 1.21.11។'],['Add the server',SERVER_IP?`Click Multiplayer, then Add Server. Paste ${SERVER_IP} with the numbers at the end.`:'Click Multiplayer, then Add Server. Paste the server address.','បន្ថែមម៉ាស៊ីនមេ',SERVER_IP?`ចុច Multiplayer រួច Add Server។ បិទភ្ជាប់ ${SERVER_IP} ទាំងលេខខាងចុង។`:'ចុច Multiplayer រួច Add Server។ បិទភ្ជាប់អាសយដ្ឋានម៉ាស៊ីនមេ។'],['Join and play','Double-click Heaven SMP in your list. See you inside!','ចូលលេង','ចុចពីរដងលើ Heaven SMP ក្នុងបញ្ជី។ ជួបគ្នាខាងក្នុង!']];
 const CMDS=[['/city','Open the city menu','បើក Menu ទីក្រុង'],['/myhome','Open your house menu','បើក Menu ផ្ទះរបស់អ្នក'],['/market','Rent a stall, sell and buy','ជួលតូប លក់ និងទិញ'],['/trade Dara','Trade with the player Dara','ដោះដូរជាមួយអ្នកលេងឈ្មោះ Dara'],['/dungeon','Open the dungeon menu','បើក Menu Dungeon'],['/dungeon hub','Go to the safe hub','ទៅ Hub សុវត្ថិភាព'],['/dungeon boss','See the bosses and timers','មើល Boss និងម៉ោង'],['/dungeon craft','Make Boss Keys from loot','ផ្សំ Boss Key ពី Loot'],['/dungeon top','See the best players','មើលអ្នកលេងល្អបំផុត'],['/dungeon leave','Leave the dungeon','ចេញពី Dungeon']];
 const QA=[['I can not join. What can I do?',`Use Minecraft Java 1.21.11 and check the address${SERVER_IP?`: ${SERVER_IP}. You need the numbers at the end too`:''}. If it still does not work, write to us on Telegram.`,'ខ្ញុំចូលមិនបាន។ តើត្រូវធ្វើម៉េច?',`ប្រើ Minecraft Java 1.21.11 ហើយពិនិត្យអាសយដ្ឋាន${SERVER_IP?`៖ ${SERVER_IP}។ ត្រូវមានលេខខាងចុងផងដែរ`:''}។ បើនៅតែមិនបាន សូមសរសេរមកយើងតាម Telegram។`],
 ['How do I get what I buy?','We give it to the Minecraft name in your order. Check the name before you send it.','តើខ្ញុំទទួលបានរបស់ដែលខ្ញុំទិញយ៉ាងម៉េច?','យើងដាក់ឱ្យឈ្មោះ Minecraft ដែលមានក្នុងការកម្ម៉ង់របស់អ្នក។ សូមពិនិត្យឈ្មោះមុនពេលផ្ញើ។'],
 ['Can I buy a rank for a friend?',"Yes. Write your friend's Minecraft name in the order.",'តើខ្ញុំអាចទិញ Rank ឱ្យមិត្តភក្តិបានទេ?','បាន។ សរសេរឈ្មោះ Minecraft របស់មិត្តអ្នកក្នុងការកម្ម៉ង់។'],
 ['I have a rank already. Can I upgrade?','Yes. In the shop, choose the rank you have now. You pay only the difference.','ខ្ញុំមាន Rank ហើយ។ តើខ្ញុំអាចឡើង Rank បានទេ?','បាន។ ក្នុងហាង សូមជ្រើសរើស Rank ដែលអ្នកមាន។ អ្នកបង់តែប្រាក់បន្ថែមប៉ុណ្ណោះ។'],
-['When does my Key Party or 2× Dungeon Day start?','We choose the time with you on Telegram.','តើ Key Party ឬ 2× Dungeon Day របស់ខ្ញុំចាប់ផ្តើមពេលណា?','យើងកំណត់ម៉ោងជាមួយអ្នកតាម Telegram។'],
+['When does my Key Party start?','We choose the time with you on Telegram.','តើ Key Party របស់ខ្ញុំចាប់ផ្តើមពេលណា?','យើងកំណត់ម៉ោងជាមួយអ្នកតាម Telegram។'],
 ['How often can I claim my kit?','Once every 24 hours.','តើខ្ញុំយក Kit បានញឹកញាប់ប៉ុណ្ណា?','ម្តងរៀងរាល់ 24 ម៉ោង។'],
 ['Are shop keys and Boss Keys the same?','No. Shop keys are the star and the four candles. Boss Keys come only from the dungeon, and we do not sell them.','តើ Key ក្នុងហាង និង Boss Key ដូចគ្នាទេ?','ទេ។ Key ក្នុងហាងគឺផ្កាយ និងទៀនទាំង 4។ Boss Key បានមកពី Dungeon ប៉ុណ្ណោះ ហើយយើងមិនលក់វាទេ។'],
 ['Can other players kill me in the dungeon?','No. PvP is off in the whole dungeon. But if a monster or a boss kills you, you drop your items.','តើអ្នកលេងផ្សេងអាចសម្លាប់ខ្ញុំក្នុង Dungeon បានទេ?','មិនបានទេ។ PvP បិទក្នុង Dungeon ទាំងមូល។ ប៉ុន្តែបើសត្វចម្លែក ឬ Boss សម្លាប់អ្នក របស់របររបស់អ្នកនឹងធ្លាក់។'],
@@ -657,10 +651,8 @@ const RANKS={heaven:{cmd:['/ec','/anvil','/craft','/fly'],land:64,ho:54},
  avatar:{cmd:[],land:8,ho:40,k:['pink','ផ្កាឈូក'],at:[4,1]}};
 const IDS=Object.keys(RANKS);
 /* things with an amount, and things you can have one time in an order */
-const QTY=[...IDS,'set','chest'],ONE=['start','party','boost','tag','house'];
-const NAME={start:'Starter Pack',set:'Key Set',chest:'Key Chest',party:'Key Party',boost:'2× Dungeon Day',tag:'Chat Tag',house:'House Name'};
-/* chat tag colours: English, Khmer, Minecraft colour code, colour */
-const TAGC=[['gold','មាស','&6','#ffaa00'],['yellow','លឿង','&e','#ffff55'],['green','បៃតង','&a','#55ff55'],['sky blue','ខៀវខ្ចី','&b','#55ffff'],['pink','ផ្កាឈូក','&d','#ff55ff'],['red','ក្រហម','&c','#ff5555']];
+const QTY=[...IDS,'set','chest','gear'],ONE=['start','party','house'];
+const NAME={start:'Starter Pack',set:'Key Set',chest:'Key Chest',party:'Key Party',gear:'GearCoin',house:'House Name'};
 /* city houses: name, how many, price in game money, colour (from HeavenCity 5.2.10) */
 const HOUSES=[['Default',30,'300M','#4cbf62'],['Avatar',10,'750M','#b03fc0'],['Warrior',6,'1.2B','#b9c6da'],['Tevada',4,'1.8B','#ff8f2e'],['Arktitep',2,'4.5B','#ffcb2e'],['Heaven',2,'8B','#3f9bf5']];
 
@@ -703,7 +695,7 @@ const SPOT=[[50.2,46.7],[61.0,50.2],[72.4,54.0],[83.9,57.8],[95.3,61.6],[50.2,58
 
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],els=all('[data-k]');
 els.forEach(e=>{if(e.textContent)EN[e.dataset.k]??=e.textContent});
-const S={lang:/^km/i.test(navigator.language||'')?'km':'en',place:0,level:20,show:'heaven',rank:'',from:'',keys:{},one:{},pk:'avatar',tag:'',tagc:0,hs:'',name:''};
+const S={lang:/^km/i.test(navigator.language||'')?'km':'en',place:0,level:20,show:'heaven',rank:'',from:'',keys:{},one:{},pk:'avatar',hs:'',name:''};
 QTY.forEach(i=>S.keys[i]=0);ONE.forEach(i=>S.one[i]=0);
 const T=k=>(S.lang==='km'?KM:EN)[k]??EN[k],L=()=>S.lang==='km'?1:0;
 const cap=s=>s[0].toUpperCase()+s.slice(1),cents=d=>Math.round(d*100),usd=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
@@ -757,18 +749,16 @@ const inside=i=>Object.entries(PACK[i].has),keysIn=i=>inside(i).reduce((n,x)=>n+
 const evenly=i=>{const e=inside(i);return e.length===IDS.length&&e.every(x=>x[1]===e[0][1])&&e[0][1]},what=i=>evenly(i)?T('of')(evenly(i)):T('mix')(inside(i));
 /* with a rank already: only higher ranks, and only the difference */
 const canUp=i=>!S.from||IDS.indexOf(i)<IDS.indexOf(S.from),rankC=i=>Math.max(0,cents(RANK_PRICE[i])-(S.from?cents(RANK_PRICE[S.from]):0));
-const has=i=>!!S.one[i]&&(i==='tag'?!!S.tag.trim():i==='house'?!!S.hs.trim():true);
+const has=i=>!!S.one[i]&&(i!=='house'||!!S.hs.trim());
 const well=t=>[...t].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join(''),clean=t=>well(t).replace(/[\[\]<>"&§\\\u0000-\u001f]/g,''),esc=t=>t.replace(/[<>&"]/g,c=>`&#${c.charCodeAt(0)};`);
 /* everything in the order: id, amount, price in cents, name, small words, line in the message, picture */
 function items(){
- const o=[],add=(id,n,c,name,sub,line,pic)=>o.push({id,n,c,name,sub,line,pic}),amount=i=>{const n=S.keys[i],p=price(i);if(n)add(i,n,n*p,nm(i),`${usd(p)} ${T('each')}`,PACK[i]?`${T('lp')(nm(i),n)} (${what(i)})`:T('lk')(cap(i),n),(PACK[i]?'pk-':'big-')+i)};
+ const o=[],add=(id,n,c,name,sub,line,pic)=>o.push({id,n,c,name,sub,line,pic}),amount=i=>{const n=S.keys[i],p=price(i);if(n)add(i,n,n*p,nm(i),`${usd(p)} ${T('each')}`,PACK[i]?`${T('lp')(nm(i),n)} (${what(i)})`:i==='gear'?T('lp')(nm(i),n):T('lk')(cap(i),n),(PACK[i]?'pk-':'big-')+i)};
  if(S.rank){const N=T('rn')(cap(S.rank)),u=S.from?T('upf')(cap(S.from)):'';add('rank',1,rankC(S.rank),N,u,u?`${N} (${u})`:N,'box-'+S.rank)}
  IDS.forEach(amount);
  if(has('start'))add('start',1,price('start'),NAME.start,what('start'),`${T('lp')(NAME.start,1)} (${what('start')})`,'pk-start');
- amount('set');amount('chest');
+ amount('set');amount('chest');amount('gear');
  if(has('party'))add('party',1,price('party'),NAME.party,T('paE')(cap(S.pk)),T('paM')(cap(S.pk)),'party');
- if(has('boost'))add('boost',1,price('boost'),NAME.boost,T('boE'),NAME.boost,'two');
- if(has('tag')){const t=`[${S.tag.trim()}]`,c=TAGC[S.tagc];add('tag',1,price('tag'),NAME.tag,`${t} ${c[L()]}`,`${NAME.tag} ${t} ${c[L()]} (${c[2]})`,'gate')}
  if(has('house'))add('house',1,price('house'),NAME.house,S.hs.trim(),`${NAME.house} "${S.hs.trim()}"`,'house');
  return o}
 const count=()=>items().reduce((n,x)=>n+x.n,0),total=()=>items().reduce((n,x)=>n+x.c,0);
@@ -786,9 +776,8 @@ function sync(){
  ONE.forEach(i=>toggle($('o-'+i),has(i),nm(i)));
  $('q-party').innerHTML=`${usd(price('party'))} <small>${T('paE')(cap(S.pk))}</small>`;
  all('#kp button').forEach(b=>{const on=b.dataset.pk===S.pk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- all('#sw button').forEach((b,j)=>{b.classList.toggle('on',j===S.tagc);b.setAttribute('aria-pressed',j===S.tagc)});
- $('tagV').textContent=`[${S.tag.trim()||'Dragon'}]`;$('tagV').style.color=TAGC[S.tagc][3];$('houseV').textContent=S.hs.trim()||'Dragon Palace';all('.me').forEach(e=>e.textContent=S.name.trim()||'Dara');
- $('lines').innerHTML=items().map(x=>`<div class="li"><div class="f${/^(party|two|gate|house)$/.test(x.pic)?' cv':''}"><img src="img/${x.pic}.webp" alt=""></div><div><b>${x.name}</b><small>${x.id==='rank'||ONE.includes(x.id)?usd(x.c)+(x.sub?' · ':''):''}${esc(x.sub)}</small></div>${QTY.includes(x.id)?stepper(x.id,'c'):`<button class="del" type="button" id="c-${x.id}" data-out="${x.id}" aria-label="${T('del')}: ${x.name}">${T('del')}</button>`}</div>`).join('');
+ $('houseV').textContent=S.hs.trim()||'Dragon Palace';all('.me').forEach(e=>e.textContent=S.name.trim()||'Dara');
+ $('lines').innerHTML=items().map(x=>`<div class="li"><div class="f${/^(party|house)$/.test(x.pic)?' cv':''}"><img src="img/${x.pic}.webp" alt=""></div><div><b>${x.name}</b><small>${x.id==='rank'||ONE.includes(x.id)?usd(x.c)+(x.sub?' · ':''):''}${esc(x.sub)}</small></div>${QTY.includes(x.id)?stepper(x.id,'c'):`<button class="del" type="button" id="c-${x.id}" data-out="${x.id}" aria-label="${T('del')}: ${x.name}">${T('del')}</button>`}</div>`).join('');
  $('none').hidden=!!n;$('pay').hidden=!n;$('sum').textContent=usd(total());
  const m=message();$('msg').textContent=m;$('tg').href='https://t.me/hourapx?text='+encodeURIComponent(m);
  bar();save();
@@ -799,14 +788,14 @@ const setKey=(id,n)=>{const was=S.keys[id];S.keys[id]=Math.max(0,Math.min(99,n|0
 const showRank=i=>{S.show=i;IDS.forEach(x=>{const on=x===i;$('p-'+x).hidden=!on;$('g-'+x).classList.toggle('on',on);$('g-'+x).setAttribute('aria-pressed',on)})};
 const setRank=id=>{const was=S.rank;S.rank=id;sync();if(id)toast(was&&was!==id?T('one')(id.toUpperCase()):T('added'))};
 const setFrom=id=>{const was=S.rank;S.from=id;if(was&&!canUp(was))S.rank='';sync();if(was&&!S.rank)toast(T('out')(T('rn')(cap(was))))};
-/* a tag or a house name needs words first */
-const need=(i,bad)=>{$(i+'E').textContent=bad?T(i==='tag'?'taN':'hnN'):'';if(bad){$(i+'T').setAttribute('aria-invalid',true);$(i+'T').focus()}else $(i+'T').removeAttribute('aria-invalid')};
-const setOne=i=>{if(has(i))return openCart();if(i==='tag'&&!S.tag.trim()||i==='house'&&!S.hs.trim())return need(i,true);S.one[i]=1;sync();toast(T('added'))};
-const save=()=>{try{localStorage.setItem('heaven-lang',S.lang);localStorage.setItem('heaven-order',JSON.stringify({rank:S.rank,from:S.from,keys:S.keys,one:S.one,pk:S.pk,tag:S.tag,tagc:S.tagc,hs:S.hs,name:S.name}))}catch{}};
+/* a house name needs words first */
+const need=bad=>{$('houseE').textContent=bad?T('hnN'):'';if(bad){$('houseT').setAttribute('aria-invalid',true);$('houseT').focus()}else $('houseT').removeAttribute('aria-invalid')};
+const setOne=i=>{if(has(i))return openCart();if(i==='house'&&!S.hs.trim())return need(true);S.one[i]=1;sync();toast(T('added'))};
+const save=()=>{try{localStorage.setItem('heaven-lang',S.lang);localStorage.setItem('heaven-order',JSON.stringify({rank:S.rank,from:S.from,keys:S.keys,one:S.one,pk:S.pk,hs:S.hs,name:S.name}))}catch{}};
 const load=d=>{if(!d||typeof d!=='object')return;
  if(d.lang==='km'||d.lang==='en')S.lang=d.lang;if(PLACES[d.place]&&Number.isInteger(d.place))S.place=d.place;if(IDS.includes(d.show))S.show=d.show;if(Number.isInteger(d.level)&&ARENAS[d.level])S.level=d.level;
- const words=(k,n)=>{if(typeof d[k]==='string')S[k]=clean(d[k].slice(0,n))};words('tag',14);words('hs',24);if(typeof d.name==='string')S.name=well(d.name.slice(0,20));
- if(IDS.indexOf(d.from)>0)S.from=d.from;if(d.keys&&IDS.includes(d.rank)&&canUp(d.rank))S.rank=d.rank;if(IDS.includes(d.pk))S.pk=d.pk;if(Number.isInteger(d.tagc)&&TAGC[d.tagc])S.tagc=d.tagc;
+ if(typeof d.hs==='string')S.hs=clean(d.hs.slice(0,24));if(typeof d.name==='string')S.name=well(d.name.slice(0,20));
+ if(IDS.indexOf(d.from)>0)S.from=d.from;if(d.keys&&IDS.includes(d.rank)&&canUp(d.rank))S.rank=d.rank;if(IDS.includes(d.pk))S.pk=d.pk;
  if(d.one)ONE.forEach(i=>S.one[i]=d.one[i]===1?1:0);QTY.forEach(i=>{const n=d.keys?.[i];if(Number.isInteger(n)&&n>=0&&n<100)S.keys[i]=n})};
 
 /* ---------- draw all words again when the language changes ---------- */
@@ -814,8 +803,8 @@ function draw(){
  const km=L();document.documentElement.lang=S.lang;$('lang').textContent=km?'English':'ខ្មែរ';$('lang').lang=km?'en':'km';
  els.forEach(e=>e.textContent=T(e.dataset.k));['x','mx'].forEach(i=>$(i).setAttribute('aria-label',T('close')));['burger','menu'].forEach(i=>$(i).setAttribute('aria-label',T('menu')));$('nerr').textContent='';
  all('[data-lang]').forEach(b=>{const on=b.dataset.lang===S.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- const least=(...o)=>T('fromP')(usd(cents(Math.min(...o)))),V=Object.values,cat=(to,pic,name,from,wide)=>`<a class="cat" href="#${to}"><div class="f${wide?' cv':''}"><img src="img/${pic}.webp" alt="" loading="lazy"></div><div><div><h3>${name}</h3><span>${from}</span></div>${svg('go')}</div></a>`;
- $('cats').innerHTML=cat('ranks','box-heaven',T('jR'),least(...V(RANK_PRICE)))+cat('keys','big-heaven',T('jK'),least(...V(KEY_PRICE)))+cat('packs','pk-chest',T('jG'),least(...V(PACK).map(p=>p.usd)))+cat('more','party',T('jE'),least(...V(MORE_PRICE),...V(KEY_PRICE).map(p=>p*PARTY_KEYS)),true);
+ const least=(...o)=>T('fromP')(usd(cents(Math.min(...o)))),V=Object.values,cat=(to,pic,name,from)=>`<a class="cat" href="#${to}"><div class="f"><img src="img/${pic}.webp" alt="" loading="lazy"></div><div><div><h3>${name}</h3><span>${from}</span></div>${svg('go')}</div></a>`;
+ $('cats').innerHTML=cat('ranks','box-heaven',T('jR'),least(...V(RANK_PRICE)))+cat('keys','big-heaven',T('jK'),least(...V(KEY_PRICE)))+cat('packs','pk-chest',T('jG'),least(...V(PACK).map(p=>p.usd)))+cat('more','big-gear',T('jE'),least(...V(MORE_PRICE),...V(KEY_PRICE).map(p=>p*PARTY_KEYS)));
  $('neP').textContent=T('neP')(keysIn('start'),usd(price('start')));
  $('j1').innerHTML=$('j2').innerHTML=JOIN.map(j=>`<li><b>${j[km*2]}</b><span>${j[km*2+1]}</span></li>`).join('');
  $('cl').innerHTML=CMDS.map(c=>`<li><b class="cmd">${c[0]}</b><span>${c[1+km]}</span></li>`).join('');
@@ -828,8 +817,8 @@ function draw(){
  $('fromSel').innerHTML=['',...IDS.slice(1).reverse()].map(i=>`<option value="${i}">${i?cap(i):T('noR')}</option>`).join('');
  $('rankTabs').innerHTML=IDS.map(i=>`<button type="button" id="g-${i}" data-show="${i}"><img src="img/${i}.webp" alt=""><span><b>${cap(i)}</b><span id="s-${i}"></span></span></button>`).join('');
  $('kp').setAttribute('aria-label',T('paK'));$('kp').innerHTML=IDS.map(i=>`<button type="button" id="pk-${i}" data-pk="${i}" aria-label="${T('kn')(cap(i))}"><img src="img/key-${i}.webp" width="132" height="132" alt=""></button>`).join('');
- $('sw').setAttribute('aria-label',T('taC'));$('sw').innerHTML=TAGC.map((c,j)=>`<button type="button" id="tc-${j}" data-tc="${j}" style="--c:${c[3]}" aria-label="${c[km]}"></button>`).join('');
- [['boost','boE'],['tag','taE'],['house','hnE']].forEach(([i,k])=>$('q-'+i).innerHTML=`${usd(price(i))} <small>${T(k)}</small>`);need('tag');need('house');
+ [['gear','gcE'],['house','hnE']].forEach(([i,k])=>$('q-'+i).innerHTML=`${usd(price(i))} <small>${T(k)}</small>`);need();
+ $('gearBuy').innerHTML=`<button class="btn d" type="button" data-add="gear" aria-label="${T('add')}: ${NAME.gear}">${T('add')}</button>${stepper('gear','k')}`;
  const ki=i=>`<img class="ki" src="img/key-${i}.webp" width="132" height="132" alt="">`,sp=(k,v)=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`,day=`<span>${T('day')}</span>`;
  $('rankList').innerHTML=IDS.map((i,x)=>{
   const r=RANKS[i],N=cap(i);
@@ -841,7 +830,7 @@ function draw(){
  const line=(h,s,f)=>`<tr><th scope="row">${h}${s?`<small>${s}</small>`:''}</th>${IDS.map(i=>`<td>${f(i)}</td>`).join('')}</tr>`,y=`<span class="y" role="img" aria-label="${T('yes')}">${svg('ok')}</span>`,no=`<span class="n" role="img" aria-label="${T('no')}"></span>`;
  const kv=i=>i==='heaven'?cents(KEY_PRICE.heaven)+2*IDS.slice(1).reduce((n,k)=>n+cents(KEY_PRICE[k]),0):2*cents(KEY_PRICE[i]);
  $('tb').innerHTML=line(T('cP'),'',i=>`<b>${usd(cents(RANK_PRICE[i]))}</b>`)+line(T('cL'),'',i=>`<b>${RANKS[i].land}</b>`)+line(T('cK'),'',i=>`<img class="ki" src="img/key-${i}.webp" alt=""><b>${i==='heaven'?9:2}</b><small>${T('worth')(usd(kv(i)))}</small>`)+line(T('cH'),'',i=>`<b>${RANKS[i].ho}</b>`)+['/anvil','/craft','/ec','/fly'].map(c=>line(`<b class="cmd">${c}</b>`,T(c),i=>RANKS[i].cmd.includes(c)?y:no)).join('');
- $('mcname').value=S.name;$('tagT').value=S.tag;$('houseT').value=S.hs;sync();
+ $('mcname').value=S.name;$('houseT').value=S.hs;sync();
 }
 
 let tt;const toast=s=>{const t=$('toast');($('cart').open?$('cart'):$('menu').open?$('menu'):document.body).append(t);t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -867,14 +856,13 @@ document.addEventListener('click',e=>{
  else if(b=q('[data-show]'))showRank(b.dataset.show);
  else if(b=q('[data-lang]')){S.lang=b.dataset.lang;draw()}
  else if(b=q('[data-pk]')){S.pk=b.dataset.pk;sync()}
- else if(b=q('[data-tc]')){S.tagc=+b.dataset.tc;sync()}
  else if(b=q('[data-copy]'))copy(b.dataset.copy);
  else if(q('[data-copyip]'))copy(SERVER_IP);
  /* a link to the place where you are already */
  else if((b=q('a[href^="#"]'))&&(b.hash===location.hash||b.hash==='#home'&&!location.hash)){e.preventDefault();shut();go(b.hash.slice(1))}
 });
 document.addEventListener('change',e=>{const k=e.target.closest('.step')?.dataset.key;if(k)setKey(k,parseInt(e.target.value,10)||0)});
-[['tag','tag'],['house','hs']].forEach(([i,k])=>$(i+'T').oninput=e=>{const v=clean(e.target.value);if(v!==e.target.value)e.target.value=v;S[k]=v;if(v.trim())need(i);sync()});
+$('houseT').oninput=e=>{const v=clean(e.target.value);if(v!==e.target.value)e.target.value=v;S.hs=v;if(v.trim())need();sync()};
 $('mcname').oninput=e=>{S.name=well(e.target.value);if(S.name.trim()){$('nerr').textContent='';$('mcname').removeAttribute('aria-invalid')}sync()};
 $('pay').onsubmit=e=>{e.preventDefault();if(nameOk())$('tg').focus()};
 $('tg').onclick=e=>{if(!nameOk())e.preventDefault();else copy(message(),true)};

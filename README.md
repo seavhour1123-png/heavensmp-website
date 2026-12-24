@@ -12,7 +12,7 @@ Players choose ranks, keys and more, see the total, and send the order on Telegr
 | `index.html` | The whole website: words, prices and design |
 | `img/` | All pictures |
 | `tests/` | Checks for every page, button, word and price |
-| `tools/pictures/` | Scripts that make the 3D pictures of the keys, rank boxes and packs |
+| `tools/pictures/` | Scripts that make the 3D pictures of the keys, rank boxes, packs and GearCoins |
 | `licenses/` | Licence of the icons |
 | `netlify.toml` | Settings for Netlify, the service that puts the website online |
 
@@ -35,7 +35,7 @@ They are at the start of the script in `index.html`:
 | `KEY_PRICE` | Price of 1 key |
 | `PACK` | Starter Pack, Key Set and Key Chest: price and keys inside |
 | `PARTY_KEYS` | How many keys are in a Key Party |
-| `MORE_PRICE` | 2× Dungeon Day, Chat Tag and House Name |
+| `MORE_PRICE` | 1 GearCoin and House Name |
 
 Every word is there two times: English in the page or in `EN`, Khmer in `KM`. Some lists have both languages side by side. Always change both.
 
@@ -59,6 +59,8 @@ python3 tools/pictures/keys.py 720,64 star arktitep tevada warrior avatar
 python3 tools/pictures/packs.py 640 64 start set chest
 python3 tools/pictures/clouds.py 1800,380,64
 python3 tools/pictures/altar.py keys 1800,900,64
+python3 tools/pictures/coins.py scene 1200,750,64
+python3 tools/pictures/coins.py one 560,64
 python3 tools/pictures/to_web.py
 ```
 
