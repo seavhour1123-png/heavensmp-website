@@ -14,7 +14,7 @@ await Promise.all([[320,640,'en'],[360,740,'km'],[390,844,'en'],[430,932,'km'],[
  ok(await end(p),L+'the last line of the shop is free');
  if(phone){await p.click('#barB');ok(await p.locator('#cart').evaluate(d=>d.open),L+'the bar opens the order');
   ok(await p.evaluate(()=>{const s=document.getElementById('nl-badge-frame').getBoundingClientRect(),d=document.getElementById('cart');return[...d.querySelectorAll('a,button')].filter(e=>e.getClientRects().length).every(e=>{const q=e.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2;return y>innerHeight||y<0||document.elementFromPoint(x,y)?.id!=='nl-badge-frame'})}),L+'the sign is not on top of the open order');await p.keyboard.press('Escape')}
- for(const v of['home','city','dungeon','help']){await p.evaluate(v=>{location.hash=v},v);await p.waitForTimeout(60);ok(await end(p),L+'the last line is free on '+v)}
+ for(const v of['home','city','photos','dungeon','help']){await p.evaluate(v=>{location.hash=v},v);await p.waitForTimeout(60);ok(await end(p),L+'the last line is free on '+v)}
  /* a visitor closes the sign: everything goes back */
  await p.evaluate(()=>{location.hash='shop'});await p.waitForTimeout(60);await away(p);await p.waitForTimeout(60);const z=await see(p);ok(!z.s&&(!phone||z.free&&z.b===12),L+'the sign is closed '+JSON.stringify(z));ok(await end(p),L+'the last line without the sign');ok(!er.length,L+er);await c.close()}));
 await b.close();srv.stop();console.log('sign:',n,'checks',bad?bad+' FAILED':'ALL PASS')})();
