@@ -1,6 +1,6 @@
 /* pages, links, layout: 4 sizes x 2 languages */
 const {chromium}=require('playwright');(async()=>{const[PI,PN]=(process.env.PART||'0/1').split('/').map(Number),srv=await require('./server')(),b=await chromium.launch({args:(process.env.CH||'').split(' ').filter(Boolean)});let bad=0,n=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}};
-const V=['home','shop','city','dungeon','help'],SUB={arenas:'dungeon',fight:'dungeon',bosskeys:'dungeon',know:'dungeon',keys:'shop',packs:'shop',more:'shop',ranks:'shop',compare:'shop',howto:'shop',map:'city',pictures:'city',houses:'city',market:'city',join:'help',commands:'help',rules:'help',questions:'help'};
+const V=['home','shop','city','dungeon','help'],SUB={arenas:'dungeon',fight:'dungeon',bosskeys:'dungeon',know:'dungeon',keys:'shop',packs:'shop',more:'shop',ranks:'shop',compare:'shop',pets:'shop',howto:'shop',map:'city',pictures:'city',houses:'city',market:'city',join:'help',commands:'help',rules:'help',questions:'help'};
 await Promise.all([[1280,800,'d'],[390,844,'m'],[700,900,'t'],[360,740,'s']].flatMap(z=>['en','km'].map(l=>[...z,l])).filter((z,i)=>i%PN===PI).map(async([w,h,t,l])=>{
  const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',locale:l==='km'?'km-KH':'en-US'});const p=await c.newPage(),er=[],L=t+l+' ',Y=w>860?119:107;p.on('pageerror',e=>er.push(e.message));p.on('response',r=>r.status()>=400&&er.push(r.status()+' '+r.url()));
  await p.goto(srv.url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(150);

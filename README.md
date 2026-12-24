@@ -1,7 +1,7 @@
 # heavensmp-website
 
 Website and store for the Heaven SMP Minecraft server, in English and Khmer.
-Players choose ranks, keys and more, see the total, and send the order on Telegram.
+Players choose ranks, keys, pets and more, see the total, and send the order on Telegram.
 
 **Website: https://heavensmpwebsite.netlify.app**
 
@@ -12,7 +12,7 @@ Players choose ranks, keys and more, see the total, and send the order on Telegr
 | `index.html` | The whole website: words, prices and design |
 | `img/` | All pictures |
 | `tests/` | Checks for every page, button, word and price |
-| `tools/pictures/` | Scripts that make the 3D pictures of the keys, rank boxes, packs and GearCoins |
+| `tools/pictures/` | Scripts that make the 3D pictures of the keys, rank boxes, packs, pets and GearCoins |
 | `licenses/` | Licence of the icons |
 | `netlify.toml` | Settings for Netlify, the service that puts the website online |
 
@@ -35,9 +35,12 @@ They are at the start of the script in `index.html`:
 | `KEY_PRICE` | Price of 1 key |
 | `PACK` | Starter Pack, Key Set and Key Chest: price and keys inside |
 | `PARTY_KEYS` | How many keys are in a Key Party |
+| `PET_PRICE` | Price of each pet |
 | `MORE_PRICE` | 1 GearCoin and House Name |
 
 Every word is there two times: English in the page or in `EN`, Khmer in `KM`. Some lists have both languages side by side. Always change both.
+
+The name, tier, first level and effects of each pet are in `PETS`, lower in the same script.
 
 ## Test a change
 
@@ -45,7 +48,7 @@ Every word is there two times: English in the page or in `EN`, Khmer in `KM`. So
 ./tests/all.sh
 ```
 
-This takes about 1 minute and must end with `ALL GOOD`. It needs Node with Playwright, and Python with Pillow.
+This takes 1 to 2 minutes and must end with `ALL GOOD`. It needs Node with Playwright, and Python with Pillow.
 
 If you change a price on purpose, change it in the tests too.
 
@@ -61,6 +64,8 @@ python3 tools/pictures/clouds.py 1800,380,64
 python3 tools/pictures/altar.py keys 1800,900,64
 python3 tools/pictures/coins.py scene 1200,750,64
 python3 tools/pictures/coins.py one 560,64
+python3 tools/pictures/pets.py one 440,48
+python3 tools/pictures/pets.py all 1600,900,60
 python3 tools/pictures/to_web.py
 ```
 

@@ -19,7 +19,7 @@ ids=re.findall(r'\bid="([\w-]+)"',html);none('the same id two times:',{i for i i
 ic=set(re.findall(r'<symbol id="i-(\w+)"',s));got=set(re.findall(r'#i-(\w+)"',s))|set(re.findall(r"svg\('(\w+)'\)",js));none('icons that are missing or never used:',ic^got)
 # pictures
 R=['heaven','arktitep','tevada','warrior','avatar']
-im=set(re.findall(r'img/([\w-]+\.(?:webp|jpg))',s))|{f'd{i}.webp' for i in range(21)}|{f'{p}{r}.webp' for r in R for p in('','big-','box-','key-','kit-')}|{'pk-set.webp','pk-chest.webp','big-gear.webp'};have=set(os.listdir(W+'img'))
+im=set(re.findall(r'img/([\w-]+\.(?:webp|jpg))',s))|{f'd{i}.webp' for i in range(21)}|{f'{p}{r}.webp' for r in R for p in('','big-','box-','key-','kit-')}|{f'pet-{i}.webp' for i in('allay','parrot','bee','wolf','fox','axolotl','breeze','knight','seraph','archangel')}|{'pk-set.webp','pk-chest.webp','big-gear.webp'};have=set(os.listdir(W+'img'))
 none('pictures that are missing:',im-have);none('pictures that are never used:',have-im)
 def shape(m):z=Image.open(W+'img/'+m[1]).size;return abs(z[0]/z[1]-int(m[2])/int(m[3]))>.01
 # shared links: the same address everywhere, and the picture has the size that the page says
