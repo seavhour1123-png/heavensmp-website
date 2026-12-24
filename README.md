@@ -12,8 +12,13 @@ Players choose ranks, keys and more, see the total, and send the order on Telegr
 | `tests/` | Checks for every page, button, word and price |
 | `tools/pictures/` | Scripts that make the 3D pictures of the keys, rank boxes and packs |
 | `licenses/` | Licence of the icons |
+| `.nojekyll` | Tells GitHub to show the files as they are |
 
 To see the website, download the files and open `index.html` in a browser.
+
+## Put it online
+
+The website works on GitHub Pages: open Settings, then Pages, choose the branch `main` and press Save. After that, every change saved on `main` is online in about 10 minutes.
 
 ## Change a price or the server address
 
