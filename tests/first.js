@@ -1,0 +1,5 @@
+/* first screen in many sizes, and the new shop parts */
+const {chromium}=require('playwright');(async()=>{const srv=await require('./server')(),b=await chromium.launch();
+await Promise.all([['1280x800',1280,800,'en-US'],['1366x650',1366,650,'en-US'],['1920x1000',1920,1000,'en-US'],['768x1024',768,1024,'en-US'],['390x844',390,844,'en-US'],['393x720',393,720,'en-US'],['360x640km',360,640,'km-KH'],['320x568',320,568,'en-US'],['1024x600',1024,600,'en-US'],['700x900km',700,900,'km-KH'],['360x640',360,640,'en-US'],['390x844km',390,844,'km-KH'],['1280x800km',1280,800,'km-KH']].map(async([n,w,h,lo])=>{const c=await b.newContext({viewport:{width:w,height:h},locale:lo,reducedMotion:'reduce'}),p=await c.newPage();await p.goto(srv.url);await p.waitForTimeout(900);
+ const q=await p.evaluate(()=>{const a=document.querySelector('.hero .row').getBoundingClientRect();return{buttonsEnd:Math.round(a.bottom),room:innerHeight}});console.log(n,JSON.stringify(q),q.buttonsEnd<=q.room?'fits':'TOO LOW');await p.screenshot({path:`out/h-${n}.png`});await c.close()}));
+await b.close();srv.stop()})();

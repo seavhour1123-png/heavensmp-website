@@ -1,0 +1,30 @@
+{
+"levels":[
+{"n":1,"arena":"Ruined Graveyard","size":55,"boss":"Crypt Warden","lo":220,"hi":280,"count":1,"keys":1,"cd":60,"kills":2,"minutes":20,"mobs":25,"dmg":0,"craft":0},
+{"n":2,"arena":"Bone Catacombs","size":55,"boss":"Bone Stalker","lo":290,"hi":360,"count":1,"keys":1,"cd":60,"kills":2,"minutes":25,"mobs":35,"dmg":0,"craft":0},
+{"n":3,"arena":"Venom Spider Nest","size":55,"boss":"Venom Spider King","lo":360,"hi":440,"count":2,"keys":1,"cd":60,"kills":2,"minutes":30,"mobs":45,"dmg":0,"craft":0},
+{"n":4,"arena":"Ancient Golem Monolith","size":55,"boss":"Stone Guardian","lo":440,"hi":520,"count":1,"keys":1,"cd":60,"kills":2,"minutes":35,"mobs":55,"dmg":0,"craft":1},
+{"n":5,"arena":"Frozen Ice Citadel","size":59,"boss":"Frost Archmage","lo":600,"hi":700,"count":1,"keys":1,"cd":90,"kills":2,"minutes":40,"mobs":65,"dmg":0,"craft":1},
+{"n":6,"arena":"Sunken Ocean Temple","size":59,"boss":"Glacier Ravager","lo":720,"hi":820,"count":1,"keys":1,"cd":90,"kills":2,"minutes":45,"mobs":75,"dmg":0,"craft":2},
+{"n":7,"arena":"Phoenix Lava Caldera","size":59,"boss":"Ember Phoenix","lo":840,"hi":950,"count":1,"keys":2,"cd":90,"kills":2,"minutes":50,"mobs":85,"dmg":0,"craft":2},
+{"n":8,"arena":"Crimson Blood Pit","size":59,"boss":"Crimson Warlord","lo":950,"hi":1080,"count":1,"keys":2,"cd":90,"kills":2,"minutes":55,"mobs":95,"dmg":0,"craft":3},
+{"n":9,"arena":"Toxic Plague Lab","size":63,"boss":"Plague Surgeon","lo":1200,"hi":1350,"count":2,"keys":2,"cd":120,"kills":3,"minutes":60,"mobs":100,"dmg":2000,"craft":0},
+{"n":10,"arena":"Soul Fire Crypt","size":63,"boss":"Cursed Striker","lo":1380,"hi":1550,"count":1,"keys":2,"cd":120,"kills":3,"minutes":60,"mobs":110,"dmg":2800,"craft":0},
+{"n":11,"arena":"Haunted Mirror Hall","size":63,"boss":"Mirage Assassin","lo":1560,"hi":1750,"count":2,"keys":2,"cd":120,"kills":3,"minutes":60,"mobs":120,"dmg":3600,"craft":0},
+{"n":12,"arena":"Shattered Gravity Temple","size":63,"boss":"Gravity Warden","lo":1750,"hi":1980,"count":1,"keys":2,"cd":120,"kills":3,"minutes":60,"mobs":130,"dmg":4500,"craft":0},
+{"n":13,"arena":"Golden Clockwork Sanctum","size":67,"boss":"Chrono Knight","lo":2200,"hi":2500,"count":1,"keys":2,"cd":150,"kills":3,"minutes":60,"mobs":0,"dmg":5500,"craft":3},
+{"n":14,"arena":"Obsidian Shogun Castle","size":67,"boss":"Obsidian Samurai","lo":2450,"hi":2800,"count":1,"keys":2,"cd":150,"kills":3,"minutes":60,"mobs":0,"dmg":6800,"craft":3},
+{"n":15,"arena":"Meteor Crater","size":67,"boss":"Planetary Titan","lo":2720,"hi":3100,"count":1,"keys":2,"cd":150,"kills":4,"minutes":60,"mobs":0,"dmg":8200,"craft":4},
+{"n":16,"arena":"Shadow Monarch Throne","size":67,"boss":"Blood Commander Igris","lo":3000,"hi":3400,"count":2,"keys":3,"cd":150,"kills":4,"minutes":60,"mobs":0,"dmg":9800,"craft":4},
+{"n":17,"arena":"Infinite Void Rift","size":71,"boss":"Void Sorcerer","lo":3700,"hi":4100,"count":1,"keys":3,"cd":180,"kills":4,"minutes":60,"mobs":160,"dmg":11500,"craft":0},
+{"n":18,"arena":"Senbonzakura Shrine","size":71,"boss":"Sakura Shogun","lo":4100,"hi":4550,"count":1,"keys":3,"cd":180,"kills":4,"minutes":60,"mobs":180,"dmg":13000,"craft":0},
+{"n":19,"arena":"Unlimited Blade Hill","size":71,"boss":"Sword Sovereign","lo":4550,"hi":5050,"count":1,"keys":3,"cd":180,"kills":4,"minutes":60,"mobs":200,"dmg":14500,"craft":0},
+{"n":20,"arena":"Malevolent Shrine","size":71,"boss":"King of Curses","lo":5000,"hi":5600,"count":1,"keys":3,"cd":180,"kills":0,"minutes":0,"mobs":0,"dmg":0,"craft":0}
+],
+"rounds":{"round1-min-mobs":10,"round1-max-mobs":20,"round2-min-mobs":20,"round2-max-mobs":30,"arena-player-cooldown-minutes":30},
+"pvp":false,
+"keep":false,
+"loot":64,
+"per":3,
+"afk":1.5
+}

@@ -1,0 +1,7 @@
+/* pictures of the new look: node tests/see.js <name> <width> <height> <en|km> <view,view> [menu] */
+const {chromium}=require('playwright');(async()=>{const srv=await require('./server')(),b=await chromium.launch();const jobs=process.argv.slice(2).map(a=>a.split(':'));
+await Promise.all(jobs.map(async([n,w,h,lo,vs])=>{const c=await b.newContext({viewport:{width:+w,height:+h},locale:lo==='km'?'km-KH':'en-US',reducedMotion:'reduce'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));
+ for(const v of vs.split(',')){if(v==='menu'){await p.goto(srv.url);await p.waitForTimeout(300);await p.click('#burger');await p.waitForTimeout(400);await p.screenshot({path:`out/g-${n}-menu.png`});continue}
+  await p.goto('about:blank');await p.goto(srv.url+'#'+v);await p.waitForTimeout(450);await p.evaluate(async()=>{document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');await Promise.all([...document.images].filter(i=>i.offsetParent).map(i=>i.decode().catch(()=>{})))});await p.waitForTimeout(100);await p.screenshot({path:`out/g-${n}-${v}-top.png`});
+  await p.addStyleTag({content:'.sub,#bar{position:static!important}.head{position:absolute!important;left:0;right:0}'});await p.screenshot({path:`out/g-${n}-${v}.png`,fullPage:true});console.log(n,v,await p.evaluate(()=>[document.documentElement.scrollHeight,document.documentElement.scrollWidth>innerWidth?'SIDE SCROLL':''].join(' ')))}
+ console.log(n,er.length?er:'no errors');await c.close()}));await b.close();srv.stop()})();
