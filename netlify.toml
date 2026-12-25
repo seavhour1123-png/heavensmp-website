@@ -4,3 +4,10 @@
   # Netlify has a second copy of this website that nobody uses. This stops new versions of that copy, so it uses no credits.
   # When the copy is deleted in Netlify, this line can go too.
   ignore = '[ "$SITE_ID" = "bcadab48-21c7-458b-96b7-7655e87a4326" ]'
+
+# Pictures and the film stay on the phone of a visitor for one day. So a second visit loads less and uses fewer credits.
+# A picture that changes but keeps its name can look old for one day to people who were here before.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
