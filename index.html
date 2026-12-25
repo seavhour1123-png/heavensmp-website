@@ -343,6 +343,17 @@ dialog #toast{bottom:24px}
 /* low windows: small laptops, and phones on their side */
 @media(min-width:601px) and (max-height:700px){.hero .logo{width:clamp(84px,16vh,112px)}.hero h1{font-size:clamp(28px,min(4vw,6.4vh),46px)}:lang(km) .hero h1{font-size:clamp(24px,min(3.4vw,5.4vh),36px)}.hero .lead{margin:8px 0 14px}.hero .ip{margin-bottom:12px}.hero .in{padding-bottom:14px}.hero .scn{padding-bottom:10px}}
 @media(min-width:601px) and (max-height:500px){.hero .logo,.hero #scn :is(b,span){display:none}[data-view=home] .clear .brand{visibility:visible}.hero .in{width:min(590px,62%);padding-bottom:4px}.hero .lead{margin:6px 0 10px;font-size:16px}.hero .ip{padding-block:4px;margin-bottom:10px}#scn button{min-height:44px;padding:0}#scn button::before,#scn i{top:21px}.hero .scn{padding-bottom:4px}}
+/* names of the places need 96px: smaller windows get smaller pictures, then none */
+@media(max-width:1180px){#scn button{gap:10px}#scn b{width:60px}}@media(min-width:1001px) and (max-width:1100px){#scn b{display:none}#scn button{min-height:52px;padding-top:10px;align-items:start}}
+@media(min-width:601px) and (max-width:700px){#scn,.sign #scn{gap:10px}#scn button{font-size:13px}}
+/* the first look with Netlify's sign (201 x 64, bottom right): the places end beside it, in high narrow windows they are above it. On small phones the two buttons are above it */
+@media(min-width:601px){.sign .hero .scn{padding-right:max(0px,calc(219px - max(5vw,(100vw - 1200px)/2)))}}
+@media(min-width:701px) and (max-width:1560px){.sign #scn{gap:14px}.sign #scn button{gap:10px}.sign #scn b{width:60px}}
+@media(min-width:601px) and (max-width:1239px) and (min-height:501px){.sign #scn b{display:none}.sign #scn button{min-height:52px;padding-top:10px;align-items:start}}
+@media(min-width:601px) and (max-width:860px) and (min-height:701px){.sign .hero .scn{padding:0 0 66px}}
+@media(min-width:601px) and (max-width:860px) and (min-height:501px) and (max-height:700px){.sign #scn span{display:none}.sign #scn button{min-height:44px;padding:0}.sign #scn button::before,.sign #scn i{top:21px}}
+@media(max-width:600px) and (max-height:740px){.sign .hero{--fh:min(122vw,62vh - 60px);--fh:min(122vw,62svh - 60px)}}
+@media(max-width:600px) and (max-height:620px){.sign .hero{--fh:calc(46vh - 18px);--fh:calc(46svh - 18px)}}
 @media(min-width:601px) and (max-width:860px) and (max-height:500px){.ban{padding-block:128px 20px}.ban .bg{height:250px}.ban::after{height:251px;background:linear-gradient(#0b1c45d1,#0b1c4573 60px,#0b1c4573 120px,#0f2553),linear-gradient(90deg,#0b1c4599,#0b1c4500 70%)}:is(#dungeon,#photos) .ban::after{background:linear-gradient(#0a0b1cd1,#0a0b1c73 60px,#0a0b1c73 120px,#0a0b1c),linear-gradient(90deg,#0a0b1c99,#0a0b1c00 70%)}}
 @media(min-width:601px) and (max-height:380px){.hero{padding-top:calc(var(--h) - 4px)}.hero .lead{margin:2px 0 6px}.hero .ip{margin-bottom:6px}.hero .in{padding-bottom:0}}
 
@@ -450,6 +461,7 @@ footer .sky{left:0;right:0;bottom:calc(100% - 1px);width:100%;height:min(14.3vw,
 </style>
 </head>
 <body data-view="home">
+<script>/\.netlify\.app$/.test(location.hostname)&&document.body.classList.add('sign')</script>
 <svg style="display:none" aria-hidden="true">
  <!-- icons: Lucide (ISC licence) and Simple Icons (CC0) -->
  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></symbol>
@@ -1420,8 +1432,8 @@ function motion(start){const c=document.documentElement.classList;c.toggle('stop
 calm.addEventListener('change',()=>motion());document.addEventListener('visibilitychange',()=>{film();wake()});
 /* what the player chose stays after a visit and after an update of this page */
 try{load({lang:localStorage.getItem('heaven-lang')});load(JSON.parse(localStorage.getItem('heaven-order')))}catch{}
-/* Netlify's sign: see .sign in the styles */
-const sign=()=>document.body.classList.toggle('sign',!!$('nl-badge-frame'));new MutationObserver(sign).observe(document.body,{childList:true});sign();
+/* Netlify's sign: see .sign in the styles. On Netlify's address the room for it is there from the start (also in the line after <body>), so nothing jumps when it comes. A visitor can close the sign: then the room goes, too */
+let seen=!/\.netlify\.app$/.test(location.hostname);const sign=()=>{const on=!!$('nl-badge-frame');seen||=on;document.body.classList.toggle('sign',on||!seen)};new MutationObserver(sign).observe(document.body,{childList:true});sign();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...S,view,cart:$('cart').open}));
 const start=d=>{load(d);if(S.rank&&!d?.show)S.show=S.rank;motion(true);draw();go(location.hash.slice(1)||(typeof d?.view==='string'?d.view:'home'),true);if(d?.cart)openCart()};
